@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 126 732 346" role="img"><title>From a quote request to dealer acceptance</title>
+<rect width="792" height="612" fill="white"/>
+<rect x="36" y="133" width="720" height="32" rx="5" fill="#EAF7F4" stroke="#A8D5CE" stroke-width="0.75"/>
+<text x="48.00" y="153" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="10.4" font-weight="700" letter-spacing="0" textLength="50.842" lengthAdjust="spacingAndGlyphs">MCP tools</text>
+<text x="144.01" y="153" fill="#00685F" font-family="Courier New,monospace" font-size="10.6" font-weight="700" letter-spacing="0" textLength="69.971" lengthAdjust="spacingAndGlyphs">get_catalog</text>
+<text x="291.01" y="153" fill="#00685F" font-family="Courier New,monospace" font-size="10.6" font-weight="700" letter-spacing="0" textLength="69.971" lengthAdjust="spacingAndGlyphs">price_order</text>
+<text x="434.65" y="153" fill="#00685F" font-family="Courier New,monospace" font-size="10.6" font-weight="700" letter-spacing="0" textLength="82.693" lengthAdjust="spacingAndGlyphs">request_quote</text>
+<text x="605.11" y="153" fill="#00685F" font-family="Courier New,monospace" font-size="10.6" font-weight="700" letter-spacing="0" textLength="101.777" lengthAdjust="spacingAndGlyphs">get_quote_status</text>
+<path d="M105 141L105 157" stroke="#A8D5CE" stroke-width="0.8"/>
+<path d="M250 141L250 157" stroke="#A8D5CE" stroke-width="0.8"/>
+<path d="M396 141L396 157" stroke="#A8D5CE" stroke-width="0.8"/>
+<path d="M560 141L560 157" stroke="#A8D5CE" stroke-width="0.8"/>
+<rect x="39" y="181" width="136" height="39" rx="5" fill="#EDF4FD" stroke="#B5CAE9" stroke-width="0.75"/>
+<text x="61.40" y="197" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="700" letter-spacing="0" textLength="91.204" lengthAdjust="spacingAndGlyphs">Quinn or AI buyer</text>
+<text x="70.11" y="211" fill="#425D72" font-family="Arial,Helvetica,sans-serif" font-size="9.35" font-weight="400" letter-spacing="0" textLength="73.786" lengthAdjust="spacingAndGlyphs">Webhook or MCP</text>
+<path d="M107 220L107 461" stroke="#9EB5C8" stroke-width="0.8" stroke-dasharray="2.6 2.6"/>
+<rect x="183" y="181" width="136" height="39" rx="5" fill="#EAF7F4" stroke="#A8D5CE" stroke-width="0.75"/>
+<text x="211.08" y="197" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="700" letter-spacing="0" textLength="79.840" lengthAdjust="spacingAndGlyphs">Summit service</text>
+<text x="227.61" y="211" fill="#425D72" font-family="Arial,Helvetica,sans-serif" font-size="9.35" font-weight="400" letter-spacing="0" textLength="46.773" lengthAdjust="spacingAndGlyphs">Tool routes</text>
+<path d="M251 220L251 461" stroke="#9EB5C8" stroke-width="0.8" stroke-dasharray="2.6 2.6"/>
+<rect x="328" y="181" width="136" height="39" rx="5" fill="#F4F1FD" stroke="#CDC4E7" stroke-width="0.75"/>
+<text x="355.48" y="197" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="700" letter-spacing="0" textLength="81.032" lengthAdjust="spacingAndGlyphs">Salesforce RCA</text>
+<text x="361.44" y="211" fill="#425D72" font-family="Arial,Helvetica,sans-serif" font-size="9.35" font-weight="400" letter-spacing="0" textLength="69.116" lengthAdjust="spacingAndGlyphs">Pricing and Flow</text>
+<path d="M396 220L396 461" stroke="#9EB5C8" stroke-width="0.8" stroke-dasharray="2.6 2.6"/>
+<rect x="473" y="181" width="136" height="39" rx="5" fill="#F4F1FD" stroke="#CDC4E7" stroke-width="0.75"/>
+<text x="525.70" y="197" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="700" letter-spacing="0" textLength="30.607" lengthAdjust="spacingAndGlyphs">Stripe</text>
+<text x="510.85" y="211" fill="#425D72" font-family="Arial,Helvetica,sans-serif" font-size="9.35" font-weight="400" letter-spacing="0" textLength="60.291" lengthAdjust="spacingAndGlyphs">Tax and billing</text>
+<path d="M541 220L541 461" stroke="#9EB5C8" stroke-width="0.8" stroke-dasharray="2.6 2.6"/>
+<rect x="617" y="181" width="136" height="39" rx="5" fill="#EDF4FD" stroke="#B5CAE9" stroke-width="0.75"/>
+<text x="668.49" y="197" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="700" letter-spacing="0" textLength="33.022" lengthAdjust="spacingAndGlyphs">Dealer</text>
+<text x="652.78" y="211" fill="#425D72" font-family="Arial,Helvetica,sans-serif" font-size="9.35" font-weight="400" letter-spacing="0" textLength="64.432" lengthAdjust="spacingAndGlyphs">Decision maker</text>
+<path d="M685 220L685 461" stroke="#9EB5C8" stroke-width="0.8" stroke-dasharray="2.6 2.6"/>
+<text x="36.00" y="236" fill="#425D72" font-family="Arial,Helvetica,sans-serif" font-size="8.9" font-weight="700" letter-spacing="0" textLength="43.022" lengthAdjust="spacingAndGlyphs">REQUEST</text>
+<rect x="128.1079833984375" y="225" width="101.784033203125" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="132.11" y="234" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="93.784" lengthAdjust="spacingAndGlyphs">Items and quantities</text>
+<circle cx="107" cy="238" r="2.15" fill="#2057A3"/>
+<path d="M107 238L250 238" stroke="#2057A3" stroke-width="1.05"/>
+<path d="M250 238L244.86 240.68 244.86 235.32Z" fill="#2057A3"/>
+<rect x="263.966552734375" y="243" width="119.06689453125" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="267.97" y="252" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="111.067" lengthAdjust="spacingAndGlyphs">Place Sales Transaction</text>
+<circle cx="251" cy="256" r="2.15" fill="#00685F"/>
+<path d="M251 256L395 256" stroke="#00685F" stroke-width="1.05"/>
+<path d="M395 256L389.86 258.68 389.86 253.32Z" fill="#00685F"/>
+<rect x="276.1081298828125" y="261" width="94.783740234375" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="280.11" y="270" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="86.784" lengthAdjust="spacingAndGlyphs">Signed tax request</text>
+<circle cx="396" cy="274" r="2.15" fill="#573E93"/>
+<path d="M396 274L252 274" stroke="#573E93" stroke-width="1.05"/>
+<path d="M252 274L257.14 271.32 257.14 276.68Z" fill="#573E93"/>
+<rect x="284.1798583984375" y="279" width="223.640283203125" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="288.18" y="288" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="215.640" lengthAdjust="spacingAndGlyphs">Request and receive estimates from Stripe Tax</text>
+<path d="M251 292L540 292" stroke="#00685F" stroke-width="1.05"/>
+<path d="M540 292L534.86 294.68 534.86 289.32Z" fill="#00685F"/>
+<path d="M251 292L256.14 289.32 256.14 294.68Z" fill="#00685F"/>
+<rect x="276.9180419921875" y="297" width="93.163916015625" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="280.92" y="306" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="85.164" lengthAdjust="spacingAndGlyphs">Return tax per line</text>
+<circle cx="251" cy="310" r="2.15" fill="#00685F"/>
+<path d="M251 310L395 310" stroke="#00685F" stroke-width="1.05"/>
+<path d="M395 310L389.86 312.68 389.86 307.32Z" fill="#00685F"/>
+<rect x="118" y="317" width="555" height="22" rx="4" fill="#FFF6E8" stroke="#ECD7B8" stroke-width="0.75"/>
+<text x="192.62" y="331" fill="#87511E" font-family="Arial,Helvetica,sans-serif" font-size="9.95" font-weight="700" letter-spacing="0" textLength="404.758" lengthAdjust="spacingAndGlyphs">Flow routes extra discounts above 5% or one-time totals above $50,000 to a manager.</text>
+<text x="36.00" y="353" fill="#425D72" font-family="Arial,Helvetica,sans-serif" font-size="8.9" font-weight="700" letter-spacing="0" textLength="26.709" lengthAdjust="spacingAndGlyphs">ISSUE</text>
+<rect x="408.9736572265625" y="342" width="119.052685546875" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="412.97" y="351" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="111.053" lengthAdjust="spacingAndGlyphs">Apex sends priced lines</text>
+<circle cx="396" cy="355" r="2.15" fill="#573E93"/>
+<path d="M396 355L540 355" stroke="#573E93" stroke-width="1.05"/>
+<path d="M540 355L534.86 357.68 534.86 352.32Z" fill="#573E93"/>
+<rect x="417.075146484375" y="360" width="102.84970703125" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="421.08" y="369" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="94.850" lengthAdjust="spacingAndGlyphs">Stripe quote number</text>
+<circle cx="541" cy="373" r="2.15" fill="#573E93"/>
+<path d="M541 373L397 373" stroke="#573E93" stroke-width="1.05"/>
+<path d="M397 373L402.14 370.32 402.14 375.68Z" fill="#573E93"/>
+<rect x="261.8281005859375" y="378" width="123.343798828125" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="265.83" y="387" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="115.344" lengthAdjust="spacingAndGlyphs">Apex returns the number</text>
+<circle cx="396" cy="391" r="2.15" fill="#573E93"/>
+<path d="M396 391L252 391" stroke="#573E93" stroke-width="1.05"/>
+<path d="M252 391L257.14 388.32 257.14 393.68Z" fill="#573E93"/>
+<rect x="365.0794189453125" y="396" width="205.841162109375" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="369.08" y="405" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="197.841" lengthAdjust="spacingAndGlyphs">Resend delivers a signed quote review link</text>
+<circle cx="251" cy="409" r="2.15" fill="#00685F"/>
+<path d="M251 409L684 409" stroke="#00685F" stroke-width="1.05"/>
+<path d="M684 409L678.86 411.68 678.86 406.32Z" fill="#00685F"/>
+<text x="36.00" y="425" fill="#425D72" font-family="Arial,Helvetica,sans-serif" font-size="8.9" font-weight="700" letter-spacing="0" textLength="36.591" lengthAdjust="spacingAndGlyphs">ACCEPT</text>
+<rect x="382.331494140625" y="414" width="171.33701171875" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="386.33" y="423" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="163.337" lengthAdjust="spacingAndGlyphs">Dealer confirms on the review page</text>
+<circle cx="685" cy="427" r="2.15" fill="#2057A3"/>
+<path d="M685 427L252 427" stroke="#2057A3" stroke-width="1.05"/>
+<path d="M252 427L257.14 424.32 257.14 429.68Z" fill="#2057A3"/>
+<rect x="276.1233642578125" y="432" width="239.753271484375" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="280.12" y="441" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="231.753" lengthAdjust="spacingAndGlyphs">Accept quote and start invoicing or a subscription</text>
+<circle cx="251" cy="445" r="2.15" fill="#00685F"/>
+<path d="M251 445L540 445" stroke="#00685F" stroke-width="1.05"/>
+<path d="M540 445L534.86 447.68 534.86 442.32Z" fill="#00685F"/>
+<rect x="415.9834228515625" y="450" width="105.033154296875" height="12" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0.75"/>
+<text x="419.98" y="459" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="700" letter-spacing="0" textLength="97.033" lengthAdjust="spacingAndGlyphs">Sync payment status</text>
+<circle cx="541" cy="463" r="2.15" fill="#573E93"/>
+<path d="M541 463L397 463" stroke="#573E93" stroke-width="1.05"/>
+<path d="M397 463L402.14 460.32 402.14 465.68Z" fill="#573E93"/>
+</svg>

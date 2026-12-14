@@ -290,153 +290,29 @@ button.menu svg{width:22px;height:22px}
  .scenario{scroll-margin-top:clamp(235px,19vw,282px)}
  .explorer{scroll-margin-top:clamp(175px,calc(19vw - 60px),222px)}
 }
-.price-example{border-top:1px solid #c8daf0;margin-top:50px;padding-top:44px;scroll-margin-top:8px}
-.price-example h3{margin:13px 0;font-size:clamp(31px,3vw,42px);line-height:1.14}
-.price-example .explain{max-width:755px;font-size:17px;line-height:1.55}
-.exercise{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #ccdbef;border-radius:14px;background:white;margin-top:25px;box-shadow:0 9px 27px #15458b0a;overflow:hidden}
-.selectors,.receipt{min-width:0;padding:clamp(23px,2.6vw,42px)}
-.product,.receipt dl>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.product{font-weight:600;font-size:20px;line-height:1.35;letter-spacing:-.45px}
-.product span{font-size:15px;font-weight:500;letter-spacing:0;color:var(--text)}
-.selectors fieldset{border:none;padding:0;margin:20px 0;min-width:0}
-.selectors legend{padding:0;margin:0 0 7px;font-size:14px;font-weight:600;color:var(--text)}
-.choices{display:flex;gap:8px}
-.choices label{display:block;position:relative;flex:1;cursor:pointer}
-.choices label span{display:block;font-weight:500;border-radius:7px;border:1px solid #bdcde3;line-height:42px;text-align:center}
-.choices input{margin:0;position:absolute;height:100%;width:100%;opacity:0;cursor:pointer}
-.choices label:hover span{border-color:var(--blue)}
-.choices input:checked+span{color:white;background:var(--blue);border-color:var(--blue);font-weight:600}
-.choices input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
-.price-example .hint{font-size:14px;line-height:1.45}
-.price-example .legend{margin-top:12px;font-size:13px;line-height:1.5;color:#455972}
-.receipt{background:#f9fbff;border-left:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between}
-.receipt dl>div{margin-bottom:13px;color:var(--text);font-size:16px}
-.receipt dl dd{font-variant-numeric:tabular-nums;font-weight:500;color:var(--ink)}
-.receipt .total{padding-top:15px;border-top:1px solid #cadaee;font-weight:600;color:var(--ink)}
-.total dd{font-size:clamp(23px,2.1vw,33px);letter-spacing:-.7px}
-.outcome{padding:16px 19px;background:#e5f6f2;border-radius:8px}
-.outcome b{color:#096356}
-.outcome.review{background:#fff3dd}
-.outcome.review b{color:#804207}
-.outcome p{font-size:15px;color:var(--ink);margin-top:4px;line-height:1.45}
-.price-example+.more{margin-top:30px}
-.memo .textlink+.textlink{margin-top:17px}
-@media(max-width:805px){.exercise{grid-template-columns:1fr}.receipt{border-left:none;border-top:1px solid var(--border)}}
-@media(max-width:520px){
- .price-example{margin-top:32px;padding-top:32px}
- .price-example .explain{font-size:16px}
- .product{font-size:18px}
- .product span,.price-example .hint{font-size:13px}
- .selectors,.receipt{padding:20px 16px}
- .choices{gap:5px;font-size:15px}
- .receipt dl>div{font-size:14px}
- .outcome{padding:13px}
- .outcome p{font-size:14px}
-}
-@media(max-width:374px){.choices,.receipt dl>div{font-size:13px}.product{font-size:16px}}
-
-/* Customer questions and business systems. */
-.lab-links{display:grid;justify-items:start;gap:13px;margin-top:23px}
-.lab-links .textlink,.memo .lab-links .textlink+.textlink{margin:0}
-.call-label,.node>span{font-size:11px;text-transform:uppercase;font-weight:650;letter-spacing:1.35px;line-height:1.35}
-.call-label{color:var(--blue);margin-bottom:10px}
-.tool-list{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 2px}
-.tool-list code{padding:3px 7px;font:12px/1.5 ui-monospace,Menlo,monospace;background:#edf4ff;border-radius:4px;color:#0e489e}
-.lab-section{padding-top:43px;border-top:1px solid #c8daf0;margin-top:50px;scroll-margin-top:8px}
-.lab-section>h3{margin:13px 0;font-size:clamp(31px,3vw,42px);line-height:1.14}
-.lab-section .explain{max-width:760px;font-size:17px;line-height:1.55}
-.agent-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:24px 0 17px;align-items:start}
-.agent-card,.flows{background:#fff;border:1px solid #ccdbef;border-radius:14px;padding:0 clamp(21px,2.2vw,34px);box-shadow:0 9px 27px #15458b0a}
-.agent-card{--tint:#eaf2ff;--tone:#104dc4;scroll-margin-top:22px}
-.riley{--tone:#00695c;--tint:#e3f6f0}
-.agent-heading{display:flex;gap:14px;align-items:center;padding:24px 0}
-.agent-icon{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--tone);flex-shrink:0}
-.agent-icon .icon{width:25px;height:25px}
-.agent-heading h4{font:normal 29px/1.1 var(--serif);letter-spacing:-1px;color:var(--tone);margin:0 0 2px}
-.agent-heading p,.tool-count{font-size:14px;line-height:1.4}
-.tool-count{margin-left:auto;color:var(--tone);font-weight:600;white-space:nowrap}
-.agent-card summary{padding:19px 0;font-size:16px;justify-content:space-between}
-.agent-card summary .icon{color:var(--tone);width:18px;height:18px}
-.agent-card summary:hover{color:var(--tone)}
-.agent-card details p{padding:0 10px 19px 0;font-size:15.5px;line-height:1.55;margin-top:-4px}
-.agent-card .textlink{color:var(--tone);margin:-4px 0 21px;font-size:14px}
-.escalate{max-width:930px;font-size:15px}
-.flows{margin-top:24px}
-.flow-title,.flow-end{display:flex;gap:14px;align-items:center}
-.flow-title{padding:26px 0 19px}
-.flow-title>span{font-size:14px;letter-spacing:.8px;color:var(--blue);font-weight:600}
-.flow-title h4{font-size:20px;line-height:1.3;margin:0;letter-spacing:-.55px}
-.flows .textlink{margin-left:auto;font-size:14px;flex-shrink:0;gap:6px}
-.process{display:grid;grid-template-columns:1fr 4% 1.12fr 4% 1.17fr 4% 1fr;align-items:stretch;border-bottom:1px solid var(--border);padding-bottom:25px}
-.process .icon{height:23px;width:23px;place-self:center;color:#527295}
-.node{padding:clamp(16px,1.4vw,22px);border-radius:9px}
-.node>span{display:block;color:var(--tone);margin-bottom:9px}
-.node b{display:block;letter-spacing:-.35px;font-size:17px;line-height:1.28;margin-bottom:6px}
-.node p{font-size:14.5px;line-height:1.48;color:#304962}
-.source{--tone:#144cb9;background:#ecf3ff}
-.service{--tone:#006653;background:#e7f7f2}
-.record{--tone:#5b4293;background:#f3f0ff}
-.bill{--tone:#3b5a7f;background:#eff4fa}
-.token-flow{grid-template-columns:1.32fr 6% 1fr 4% 1fr;align-items:center}
-.inputs{display:grid;gap:11px}
-.inputs .node{padding-block:14px}
-.inputs .node>span{margin-bottom:5px}
-.inputs .node b{font-size:16px;margin-bottom:4px}
-.join{height:51%;position:relative}
-.join:before{content:"";position:absolute;inset:0 54% 0 0;border:1px solid #718aaa;border-left:0;border-radius:0 6px 6px 0}
-.join:after{content:"";position:absolute;top:50%;left:46%;right:14px;border-top:1px solid #718aaa}
-.join .icon{position:absolute;top:50%;right:0;margin-top:-11px}
-.flow-end{padding:20px 0}
-.flow-end p{font-size:14px}
-@media(max-width:1020px){
- .quote-flow{grid-template-columns:1fr 4% 1.1fr 4% 1.15fr 4% 1fr}
- .node b{font-size:16px}
- .node p{font-size:14px}
- .node{padding:14px}
- .agent-pair{gap:16px}
-}
-@media(max-width:805px){
- .agent-pair{grid-template-columns:1fr}
- .flow-title,.flow-end{flex-wrap:wrap;gap:10px}
- .flow-end .textlink{margin:0}
- .quote-flow,.token-flow{grid-template-columns:1fr}
- .process>.icon,.join{height:32px;width:22px;transform:rotate(90deg);justify-self:center}
- .join{transform:none;width:100%;height:46px}
- .join:before{inset:0 25% auto;border:1px solid #718aaa;border-top:none;border-radius:0 0 6px 6px;height:16px}
- .join:after{display:none}
- .join .icon{transform:rotate(90deg);right:calc(50% - 11.5px);margin-top:0;top:16px;height:30px}
- .inputs{grid-template-columns:1fr 1fr}
- .node{padding:18px}
- .node p{font-size:15px}
- .node>span{margin-bottom:5px}
-}
-@media(max-width:600px){
- .lab-section{padding-top:32px;margin-top:34px}
- .lab-section .explain{font-size:16px}
- .flows,.agent-card{padding-inline:17px}
- .agent-heading{gap:10px;padding:19px 0}
- .agent-icon{width:39px;height:39px}
- .agent-icon .icon{width:21px;height:21px}
- .agent-heading h4{font-size:26px}
- .agent-heading p,.tool-count{font-size:13px}
- .agent-card summary{font-size:15.5px}
- .agent-card details p{font-size:15px}
- .flow-title{display:grid;grid-template-columns:auto 1fr;gap:7px 9px}
- .flow-title .textlink{grid-column:2;margin:0}
- .flow-title h4{font-size:18px}
- .node{padding:14px}
- .inputs{grid-template-columns:1fr;padding-left:14px;border-left:2px solid #c1d1e8;position:relative}
- .join{height:32px}
- .join:before{display:none}
- .join .icon{top:0}
- .inputs:before{content:"+";position:absolute;left:-10px;top:calc(50% - 12px);text-align:center;width:18px;background:white;color:#446485;font-weight:600}
- .lab-links .textlink{min-height:29px}
- .lab-links{gap:7px}
-}
-@media(max-width:369px){.agent-icon{display:none}.agent-heading{gap:6px}}
-@media print{.agent-card,.node,.flow-title{break-inside:avoid}.agent-card details>p{display:block}}
+.teaser{background:linear-gradient(120deg,#f7faff,#e6f1ff);border-block:1px solid var(--border)}
+.peek,.welcome{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:7%;padding-block:clamp(58px,6vw,92px)}
+.peek h2{text-wrap:balance;font-size:clamp(36px,3.45vw,54px);margin-bottom:18px}
+.peek p{font-size:17px;line-height:1.56}
+.peek .btn{width:fit-content;margin-top:25px}
+.preview-art{display:block;padding:0 22px 22px;border:1px solid #cdddef;border-radius:14px;background:white;box-shadow:0 15px 42px #15488110;transition:transform .2s}
+.preview-art:hover{transform:translateY(-4px)}
+.preview-art img{width:100%;height:auto}
+.cap{display:flex;align-items:center;gap:10px;padding:16px 0;margin-bottom:15px;font-size:15px;font-weight:600;color:var(--blue);border-bottom:1px solid var(--border)}
+.cap .out{margin-left:auto}
+@media(max-width:805px){.peek,.welcome{grid-template-columns:1fr;gap:32px}.peek p{font-size:16px}.preview-art{padding:0 14px 14px}}
 
 </style>
+<script>
+(function(){
+  const destinations = new Set('ai-lab lab-title agents quinn riley h-quinn h-riley quote-to-cash architecture system approach mcp usage voice demos pricing handoff metering testing quality delivery engineering revenue-cloud walkthrough'.split(' '));
+  function route(){
+    const target=location.hash.slice(1);
+    if (destinations.has(target)) location.replace('./ai-lab/'+location.search+'#'+target);
+  }
+  route(); window.addEventListener('hashchange',route);
+})();
+</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to main content</a>
@@ -444,7 +320,7 @@ button.menu svg{width:22px;height:22px}
   <div class="wrap navline">
     <a href="#top" aria-label="Levi Kurtright home" class="brand"><svg class="mark" viewBox="0 0 46 38" fill="none" aria-hidden="true"><path fill="#102647" d="M1 2h7v27h10l-5 7H1z"/><path fill="#0c56d9" d="M16 2h7v17L36 2h8L18 36h-2zm15 17 13 17h-9L26.6 25z"/></svg> Levi Kurtright</a>
     <nav id="site-nav" aria-label="Main">
-      <a href="#work">Client work</a><a href="#ai-lab">AI lab</a><a href="#about">About</a>
+      <a href="#work">Client work</a><a href="./ai-lab/">AI Lab</a><a href="#about">About</a>
       <a class="li" aria-label="Levi on LinkedIn (opens in a new tab)" href="https://www.linkedin.com/in/levikurtright/" target="_blank" rel="noopener"><svg class="icon linkedin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2" stroke="none" fill="currentColor"/><path fill="white" stroke="none" d="M5.4 9.6H8V19H5.4ZM6.7 5.2a1.58 1.58 0 1 1 0 3.16 1.58 1.58 0 1 1 0-3.16M10.2 9.6h2.6v1.26q1.05-1.57 2.97-1.57 3.4 0 3.4 4.46V19h-2.8v-4.66q0-2.47-1.53-2.47-1.9 0-1.9 2.47V19H10.2Z"/></svg><span>LinkedIn</span></a>
     </nav>
     <a href="#contact" class="btn contact">Get in touch <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -474,7 +350,7 @@ button.menu svg{width:22px;height:22px}
         <p>I help executives decide where to invest in technology. I build working prototypes with AI and lead enterprise programs from the first workshop through launch.</p>
         <div class="actions">
           <a class="btn primary" href="#work">Explore client work <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
-          <a class="btn secondary" href="#ai-lab"><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg> Visit the AI lab</a>
+          <a class="btn secondary" href="./ai-lab/"><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg> Visit the AI Lab</a>
         </div>
       </div>
     </div>
@@ -596,220 +472,12 @@ button.menu svg{width:22px;height:22px}
 </dialog>
 
   </section>
-  <section id="ai-lab" aria-labelledby="lab-title" class="lab block">
-  <div class="wrap">
-    <div class="label">Independent AI lab</div>
-    <h2 id="lab-title">AI agents for commerce and billing</h2>
-    <div class="labgrid" id="quote-to-cash">
-      <div class="memo">
-        <p class="lead">Would a buyer get the same price from a sales rep, a voice agent and an AI purchasing assistant?</p>
-        <p>I built <b>Summit Office Supply</b>, a fictional distributor, in two weeks with Claude Code. Quinn handles sales and Riley handles billing. I connected these ElevenLabs voice agents, a Shopify store and an MCP server to the same pricing service.</p>
-        <p>I also built <b>Summit Assist</b>, a Claude ordering assistant that dealers can buy by the token. I connected Salesforce Revenue Cloud, Metronome and Stripe to compare what each answer costs with what the dealer pays.</p>
-        <div class="lab-links">
-          <a class="textlink" href="#agents">Meet Quinn and Riley <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
-          <a class="textlink" href="#architecture">Explore the architecture <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
-          <a class="textlink" href="#pricing">Try the pricing example <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
-        </div>
-      </div>
-      <div class="explorer" id="approach">
-        <div class="rail" aria-label="Explore three AI workflows">
-          <a href="#voice">Voice agents</a><a href="#mcp">MCP tools</a><a href="#usage">AI usage</a>
-        </div>
-        <article id="voice" class="scenario">
-          <div class="call-label">Sample call · Managed print</div>
-          <h3>“Why is our print bill up? Would a bigger plan cost less?”</h3>
-          <ol>
-            <li><b>Riley explains the bill.</b> Stripe shows 9,466 pages on a 5,000-page plan. Riley explains the $53.59 overage and gives a $102.59 estimate for the next bill.</li>
-            <li><b>Quinn compares both plans.</b> Riley transfers the call. Quinn checks projected volume. The $199 plan costs less only above 17,500 pages per month.</li>
-            <li><b>The dealer decides.</b> At 9,466 pages a month, keeping the current plan costs less. A switch requires approval and starts next billing period.</li>
-          </ol>
-        </article>
-        <article id="mcp" class="scenario">
-          <h3>A purchasing agent asks for a price</h3>
-          <ol>
-            <li><b>Four tools define its authority.</b> My remote Model Context Protocol (MCP) server accepts requests over Streamable HTTP.<span class="tool-list"><code>get_catalog</code><code>price_order</code><code>request_quote</code><code>get_quote_status</code></span></li>
-            <li><b>The service recalculates the price.</b> The buyer’s software supplies products and quantities. The pricing service applies the rules and Revenue Cloud handles approvals.</li>
-            <li><b>Acceptance stays with a person.</b> The buyer can review the formal Stripe quote. The MCP server has no tool for accepting it or placing an order.</li>
-          </ol>
-        </article>
-        <article id="usage" class="scenario">
-          <h3>What does an AI answer cost?</h3>
-          <ol>
-            <li><b>Claude calls read-only tools.</b> Summit Assist looks up the catalog and prices an order. I capture input and output tokens for each model call.</li>
-            <li><b>Metronome applies the contract.</b> It prices those tokens at the dealer’s rates and draws down prepaid commitments. I pair the message ID with the token type so retries count each event once.</li>
-            <li><b>Stripe bills overages.</b> I built a view that puts estimated model cost beside the customer charge and remaining balance for each question.</li>
-          </ol>
-        </article>
-        <div class="testmode">Independent demonstration &nbsp;·&nbsp; Synthetic data &nbsp;·&nbsp; Stripe test mode</div>
-      </div>
-    </div>
-    <section class="agent-examples lab-section" id="agents" aria-labelledby="agents-heading">
-      <div class="label">Customer conversations</div>
-      <h3 id="agents-heading">What can Quinn and Riley do for a dealer?</h3>
-      <p class="explain">I gave each voice agent a different set of tools. Select a sample question to see what the agent checks, what it can change and when it needs permission.</p>
-      <div class="agent-pair">
-        <article class="agent-card quinn" id="quinn" aria-labelledby="h-quinn">
-          <div class="agent-heading">
-            <span class="agent-icon"><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg></span>
-            <div><h4 id="h-quinn">Quinn</h4><p>Sales and subscriptions</p></div>
-            <span class="tool-count">13 tools</span>
-          </div>
-          <details open>
-            <summary>Can you quote 50 desks with delivery? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-            <p>Quinn confirms the items, checks volume discounts and asks about installation. Revenue Cloud applies the approval rules. The dealer gets a formal quote with tax and a signed link to review the offer.</p>
-            <a class="textlink" href="#pricing">Compare 49 and 50 desks <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
-          </details>
-          <details>
-            <summary>Can we pause toner billing for two months? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-            <p>Quinn checks eligibility, reads back which invoices Stripe will skip and gives the restart date. Billing pauses only after the dealer agrees. If the dealer still wants to cancel, Quinn opens a case for a specialist.</p>
-          </details>
-          <details>
-            <summary>Can we start at $250 a month for Summit Assist? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-            <p>Quinn reads back the prepaid commitment and asks the dealer to confirm. An eligible dealer gets a Stripe invoice. The first payment triggers contract creation in Metronome. Accounts that need approval go to a manager first.</p>
-          </details>
-        </article>
-        <article class="agent-card riley" id="riley" aria-labelledby="h-riley">
-          <div class="agent-heading">
-            <span class="agent-icon"><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg></span>
-            <div><h4 id="h-riley">Riley</h4><p>Billing and support</p></div>
-            <span class="tool-count">11 tools</span>
-          </div>
-          <details open>
-            <summary>Can we get a credit for a damaged chair? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-            <p>Riley checks prior credits against the $100 limit per invoice and previews the new balance. In one test, a $30 credit brought the balance from $74.69 to $44.69. Riley waited for the dealer’s approval before issuing the credit.</p>
-            <a class="textlink" href="#quality">See how I tested the agents <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
-          </details>
-          <details>
-            <summary>Our payment failed. Can you try again? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-            <p>Riley explains the decline and the next retry date. The dealer updates the card in the billing portal. Riley reads back the amount and waits for a clear yes before retrying. Payment links go only to the billing email on file.</p>
-          </details>
-          <details>
-            <summary>How much of our AI credit is left? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-            <p>Riley checks Metronome for the dealer’s Summit Assist token usage, charges and remaining prepaid balance. If the dealer has used all the credit, Riley explains what will appear on the next invoice.</p>
-          </details>
-        </article>
-      </div>
-      <p class="escalate"><b>Specialist follow-up</b> &nbsp; For cancellations and credits above the limit, the agent opens a Salesforce Case and gives the dealer a reference number.</p>
-    </section>
-    <section class="lab-section systems" id="architecture" aria-labelledby="architecture-heading">
-      <div class="label">System architecture</div>
-      <h3 id="architecture-heading">From a conversation to an invoice</h3>
-      <p class="explain">A desk order and a question answered by AI both end up on a bill. I built a separate pricing path for each so the dealer can trace every charge back to an approved quote or contract.</p>
-      <div class="flows">
-        <div class="flow-title"><span>01</span><h4>Quoting a product</h4><a class="textlink" href="#revenue-cloud">Revenue Cloud details <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a></div>
-        <div class="process quote-flow">
-          <div class="node source"><span>Request</span><b>Voice or MCP</b><p>Quinn or an AI buyer sends products and quantities.</p></div>
-          <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
-          <div class="node service"><span>Reprice</span><b>Cloudflare Workers</b><p>My TypeScript service checks catalog prices and logs request timings in D1.</p></div>
-          <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
-          <div class="node record"><span>Approve</span><b>Salesforce RCA</b><p>Revenue Cloud Advanced prices the quote, calls Stripe Tax through the Worker and routes approvals.</p></div>
-          <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
-          <div class="node bill"><span>Bill</span><b>Stripe Billing</b><p>After the dealer accepts, Stripe starts billing. Payment status flows back to Salesforce.</p></div>
-        </div>
-        <div class="flow-title"><span>02</span><h4>Billing for AI usage</h4><a class="textlink" href="#delivery">Plan and rate details <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a></div>
-        <div class="process token-flow">
-          <div class="inputs">
-            <div class="node record"><span>Contract terms</span><b>Salesforce RCA</b><p>On order activation, my Apex integration sends the commitment and negotiated token rates.</p></div>
-            <div class="node service"><span>Usage events</span><b>Claude API and Worker</b><p>The Worker sends input and output token counts. Message ID and token type prevent double counting.</p></div>
-          </div>
-          <div class="join" aria-hidden="true"><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
-          <div class="node source"><span>Price the usage</span><b>Metronome</b><p>The dealer ID connects usage to the contract. Metronome applies each rate and draws down prepaid credit.</p></div>
-          <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
-          <div class="node bill"><span>Bill and explain</span><b>Stripe Billing</b><p>Stripe invoices the commitment and overages. Riley can explain usage and the remaining balance.</p></div>
-        </div>
-        <div class="flow-end"><p>My demo uses synthetic dealer records and sandbox billing. The source code is private.</p><a class="textlink" href="mailto:levi.michael@gmail.com?subject=Summit%20Office%20Supply%20demo">Request a walkthrough <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-      </div>
-    </section>
-    <section aria-labelledby="price-title" id="pricing" class="price-example">
-  <div class="label">Revenue Cloud integration</div>
-  <h3 id="price-title">Why 50 desks cost less than 49</h3>
-  <p class="explain">Two volume tiers overlapped at 50 desks. I corrected the pricing schedule so exactly one tier applies to each quantity. Try moving from 49 to 50 desks, then ask for an extra 6% off.</p>
-  <div class="exercise">
-    <div class="selectors">
-      <div class="product">Sit-stand desk <span>$549 each</span></div>
-      <fieldset>
-        <legend>Quantity</legend>
-        <div class="choices">
-          <label><input type="radio" name="desks" value="49"><span>49</span></label>
-          <label><input type="radio" name="desks" value="50" checked><span>50</span></label>
-          <label><input type="radio" name="desks" value="120"><span>120</span></label>
-          <label><input type="radio" name="desks" value="200"><span>200</span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Extra discount</legend>
-        <div class="choices">
-          <label><input type="radio" name="extra" value="0"><span>0%</span></label>
-          <label><input type="radio" name="extra" value="3" checked><span>3%</span></label>
-          <label><input type="radio" name="extra" value="5"><span>5%</span></label>
-          <label><input type="radio" name="extra" value="6"><span>6%</span></label>
-          <label><input type="radio" name="extra" value="12"><span>12%</span></label>
-        </div>
-      </fieldset>
-      <p class="hint">A manager reviews extra discounts over 5% or one-time totals over $50,000 before tax. The volume discount alone never triggers review.</p>
-    </div>
-    <div class="receipt" aria-live="polite" aria-atomic="true">
-      <dl>
-        <div><dt id="order">50 desks at list price</dt><dd id="list">$27,450.00</dd></div>
-        <div><dt id="tier">Volume discount · 10%</dt><dd id="tier-value">−$2,745.00</dd></div>
-        <div><dt id="reduction">Extra discount · 3%</dt><dd id="extra-value">−$741.15</dd></div>
-        <div class="total"><dt>Before tax</dt><dd id="total">$23,963.85</dd></div>
-      </dl>
-      <div class="outcome"><b id="route">Within policy</b><p id="why">The volume rate doubles at 50. At the same extra discount, 50 desks cost $825.42 less than 49.</p></div>
-    </div>
-  </div>
-  <p class="legend">Interactive example using the demo catalog. All calculations run here in your browser. No orders are placed.</p>
-</section>
-
-    <div class="more">
-<details id="revenue-cloud">
-  <summary><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> <span>Inside the Revenue Cloud integration</span> <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-  <div class="inside two">
-    <div><h4>One catalog across channels</h4><p>I made Revenue Cloud the source for the catalog, list prices and volume tiers. Salesforce flows send updates to Stripe. The voice and MCP tools use a shared pricing service that reads those prices and recalculates each line from the products and quantities.</p></div>
-    <div><h4>From an agent request to a quote</h4><p>I used the Place Sales Transaction API to create and price the formal quote in one call. A unique reference lets a retry find the original quote. Flow handles approvals. For an approved quote, Apex creates a Stripe quote and returns the reference to the agent.</p></div>
-    <div><h4>Keeping tax and discounts consistent</h4><p>I built a tax adapter that brings Stripe Tax estimates into Revenue Cloud. For a 10% volume discount followed by 3% off the reduced price, the effective discount is 12.7%. I use a Stripe coupon only if the result matches the approved total to the cent. Otherwise I send the net price.</p></div>
-    <div><h4>Two billing paths</h4><p>A self-service buyer accepts a quote to start billing. For a negotiated deal, the rep activates a Salesforce order. My integration turns one-time items into invoices with purchase order numbers and payment terms, and recurring items into subscription schedules.</p></div>
-    <div><h4>From an AI service line to a contract</h4><p>For Summit Assist, my Apex integration creates a Metronome contract from the order. One test checks a 12-month agreement with a $1,000 monthly commitment, 45-day payment terms and a negotiated rate of $3.50 per million input tokens.</p></div>
-    <div><h4>Connecting the services</h4><p>I used OAuth with a signed JWT for calls from the Worker to Salesforce, and HMAC for signed requests back to the Worker. My Apex integration calls Metronome through a Salesforce Named Credential.</p></div>
-    <div><h4>Keeping rate cards in sync</h4><p>I built a Salesforce Flow that sends a new token rate to Metronome. After Metronome accepts it, Revenue Cloud adds a rate for the same hour and keeps the old entry for reference.</p></div>
-    <div><h4>Closing the loop in Salesforce</h4><p>Stripe events update the quote after acceptance or cancellation. Billing Sync brings invoice status back to the account and, where applicable, the quote or order. If a payment fails, a webhook creates a follow-up case for the rep. Payment closes it.</p></div>
-  </div>
-</details>
-<details id="delivery">
-  <summary><svg class="icon case" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="M8 6V3h8v3M2 11a24 24 0 0 0 20 0M12 12v3"/></svg> <span>How I priced the AI service</span> <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-  <div class="inside two">
-    <div><h4>Five self-service plans</h4><p>I modeled a free trial with expiring credits, pay-as-you-go with automatic top-ups, a subscription with monthly credits, a tiered plan and a team plan with pooled credits. Customers could also buy an extra usage bundle.</p></div>
-    <div><h4>Enrollment and activation</h4><p>I built two self-service paths. A customer can start at Stripe Checkout or request a prepaid commitment through Quinn. On the voice path, the contract activates only when the first invoice is paid. Higher-risk requests go to a specialist for review.</p></div>
-    <div><h4>What a question costs</h4><p>One question can require several Claude calls. I track input and output tokens separately and tag each event by message and token type. If an event is sent again, Metronome can recognize the duplicate.</p></div>
-    <div><h4>What the dealer owes</h4><p>Metronome applies the plan or negotiated rates and draws down prepaid credit. Stripe handles billing. Riley can report usage, charges and remaining balance. I also built a dashboard for recurring revenue, receivables, credits and payment recovery.</p></div>
-  </div>
-</details>
-
-      <details id="quality">
-        <summary><span class="metric">18/18</span> <span>Voice agent tests passed</span> <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-        <div class="inside">
-          <p>All nine tests for each agent passed on November 9 and again on November 14, 2026, after the move to Cloudflare Workers and before the Revenue Cloud integration. I used simulated callers, an LLM judge and checks on the exact tools and parameters the agents used. The tests read Stripe test data and simulated any changes to billing records.</p>
-          <div class="two">
-            <div><h4>Quinn · Purchase approval</h4><p>A dealer asked for $250 in print credit. I tested that Quinn read back the terms and waited for explicit consent. The test verified that Quinn requested a preview and made no purchase request while waiting.</p></div>
-            <div><h4>Riley · Billing accuracy</h4><p>Riley reported 9,466 pages, a $53.59 overage and an estimated bill of $102.59. I checked those figures against Stripe. Riley also distinguished an estimate from a final invoice.</p></div>
-          </div>
-          <p><b>Post-call evaluation.</b> I configured checks for consent, the source of each number the agent read back and whether the caller reached the right agent. To verify a financial action, I also check the underlying billing record.</p>
-        </div>
-      </details>
-<details id="engineering">
-  <summary><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg> <span>Agent testing, system traces and rollout</span> <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-  <div class="inside two">
-    <div><h4>Two agents on a browser call</h4><p>I built Dana, a test caller, and connected two ElevenLabs sessions so Dana and Quinn can speak in a browser. I can stage a new order, a discount negotiation or a price check. A live panel follows the quote through the MCP status tool and shows what Stripe actually recorded.</p></div>
-    <div><h4>One service for the agents</h4><p>I moved the TypeScript service to Cloudflare Workers with D1 storage. I built a timeline that shows individual requests to Salesforce, Stripe, Metronome and Claude. I can replay the sequence and inspect timings without logging raw requests or payment details.</p></div>
-    <div><h4>Checking the billing records</h4><p>A subscription change from five to eight seats produced a $99.69 proration preview in Stripe test mode. The charge matched the preview, and retrying the request caused no second charge. I also wrote 30 Apex test methods across seven classes using simulated external responses.</p></div>
-    <div><h4>How I would run a client pilot</h4><p>I would start with read-only pricing and compare responses across channels. Before enabling purchases, I would verify caller identity, run a complete manager review on an agent-generated quote and reconcile the invoice with the approved terms.</p></div>
-  </div>
-</details>
-
-    </div>
-  </div>
-</section>
-
+  <section class="teaser" id="lab-preview" aria-labelledby="preview-title">
+<div class="wrap peek"><div><div class="label">Independent AI Lab</div>
+<h2 id="preview-title">AI agents for commerce and billing</h2>
+<p>I built a sales agent, a billing agent and an AI buyer to test how they handle prices, approvals and payments. Follow an order through the system or try the business rules yourself.</p>
+<a class="btn primary" href="./ai-lab/">Explore the AI Lab <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+<a class="preview-art" href="./ai-lab/#architecture" aria-label="View all three AI Lab architecture diagrams"><span class="cap"><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> System architecture <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span><img src="./ai-lab/system.svg" width="732" height="355" loading="lazy" alt="Voice and MCP channels, Cloudflare, Salesforce, Stripe and Metronome"></a></div></section>
   <section class="wrap block about" id="about" aria-labelledby="bio-title">
   <div class="bio">
     <div class="label">About me</div>
@@ -910,46 +578,9 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && nav.classList.contains('expanded')){navigation(false);menu.focus()}
 });
 document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&& !menu.contains(e.target))navigation(false)});
-const rail=document.querySelector('.rail');
-const tabs=Array.from(rail.children);
-const panels=tabs.map(a=>document.querySelector(a.hash));
-rail.setAttribute('role','tablist');
-function choose(i) {
-  tabs.forEach((a,j)=>{
-    a.setAttribute('aria-selected',String(j===i));
-    a.tabIndex = j===i?0:-1;
-    panels[j].hidden=j!==i;
-  });
-}
-tabs.forEach((a,j)=>{
-  a.setAttribute('role','tab');
-  a.id='switch-'+panels[j].id;
-  a.setAttribute('aria-controls',panels[j].id);
-  panels[j].setAttribute('role','tabpanel');
-  panels[j].setAttribute('aria-labelledby',a.id);
-  panels[j].tabIndex=0;
-  function activate(i){
-    choose(i);
-    history.replaceState(null,'',tabs[i].hash);
-    tabs[i].focus({preventScroll:true});
-  }
-  a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();activate(j)});
-  a.addEventListener('keydown',e=>{
-    const key={ArrowRight:(j+1)%tabs.length,ArrowLeft:(j+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};
-    if(key[e.key]!==undefined){e.preventDefault();activate(key[e.key])}
-  });
-});
-function anchor(){
-  const i=tabs.findIndex(a=>a.hash===location.hash);
-  if(i>=0){choose(i);document.querySelector('.explorer').scrollIntoView({block:'start'})}
-  const target=document.getElementById(location.hash.slice(1));
-  if(target && target.matches('details'))target.open=true;
-}
-choose(0);
-anchor();
-window.addEventListener('hashchange',anchor);
 const links=Array.from(nav.querySelectorAll('a[href^="#"]'));
 const sections=links.map(a=>document.querySelector(a.hash));
+links.splice(1,0,nav.querySelector('[href="./ai-lab/"]'));sections.splice(1,0,document.querySelector("#lab-preview"));
 function track(){
   let pos=-1;
   sections.forEach((node,i)=>{if(node.getBoundingClientRect().top<window.innerHeight*.36)pos=i});
@@ -959,41 +590,6 @@ track();
 window.addEventListener('scroll',track,{passive:true});
 window.addEventListener('resize',track);
 
-// Independent, browser-only illustration of a single desk line in the demo catalog.
-function examplePrice(n,discount) {
-  const tier=n>=200?15:n>=50?10:5;
-  const cents=54900*n;
-  const afterVolume=cents*(100-tier)/100;
-  const total=Math.round(cents*(100-tier)*(100-discount)/10000);
-  return {tier,cents,afterVolume,total,byAmount:total>5000000,byDiscount:discount>5};
-}
-const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
-function dollars(cents){return usd.format(cents/100)}
-function showPricing(){
-  const target=id=>document.getElementById(id);
-  const read=name=>Number(document.querySelector('input[name="'+name+'"]:checked').value);
-  const change=(id,value)=>target(id).textContent=value;
-  const n=read('desks'),e=read('extra');
-  const {tier,cents,afterVolume,total,byAmount,byDiscount}=examplePrice(n,e);
-  change('order',n+' desks at list price');
-  change('list',dollars(cents));
-  change('tier','Volume discount · '+tier+'%');
-  change('tier-value',dollars(afterVolume-cents).replace('-','−'));
-  change('reduction','Extra discount · '+e+'%');
-  change('extra-value',dollars(total-afterVolume).replace('-','−'));
-  change('total',dollars(total));
-  const review=byAmount||byDiscount;
-  target('route').parentElement.classList.toggle('review',review);
-  change('route',review?'Manager review required':'Within policy');
-  const gap=dollars(examplePrice(49,e).total-examplePrice(50,e).total);
-  let detail='The volume rate doubles at 50. At the same extra discount, 50 desks cost '+gap+' less than 49.';
-  if(byDiscount&&byAmount) detail='Both limits apply. The extra discount exceeds 5% and the total exceeds $50,000.';
-  else if(byDiscount) detail='The extra '+e+'% exceeds the 5% limit. A manager must approve it before the buyer can accept.';
-  else if(byAmount) detail='The discount is within policy. The order exceeds $50,000 before tax, so a manager must review it.';
-  change('why',detail);
-}
-document.querySelector('.selectors').addEventListener('change',showPricing);
-showPricing();
 
 </script>
 </body>

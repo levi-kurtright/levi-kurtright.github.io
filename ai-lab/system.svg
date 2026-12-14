@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 132 732 355" role="img"><title>Summit Office Supply system architecture</title>
+<rect width="792" height="612" fill="white"/>
+<text x="36.00" y="148" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="9.1" font-weight="700" letter-spacing="1.14" textLength="99.759" lengthAdjust="spacingAndGlyphs">BUYER CHANNELS</text>
+<text x="246.00" y="148" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9.1" font-weight="700" letter-spacing="1.14" textLength="95.725" lengthAdjust="spacingAndGlyphs">SHARED SERVICE</text>
+<text x="550.00" y="148" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.1" font-weight="700" letter-spacing="1.14" textLength="123.546" lengthAdjust="spacingAndGlyphs">ENTERPRISE SYSTEMS</text>
+<rect x="36" y="161" width="166" height="130" rx="5" fill="#EDF4FD" stroke="#B5CAE9" stroke-width="0.75"/>
+<text x="47.00" y="180" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="11.8" font-weight="700" letter-spacing="0" textLength="140.350" lengthAdjust="spacingAndGlyphs">ElevenLabs voice agents</text>
+<text x="47.00" y="196" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="9.7" font-weight="400" letter-spacing="0" textLength="132.627" lengthAdjust="spacingAndGlyphs">Browser calls and web widgets</text>
+<path d="M47 206L191 206" stroke="#B5CAE9" stroke-width="0.8"/>
+<text x="61.39" y="225" fill="#102D49" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0" textLength="33.214" lengthAdjust="spacingAndGlyphs">Quinn</text>
+<text x="144.26" y="225" fill="#102D49" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0" textLength="27.487" lengthAdjust="spacingAndGlyphs">Riley</text>
+<path d="M101 221L136 221" stroke="#2057A3" stroke-width="1.2"/>
+<path d="M136 221L131.57 223.31 131.57 218.69Z" fill="#2057A3"/>
+<path d="M101 221L105.43 218.69 105.43 223.31Z" fill="#2057A3"/>
+<text x="62.87" y="240" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="9.9" font-weight="400" letter-spacing="0" textLength="30.256" lengthAdjust="spacingAndGlyphs">Orders</text>
+<text x="144.79" y="240" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="9.9" font-weight="400" letter-spacing="0" textLength="26.413" lengthAdjust="spacingAndGlyphs">Billing</text>
+<text x="60.05" y="254" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0" textLength="35.899" lengthAdjust="spacingAndGlyphs">13 tools</text>
+<text x="140.05" y="254" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0" textLength="35.899" lengthAdjust="spacingAndGlyphs">11 tools</text>
+<text x="81.41" y="278" fill="#425D72" font-family="Arial,Helvetica,sans-serif" font-size="9.8" font-weight="400" letter-spacing="0" textLength="75.180" lengthAdjust="spacingAndGlyphs">Claude Haiku 5.5</text>
+<rect x="36" y="316" width="166" height="64" rx="5" fill="#EDF4FD" stroke="#B5CAE9" stroke-width="0.75"/>
+<text x="47.00" y="334" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="11.8" font-weight="700" letter-spacing="0" textLength="113.425" lengthAdjust="spacingAndGlyphs">AI purchasing agent</text>
+<text x="47.00" y="349.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="9.9" font-weight="400" letter-spacing="0" textLength="108.953" lengthAdjust="spacingAndGlyphs">Claude as an MCP client</text>
+<text x="47.00" y="361.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="9.9" font-weight="400" letter-spacing="0" textLength="75.932" lengthAdjust="spacingAndGlyphs">Remote tool calls</text>
+<rect x="36" y="406" width="166" height="73" rx="5" fill="#EDF4FD" stroke="#B5CAE9" stroke-width="0.75"/>
+<text x="47.00" y="423" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="11.8" font-weight="700" letter-spacing="0" textLength="102.265" lengthAdjust="spacingAndGlyphs">Shopify storefront</text>
+<text x="47.00" y="438.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="9.9" font-weight="400" letter-spacing="0" textLength="109.509" lengthAdjust="spacingAndGlyphs">Quinn and Riley widgets,</text>
+<text x="47.00" y="450.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="9.9" font-weight="400" letter-spacing="0" textLength="117.195" lengthAdjust="spacingAndGlyphs">Summit Assist sign-up and</text>
+<text x="47.00" y="463.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="9.9" font-weight="400" letter-spacing="0" textLength="89.139" lengthAdjust="spacingAndGlyphs">Stripe payment links</text>
+<rect x="244" y="161" width="243" height="318" rx="7" fill="#EAF7F4" stroke="#A8D5CE" stroke-width="0.75"/>
+<text x="257.00" y="181" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="0" textLength="119.914" lengthAdjust="spacingAndGlyphs">Cloudflare Workers</text>
+<text x="257.00" y="196" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" letter-spacing="0" textLength="145.054" lengthAdjust="spacingAndGlyphs">TypeScript service  /  D1 storage</text>
+<rect x="256" y="210" width="219" height="81" rx="5" fill="#FFFFFF" stroke="#A8D5CE" stroke-width="0.75"/>
+<text x="267.00" y="228" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="11.7" font-weight="700" letter-spacing="0" textLength="171.604" lengthAdjust="spacingAndGlyphs">Agent tools and pricing engine</text>
+<text x="267.00" y="243.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" letter-spacing="0" textLength="146.743" lengthAdjust="spacingAndGlyphs">/pricing calculates the order total.</text>
+<text x="267.00" y="255.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" letter-spacing="0" textLength="160.098" lengthAdjust="spacingAndGlyphs">Tool routes handle quotes, invoices,</text>
+<text x="267.00" y="268.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" letter-spacing="0" textLength="130.630" lengthAdjust="spacingAndGlyphs">usage, payments and credits.</text>
+<rect x="256" y="316" width="219" height="64" rx="5" fill="#FFFFFF" stroke="#A8D5CE" stroke-width="0.75"/>
+<text x="267.00" y="334" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="11.8" font-weight="700" letter-spacing="0" textLength="102.311" lengthAdjust="spacingAndGlyphs">MCP server   /mcp</text>
+<text x="267.00" y="349.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" letter-spacing="0" textLength="156.147" lengthAdjust="spacingAndGlyphs">JSON-RPC over Streamable HTTP</text>
+<text x="267.00" y="361.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" letter-spacing="0" textLength="150.088" lengthAdjust="spacingAndGlyphs">Four tools share the agent routes.</text>
+<rect x="256" y="400" width="219" height="69" rx="5" fill="#FFFFFF" stroke="#A8D5CE" stroke-width="0.75"/>
+<text x="267.00" y="417" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="11.8" font-weight="700" letter-spacing="0" textLength="128.538" lengthAdjust="spacingAndGlyphs">Summit Assist   /assist</text>
+<text x="267.00" y="432.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" letter-spacing="0" textLength="142.314" lengthAdjust="spacingAndGlyphs">Claude catalog and pricing tools</text>
+<text x="267.00" y="444.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" letter-spacing="0" textLength="141.211" lengthAdjust="spacingAndGlyphs">Input and output token metering</text>
+<text x="267.00" y="457.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="400" letter-spacing="0" textLength="134.531" lengthAdjust="spacingAndGlyphs">Five plans plus usage bundles</text>
+<path d="M365 316L365 292" stroke="#00685F" stroke-width="1.2"/>
+<path d="M365 292L367.77 297.32 362.23 297.32Z" fill="#00685F"/>
+<path d="M202 238L255 238" stroke="#2057A3" stroke-width="1.2"/>
+<path d="M255 238L249.68 240.77 249.68 235.23Z" fill="#2057A3"/>
+<text x="217.00" y="232" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="0" textLength="23.999" lengthAdjust="spacingAndGlyphs">Tools</text>
+<path d="M202 349L255 349" stroke="#2057A3" stroke-width="1.2"/>
+<path d="M255 349L249.68 351.77 249.68 346.23Z" fill="#2057A3"/>
+<text x="219.00" y="343" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="0" textLength="20.000" lengthAdjust="spacingAndGlyphs">MCP</text>
+<path d="M202 438L255 438" stroke="#2057A3" stroke-width="1.2"/>
+<path d="M255 438L249.68 440.77 249.68 435.23Z" fill="#2057A3"/>
+<text x="212.25" y="432" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="0" textLength="33.491" lengthAdjust="spacingAndGlyphs">Sign-up</text>
+<rect x="549" y="161" width="187" height="67" rx="5" fill="#F4F1FD" stroke="#CDC4E7" stroke-width="0.75"/>
+<text x="560.00" y="180" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" letter-spacing="0" textLength="93.787" lengthAdjust="spacingAndGlyphs">Salesforce RCA</text>
+<text x="560.00" y="195.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.1" font-weight="400" letter-spacing="0" textLength="111.741" lengthAdjust="spacingAndGlyphs">Catalog, quote and order</text>
+<text x="560.00" y="207.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.1" font-weight="400" letter-spacing="0" textLength="119.573" lengthAdjust="spacingAndGlyphs">11 Flows, 12 Apex classes</text>
+<rect x="549" y="262" width="187" height="65" rx="5" fill="#F4F1FD" stroke="#CDC4E7" stroke-width="0.75"/>
+<text x="560.00" y="281" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" letter-spacing="0" textLength="112.872" lengthAdjust="spacingAndGlyphs">Stripe Billing + Tax</text>
+<text x="560.00" y="296.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.1" font-weight="400" letter-spacing="0" textLength="110.602" lengthAdjust="spacingAndGlyphs">Quotes, tax and invoices</text>
+<text x="560.00" y="308.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.1" font-weight="400" letter-spacing="0" textLength="126.881" lengthAdjust="spacingAndGlyphs">Subscriptions and payments</text>
+<rect x="549" y="362" width="187" height="60" rx="5" fill="#F4F1FD" stroke="#CDC4E7" stroke-width="0.75"/>
+<text x="560.00" y="379" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" letter-spacing="0" textLength="67.365" lengthAdjust="spacingAndGlyphs">Metronome</text>
+<text x="560.00" y="394.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.1" font-weight="400" letter-spacing="0" textLength="101.612" lengthAdjust="spacingAndGlyphs">Contracts, usage rates</text>
+<text x="560.00" y="406.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.1" font-weight="400" letter-spacing="0" textLength="96.586" lengthAdjust="spacingAndGlyphs">and prepaid balances</text>
+<rect x="549" y="438" width="187" height="41" rx="5" fill="#F4F1FD" stroke="#CDC4E7" stroke-width="0.75"/>
+<text x="560.00" y="454" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="11.7" font-weight="700" letter-spacing="0" textLength="120.256" lengthAdjust="spacingAndGlyphs">Anthropic Claude API</text>
+<text x="560.00" y="469.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="9.8" font-weight="400" letter-spacing="0" textLength="114.944" lengthAdjust="spacingAndGlyphs">Answers and token counts</text>
+<path d="M475 224L509 224" stroke="#00685F" stroke-width="1.2"/>
+<path d="M509 224L509 197" stroke="#00685F" stroke-width="1.2"/>
+<path d="M509 197L548 197" stroke="#00685F" stroke-width="1.2"/>
+<path d="M548 197L542.68 199.77 542.68 194.23Z" fill="#00685F"/>
+<path d="M475 224L480.32 221.23 480.32 226.77Z" fill="#00685F"/>
+<text x="502.50" y="187" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="0" textLength="31.003" lengthAdjust="spacingAndGlyphs">Quotes</text>
+<path d="M475 275L548 275" stroke="#00685F" stroke-width="1.2"/>
+<path d="M548 275L542.68 277.77 542.68 272.23Z" fill="#00685F"/>
+<path d="M475 275L480.32 272.23 480.32 277.77Z" fill="#00685F"/>
+<text x="500.25" y="264" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="0" textLength="27.497" lengthAdjust="spacingAndGlyphs">Billing</text>
+<text x="492.64" y="290" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="8.45" font-weight="700" letter-spacing="0" textLength="42.720" lengthAdjust="spacingAndGlyphs">Webhooks</text>
+<path d="M475 422L505 422" stroke="#00685F" stroke-width="1.2"/>
+<path d="M505 422L505 395" stroke="#00685F" stroke-width="1.2"/>
+<path d="M505 395L548 395" stroke="#00685F" stroke-width="1.2"/>
+<path d="M548 395L542.68 397.77 542.68 392.23Z" fill="#00685F"/>
+<text x="507.49" y="386" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="0" textLength="27.013" lengthAdjust="spacingAndGlyphs">Usage</text>
+<path d="M475 455L548 455" stroke="#00685F" stroke-width="1.2"/>
+<path d="M548 455L542.68 457.77 542.68 452.23Z" fill="#00685F"/>
+<path d="M475 455L480.32 452.23 480.32 457.77Z" fill="#00685F"/>
+<text x="490.97" y="447" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="8.7" font-weight="700" letter-spacing="0" textLength="42.060" lengthAdjust="spacingAndGlyphs">Model call</text>
+<path d="M566 228L566 261" stroke="#573E93" stroke-width="1.2"/>
+<path d="M566 261L563.23 255.68 568.77 255.68Z" fill="#573E93"/>
+<path d="M566 228L568.77 233.32 563.23 233.32Z" fill="#573E93"/>
+<text x="577.00" y="241" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.4" font-weight="700" letter-spacing="0" textLength="124.307" lengthAdjust="spacingAndGlyphs">Quotes and orders to Stripe</text>
+<text x="577.00" y="253" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.4" font-weight="400" letter-spacing="0" textLength="97.695" lengthAdjust="spacingAndGlyphs">Payment status to RCA</text>
+<path d="M566 362L566 328" stroke="#573E93" stroke-width="1.2"/>
+<path d="M566 328L568.77 333.32 563.23 333.32Z" fill="#573E93"/>
+<text x="577.00" y="348" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="0" textLength="67.590" lengthAdjust="spacingAndGlyphs">Usage charges</text>
+<path d="M736 194L753 194" stroke="#573E93" stroke-width="1.2"/>
+<path d="M753 194L753 391" stroke="#573E93" stroke-width="1.2"/>
+<path d="M753 391L737 391" stroke="#573E93" stroke-width="1.2"/>
+<path d="M737 391L742.32 388.23 742.32 393.77Z" fill="#573E93"/>
+<text x="749" y="292" transform="rotate(-90 749 292)" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="9.4" font-weight="bold" fill="#573E93">Negotiated terms</text>
+</svg>

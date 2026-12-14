@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 132 732 342" role="img"><title>Contract terms and Claude usage flow into Metronome</title>
+<rect width="792" height="612" fill="white"/>
+<text x="36.00" y="148" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.1" font-weight="700" letter-spacing="1.14" textLength="202.315" lengthAdjust="spacingAndGlyphs">01   /   SET THE COMMERCIAL TERMS</text>
+<text x="420.00" y="148" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9.1" font-weight="700" letter-spacing="1.14" textLength="180.066" lengthAdjust="spacingAndGlyphs">02   /   MEASURE ACTUAL USAGE</text>
+<rect x="36" y="161" width="335" height="59" rx="5" fill="#F4F1FD" stroke="#CDC4E7" stroke-width="0.75"/>
+<text x="47.00" y="179" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="0" textLength="206.736" lengthAdjust="spacingAndGlyphs">Salesforce RCA   /   Enterprise order</text>
+<text x="47.00" y="194.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.55" font-weight="400" letter-spacing="0" textLength="249.223" lengthAdjust="spacingAndGlyphs">A rep activates an order with contract dates, payment</text>
+<text x="47.00" y="206.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.55" font-weight="400" letter-spacing="0" textLength="269.154" lengthAdjust="spacingAndGlyphs">terms, a monthly commitment and negotiated token rates.</text>
+<rect x="420" y="161" width="336" height="59" rx="5" fill="#EAF7F4" stroke="#A8D5CE" stroke-width="0.75"/>
+<text x="431.00" y="179" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="0" textLength="170.039" lengthAdjust="spacingAndGlyphs">Summit Assist   /   Claude API</text>
+<text x="431.00" y="194.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.55" font-weight="400" letter-spacing="0" textLength="253.334" lengthAdjust="spacingAndGlyphs">The assistant calls read-only catalog and pricing tools.</text>
+<text x="431.00" y="206.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.55" font-weight="400" letter-spacing="0" textLength="251.000" lengthAdjust="spacingAndGlyphs">I capture input and output tokens for every model call.</text>
+<path d="M203 220L203 240" stroke="#573E93" stroke-width="1.2"/>
+<path d="M203 240L200.23 234.68 205.77 234.68Z" fill="#573E93"/>
+<path d="M588 220L588 240" stroke="#00685F" stroke-width="1.2"/>
+<path d="M588 240L585.23 234.68 590.77 234.68Z" fill="#00685F"/>
+<rect x="36" y="241" width="335" height="58" rx="5" fill="#F4F1FD" stroke="#CDC4E7" stroke-width="0.75"/>
+<text x="47.00" y="258" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="11.7" font-weight="700" letter-spacing="0" textLength="197.643" lengthAdjust="spacingAndGlyphs">Custom Apex   /   Named Credential</text>
+<text x="47.00" y="273.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" letter-spacing="0" textLength="275.466" lengthAdjust="spacingAndGlyphs">When the order activates, my Apex code creates a contract</text>
+<text x="47.00" y="285.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" letter-spacing="0" textLength="250.395" lengthAdjust="spacingAndGlyphs">in Metronome with the dealer’s input and output rates.</text>
+<rect x="420" y="241" width="336" height="58" rx="5" fill="#EAF7F4" stroke="#A8D5CE" stroke-width="0.75"/>
+<text x="431.00" y="258" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="11.7" font-weight="700" letter-spacing="0" textLength="172.923" lengthAdjust="spacingAndGlyphs">Cloudflare Worker   /   Metering</text>
+<text x="431.00" y="273.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" letter-spacing="0" textLength="258.573" lengthAdjust="spacingAndGlyphs">I combine the Claude message ID and token type into a</text>
+<text x="431.00" y="285.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" letter-spacing="0" textLength="276.051" lengthAdjust="spacingAndGlyphs">transaction ID so retries never count the same usage twice.</text>
+<path d="M203 299L203 327" stroke="#573E93" stroke-width="1.2"/>
+<path d="M203 327L200.23 321.68 205.77 321.68Z" fill="#573E93"/>
+<path d="M588 299L588 327" stroke="#00685F" stroke-width="1.2"/>
+<path d="M588 327L585.23 321.68 590.77 321.68Z" fill="#00685F"/>
+<text x="125.50" y="317" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.35" font-weight="700" letter-spacing="0" textLength="66.505" lengthAdjust="spacingAndGlyphs">Contract terms</text>
+<text x="214.00" y="317" fill="#573E93" font-family="Courier New,monospace" font-size="9.45" font-weight="700" letter-spacing="0" textLength="141.773" lengthAdjust="spacingAndGlyphs">POST /v1/contracts/create</text>
+<text x="516.71" y="317" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9.35" font-weight="700" letter-spacing="0" textLength="60.286" lengthAdjust="spacingAndGlyphs">Usage events</text>
+<text x="599.00" y="317" fill="#00685F" font-family="Courier New,monospace" font-size="9.45" font-weight="700" letter-spacing="0" textLength="85.064" lengthAdjust="spacingAndGlyphs">POST /v1/ingest</text>
+<rect x="36" y="328" width="720" height="56" rx="5" fill="#EDF4FD" stroke="#B5CAE9" stroke-width="0.75"/>
+<text x="257.82" y="348" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="12.1" font-weight="700" letter-spacing="0" textLength="276.356" lengthAdjust="spacingAndGlyphs">Metronome   /   Apply the dealer’s contract rates</text>
+<text x="135.75" y="369" fill="#102D49" font-family="Arial,Helvetica,sans-serif" font-size="10.85" font-weight="400" letter-spacing="0" textLength="520.498" lengthAdjust="spacingAndGlyphs">Metronome prices input and output tokens by model, draws down prepaid credit and calculates any overage.</text>
+<path d="M203 384L203 404" stroke="#2057A3" stroke-width="1.2"/>
+<path d="M203 404L200.23 398.68 205.77 398.68Z" fill="#2057A3"/>
+<path d="M588 384L588 404" stroke="#2057A3" stroke-width="1.2"/>
+<path d="M588 404L585.23 398.68 590.77 398.68Z" fill="#2057A3"/>
+<rect x="36" y="405" width="335" height="60" rx="5" fill="#FFFFFF" stroke="#B5CAE9" stroke-width="0.75"/>
+<text x="47.00" y="423" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="11.7" font-weight="700" letter-spacing="0" textLength="199.591" lengthAdjust="spacingAndGlyphs">Stripe Billing   /   Invoice and collect</text>
+<text x="47.00" y="438.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" letter-spacing="0" textLength="249.785" lengthAdjust="spacingAndGlyphs">Stripe bills the monthly commitment and any overage.</text>
+<text x="47.00" y="450.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" letter-spacing="0" textLength="231.108" lengthAdjust="spacingAndGlyphs">Billing Sync returns payment status to Salesforce.</text>
+<rect x="420" y="405" width="336" height="60" rx="5" fill="#FFFFFF" stroke="#B5CAE9" stroke-width="0.75"/>
+<text x="431.00" y="423" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="11.7" font-weight="700" letter-spacing="0" textLength="172.941" lengthAdjust="spacingAndGlyphs">Riley and the usage dashboard</text>
+<text x="431.00" y="438.0" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" letter-spacing="0" textLength="250.980" lengthAdjust="spacingAndGlyphs">Riley retrieves charges and the prepaid balance. I can</text>
+<text x="431.00" y="450.5" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" letter-spacing="0" textLength="256.773" lengthAdjust="spacingAndGlyphs">compare estimated model cost with the customer price.</text>
+</svg>
