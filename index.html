@@ -2,513 +2,999 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Levi Kurtright: enterprise AI delivery and Revenue Cloud architect. Two voice AI agents that quote, bill, tax, credit and recover payments on Stripe Billing, with an automated test suite.">
-<meta property="og:title" content="Levi Kurtright">
-<meta property="og:description" content="Levi Kurtright: enterprise AI delivery and Revenue Cloud architect. Two voice AI agents that quote, bill, tax, credit and recover payments on Stripe Billing, with an automated test suite.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>Levi Kurtright | Enterprise Technology &amp; Applied AI</title>
+<meta name="description" content="Client work and independent engineering by Levi Kurtright. Executive advisory, enterprise delivery and AI systems tested against real business decisions.">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Levi Kurtright | Enterprise Technology &amp; Applied AI">
+<meta property="og:description" content="How I help executives choose technology, lead delivery teams and build AI systems. Explore the decisions behind my work.">
 <meta property="og:url" content="https://levi-kurtright.github.io/">
-<title>Levi Kurtright</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="canonical" href="https://levi-kurtright.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 38'%3E%3Crect fill='%23fff' width='46' height='38' rx='3'/%3E%3Cpath fill='%23102647' d='M1 2h7v27h10l-5 7H1z'/%3E%3Cpath fill='%230c56d9' d='M16 2h7v17L36 2h8L18 36h-2zm15 17 13 17h-9L26.6 25z'/%3E%3C/svg%3E">
 <style>
-/* Portfolio of a senior enterprise AI leader. Dark-primary, teal(Quinn)/amber(Riley) project identities.
-   Scales as a grid of project cards; voice agents are featured work with code links + technical case studies. */
-:root{
-  --bg:#0b0e13; --bg2:#0e1219; --panel:#141924; --panel2:#1a2030; --ink:#eef0f5; --mut:#99a2b2; --faint:#6b7486;
-  --line:#232a37; --line2:#1b222d;
-  --accent:#34d6c4; --quinn:#4fd6cb; --quinn-soft:#112a2c; --riley:#eaad52; --riley-soft:#2a2113;
-  --stripe:#9b93ff; --stripe-soft:#1e1d36;
-  --body:"Hanken Grotesk",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 44px -24px rgba(0,0,0,.85);
-  --maxw:1080px; color-scheme:dark;
-}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
-  --bg:#f4f2ec; --bg2:#faf9f5; --panel:#ffffff; --panel2:#f6f4ee; --ink:#15171c; --mut:#56607a; --faint:#8a92a4;
-  --line:#e6e2d7; --line2:#efece3;
-  --accent:#0d7a6f; --quinn:#0c7b86; --quinn-soft:#e2f0f1; --riley:#a85f00; --riley-soft:#f6ebd9;
-  --stripe:#5146d8; --stripe-soft:#ecebfc;
-  --shadow:0 1px 2px rgba(20,23,28,.04),0 10px 30px -16px rgba(20,23,28,.16); color-scheme:light;
-}}
-:root[data-theme="light"]{
-  --bg:#f4f2ec; --bg2:#faf9f5; --panel:#ffffff; --panel2:#f6f4ee; --ink:#15171c; --mut:#56607a; --faint:#8a92a4;
-  --line:#e6e2d7; --line2:#efece3;
-  --accent:#0d7a6f; --quinn:#0c7b86; --quinn-soft:#e2f0f1; --riley:#a85f00; --riley-soft:#f6ebd9;
-  --stripe:#5146d8; --stripe-soft:#ecebfc;
-  --shadow:0 1px 2px rgba(20,23,28,.04),0 10px 30px -16px rgba(20,23,28,.16); color-scheme:light;
-}
-:root[data-theme="dark"]{
-  --bg:#0b0e13; --bg2:#0e1219; --panel:#141924; --panel2:#1a2030; --ink:#eef0f5; --mut:#99a2b2; --faint:#6b7486;
-  --line:#232a37; --line2:#1b222d;
-  --accent:#34d6c4; --quinn:#4fd6cb; --quinn-soft:#112a2c; --riley:#eaad52; --riley-soft:#2a2113;
-  --stripe:#9b93ff; --stripe-soft:#1e1d36; color-scheme:dark;
+:root {
+  color-scheme: light; --ink:#102544; --text:#3e536d; --blue:#104fcb; --light:#f2f7fe;
+  --border:#d8e2f0; --brand:#104dc4; --head:78px; --gutter:7.4vw;
+  --serif:Georgia, "Times New Roman", serif; --sans:"Helvetica Neue", Arial, sans-serif;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:
-    radial-gradient(1200px 560px at 84% -10%, color-mix(in srgb,var(--quinn) 13%, transparent), transparent 60%),
-    radial-gradient(1000px 520px at 6% 2%, color-mix(in srgb,var(--riley) 10%, transparent), transparent 55%),
-    var(--bg);
-  color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3,h4{margin:0;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;font-weight:800}
-p{margin:0}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-code{font-family:var(--mono);font-size:.86em}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:0;background:var(--panel);color:var(--ink);padding:10px 14px;border-radius:8px;z-index:50}
-.skip:focus{left:12px;top:12px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.55}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.58 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,summary{font:inherit;cursor:pointer;color:inherit}
+button{background:none;border:none;padding:0}
+button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid #1052ce;outline-offset:5px}
+::selection{background:#d1e6ff;color:#052656}
+h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}
+p{color:var(--text);text-wrap:pretty}
+svg{display:block;flex-shrink:0}
+.icon{width:1.2em;height:1.2em}
+.wrap{width:min(calc(100% - var(--gutter) * 2),1216px);margin-inline:auto}
+.skip{position:fixed;top:-120px;left:20px;z-index:50;background:white;padding:12px 22px}
+.skip:focus{top:10px}
+header{position:sticky;top:0;z-index:10;background:#fffffff7;border-bottom:1px solid var(--border)}
+.navline,nav,.brand,.btn,.actions,.li,.menu,.textlink{display:flex;align-items:center}
+.navline{height:calc(var(--head) - 1px);gap:32px}
+.brand{gap:14px;margin-right:auto;font-size:22px;font-weight:650;letter-spacing:-.85px}
+.mark{width:41px}
+nav{gap:clamp(24px,3vw,46px);font-weight:500;font-size:15px;letter-spacing:-.18px}
+nav a{padding:8px 0;position:relative}
+nav a:hover,nav a[aria-current],.textlink:hover{color:var(--blue)}
+nav a[aria-current]:after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue)}
+.li span,.menu{display:none}
+.li:before{content:'';position:absolute;left:-1.5vw;height:21px;border-left:1px solid var(--border)}
+.li svg{width:23px;height:23px}
+.btn,.textlink{justify-content:center;gap:13px;font-size:15px;font-weight:550;line-height:1.25;letter-spacing:-.18px;transition:background .2s,border-color .2s,color .2s}
+.btn{padding:15px 23px;border:1px solid transparent;border-radius:7px;min-height:51px}
+.contact{background:var(--ink);color:white;padding:11px 18px;min-height:42px;font-size:14px;gap:16px}
+.primary{background:var(--blue);color:white;box-shadow:0 3px 7px #0a4cb41a}
+.primary:hover,.contact:hover{background:#073791}
+.secondary{border-color:#b7cbe5;background:#ffffffc9;gap:11px}
+.secondary .icon{color:var(--brand);width:20px;height:20px}
+.secondary:hover{border-color:var(--blue);color:var(--blue);background:white}
+.actions{gap:16px;flex-wrap:wrap}
+.hero{background:linear-gradient(107deg,#fcfdff 0%,#f6f9ff 48%,#e5f0ff 100%);overflow:hidden}
+.hero .wrap{position:relative}
+.ribbon{position:absolute;pointer-events:none;width:max(73%,55vw);left:38%;height:100%;top:0}
+.intro{position:relative;padding:clamp(66px,6.2vw,99px) 0 clamp(66px,6.2vw,99px)}
+.label{color:var(--blue);display:flex;align-items:center;gap:13px;font-size:12px;line-height:1.45;font-weight:650;text-transform:uppercase;letter-spacing:2px}
+.label:before{content:'';width:33px;border-top:2px solid currentColor}
+h1,h2{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(66px,6.25vw,92px);line-height:1.06;letter-spacing:-.055em;margin:23px 0 22px}
+h1 em{color:var(--brand);letter-spacing:-.056em}
+.intro p{max-width:min(47%,525px);font-size:clamp(18px,1.5vw,21px);line-height:1.55;letter-spacing:-.23px}
+.intro .actions{margin-top:32px}
+.metrics{border-block:1px solid var(--border)}
+.numbers{display:grid;grid-template-columns:1fr 1.09fr 1.1fr 1.05fr;padding:37px 0 38px}
+.numbers>div{display:flex;gap:17px;padding-left:clamp(18px,2.75vw,46px);padding-right:18px;border-left:1px solid var(--border)}
+.numbers>div:first-child{border:0;padding-left:0}
+.numbers>div:last-child{padding-right:0}
+.numbers .icon{margin-top:5px;width:30px;height:30px;stroke-width:1.45;color:var(--blue)}
+.numbers strong{display:block;font:normal clamp(36px,3.1vw,47px)/1 var(--serif);letter-spacing:-.045em;font-variant-numeric:lining-nums}
+.numbers small{font-size:.79em}
+.numbers span{font-size:15px;line-height:1.4;color:var(--text);display:block;max-width:182px;margin-top:8px;text-wrap:pretty}
+.block{padding-block:clamp(65px,6vw,96px)}
+h2{font-size:clamp(43px,4.1vw,64px);line-height:1.1;letter-spacing:-.045em;margin:13px 0 35px}
+.clients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.4vw,38px)}
+.card{display:flex;flex-direction:column}
+.art{overflow:hidden;border-radius:10px;background:var(--light)}
+.visual{width:100%;height:auto;transition:transform .45s}
+.card:hover .visual{transform:scale(1.05)}
+.tag,.dialog-head span{font-size:11px;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase;font-weight:650}
+.tag{margin:25px 0 12px}.tag span{padding:0 .32em}
+.card h3,.lab h3{font:normal clamp(28px,2.35vw,36px)/1.16 var(--serif);text-wrap:balance;letter-spacing:-.036em}
+.card p{margin:13px 0 22px;font-size:16px}
+.textlink{width:fit-content;justify-content:flex-start;color:var(--blue);font-weight:600;gap:10px}
+.card .textlink{margin-top:auto}
+.textlink svg{transition:transform .2s}
+.card:hover .textlink svg,.textlink:hover .next{transform:translateX(4px)}
+.card:hover h3,.textlink:hover{color:var(--blue)}
+.library .study{display:none}
+.library .study:target{display:block;padding:32px 0}
+dialog{max-width:min(680px,94vw);width:100%;max-height:89vh;max-height:89dvh;padding:0;overscroll-behavior:contain;color:var(--ink);border-radius:14px;border:0;box-shadow:0 24px 90px #001c4b33}
+dialog::backdrop{background:rgb(15 39 74 / 44%);backdrop-filter:blur(4px)}
+html:has(dialog[open]){overflow:hidden}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:12px 24px 12px 36px;position:sticky;top:0;background:white;z-index:1;border-bottom:1px solid var(--border)}
+.dialog-head span{color:var(--text)}
+.dismiss,.menu{align-items:center;justify-content:center;width:38px;height:38px}
+.dismiss{display:flex;border-radius:50%;background:var(--light)}
+.dismiss:hover{background:#dfeafa}
+.reader{padding:32px 36px 38px}
+.study h2{font-size:clamp(33px,3.3vw,44px);margin-bottom:22px}
+.study h3{font-size:18px;letter-spacing:-.45px;margin:22px 0 5px}
+.study .highlight{border-left:3px solid var(--blue);padding:12px 18px;background:var(--light);font-weight:500;color:var(--ink)}
+.study .textlink{margin-top:28px;border-top:1px solid var(--border);padding-top:24px;width:100%}
+.ribbon{mask-image:linear-gradient(to right,transparent 12%,black 32%)}
+@media(min-width:960px) and (max-height:800px){
+ .intro{padding-block:clamp(38px,6.3vh,57px)}
+ .intro p{font-size:18px;max-width:min(48%,520px)}
+ h1{font-size:clamp(64px,5.95vw,81px);margin-block:17px}
+ .intro .actions{margin-top:25px}
+ .numbers{padding-block:26px}
+}
+.lab,footer{background:linear-gradient(120deg,#f5f9ff,#eaf2ff);border-block:1px solid var(--border)}
+.labgrid,.about{display:grid;grid-template-columns: .94fr 1.12fr;gap:7%;align-items:start}
+.memo p,.bio p{font-size:17px}
+.memo p+p,.inside p+p,.bio p+p{margin-top:16px}
+.memo .lead,.bio .lead{font-size:clamp(20px,1.65vw,25px);line-height:1.42;letter-spacing:-.5px;color:var(--ink)}
+.memo .textlink{margin-top:25px}
+.explorer{border:1px solid #cddbec;border-radius:14px;background:#fff;box-shadow:0 10px 30px #1449a00d;overflow:hidden}
+.rail{position:relative;display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--border)}
+.rail a{flex:1;font-size:15px;font-weight:550;line-height:1.4;text-align:center;border-bottom:3px solid transparent;padding:19px 0 16px;color:var(--text)}
+.rail a:hover{background:var(--light)}
+.rail a[aria-selected=true]{color:var(--blue);border-color:var(--blue)}
+.rail a:focus-visible{outline-offset:-5px}
+.scenario{padding:26px 6% 24px}
+.lab h3{font-size:clamp(25px,2vw,31px);text-wrap:pretty}
+.scenario ol{padding:0;margin:21px 0 0;counter-reset:steps;list-style:none}
+.scenario li{position:relative;color:var(--text);font-size:15.5px;padding:0 0 17px 43px;line-height:1.5}
+.scenario li:last-child{padding-bottom:0}
+.scenario li:before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:0;font-size:13px;font-weight:600;color:var(--blue);background:#e9f2ff;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;z-index:1}
+.scenario li:not(:last-child):after{content:'';position:absolute;left:13.5px;top:0;bottom:0;border-left:1px solid #c3d7f9}
+b{font-weight:600;color:var(--ink)}
+.testmode{font-size:13px;color:#495f7b;padding:13px 6%;border-top:1px solid var(--border);background:#f8fbff;text-wrap:pretty}
+.more{margin-top:45px;border-bottom:1px solid #ccdcef}
+details{border-top:1px solid #ccdcef;scroll-margin-top:20px}
+summary{display:flex;align-items:center;gap:16px;font-size:18px;line-height:1.35;letter-spacing:-.3px;font-weight:550;list-style:none;padding:23px 0}
+summary:hover{color:var(--blue)}
+summary::-webkit-details-marker{display:none}
+summary .icon{color:var(--blue)}
+.metric,summary .layers{width:52px;text-align:center;color:var(--blue)}
+summary .plus{margin-left:auto;transition:transform .2s}
+details[open] summary .plus{transform:rotate(45deg)}
+.inside{padding-bottom:28px;max-width:1020px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 5%}
+.inside .two{margin:22px 0}
+.about{grid-template-columns:.93fr 1fr;gap:10%}
+.bio h2{margin-bottom:22px}
+.location{display:flex;align-items:center;gap:7px;margin-top:24px;color:var(--blue);font-size:15px;font-weight:500}
+.roles h3{font:normal 30px/1.2 var(--serif);letter-spacing:-1px;margin-bottom:18px}
+.roles div{padding:18px 0;border-top:1px solid var(--border)}
+.roles div:last-child{padding-bottom:0}
+h4{font-weight:600;font-size:17px;letter-spacing:-.35px;margin-bottom:4px}
+footer{border-bottom:none}
+.reach,.end,.end a,.location{display:flex;align-items:center}
+.reach{padding:60px 0;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.reach h2{margin-bottom:0}
+.end{border-top:1px solid #c9d9ef;gap:34px;font-size:14px;color:var(--text);padding:22px 0}
+.end a{gap:7px}
+.end a:hover{color:var(--blue)}
+.end span{margin-right:auto}
+.end svg{width:15px}
+@media(min-width:1700px){.ribbon{left:42%;width:calc(55vw + 140px);mask-image:linear-gradient(90deg,transparent 7%,black 23%)}}
+@media(max-width:1100px){
+ :root{--gutter:5vw}
+ .ribbon{left:40%;mask-image:linear-gradient(90deg,transparent 15%,black 36%)}
+ .numbers>div{padding-left:18px;gap:12px}
+ .numbers .icon{width:26px;height:26px}
+ .numbers span{font-size:14px}
+ .tag{font-size:10px;letter-spacing:1.1px}
+ .labgrid,.about{gap:5%}
+}
+@media(max-width:950px){
+ :root{--head:71px}
+ .navline{gap:23px}
+ .intro p{max-width:52%}
+ h1{font-size:6.95vw}
+ .intro .btn{font-size:14px;padding:13px 17px;gap:9px;min-height:47px}
+ .ribbon{left:42%;width:74%}
+ .numbers>div{display:block;padding-inline:20px}
+ .numbers .icon{display:none}
+ .numbers{padding:28px 0}
+ .card h3{font-size:25px}
+ .card p,.roles p,.bio p:not(.lead),.memo p:not(.lead){font-size:15.5px}
+ .clients{gap:19px}
+ .labgrid{grid-template-columns:.85fr 1.1fr;gap:4%}
+}
+@media(max-width:805px){
+ .menu{display:flex}
+ .menu[aria-expanded=false] .close,.menu[aria-expanded=true] .menu{display:none}
+ .navline{gap:11px}
+ .brand{font-size:20px;gap:10px}.mark{width:34px}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;box-shadow:0 10px 14px #18397217;border-block:1px solid var(--border);padding:12px var(--gutter);font-size:16px}
+ nav.expanded{display:grid;gap:3px}
+ nav a{width:fit-content;padding:11px 0}
+ .li{gap:8px}.li span{display:inline}.li:before{display:none}
+ .intro .actions{gap:10px}.intro p{font-size:17px;max-width:55%}
+ .intro{padding-block:53px}
+ .labgrid,.about{grid-template-columns:1fr;gap:32px}
+ .labgrid .memo .lead,.bio .lead{font-size:21px}
+ .clients{grid-template-columns:1fr;gap:32px}
+ .card{display:grid;grid-template-columns:36% 1fr;gap:0 24px}
+ .art{grid-row:1/span 4;align-self:start;margin-top:4px}
+ .tag{margin:0 0 8px}
+ .card p{margin:8px 0 12px}
+ .card h3{text-wrap:pretty}
+ .label{font-size:11px;letter-spacing:1.6px}
+ .reach{padding:44px 0}
+}
+@media(max-width:680px){
+ :root{--gutter:6vw;--head:65px}
+ .hero .wrap{position:relative}
+ .intro{padding:42px 0 calc(28vw + 22px)}
+ h1{font-size:clamp(40px,11.5vw,69px);margin:18px 0;line-height:1.08}
+ .intro p{font-size:17px;max-width:510px;letter-spacing:-.05px}
+ .intro .actions{margin-top:22px}
+ .intro .btn{padding-inline:16px}
+ .ribbon{height:34vw;width:124vw;left:-12vw;top:auto;bottom:-3.6vw;mask-image:linear-gradient(90deg,transparent 0,black 30%)}
+ .contact{font-size:13px;padding:8px 12px;gap:7px;min-height:38px}
+ .numbers{grid-template-columns:repeat(2,1fr);gap:26px 0}
+ .numbers>div{padding-inline:20px 0}
+ .numbers>div:nth-child(odd){padding-inline:0 15px;border:none}
+ .numbers strong{font-size:34px}.numbers span{font-size:14px}
+ .block{padding-block:52px}
+ h2{font-size:39px;margin:12px 0 26px}
+ .clients{gap:38px}
+ .card{display:flex;gap:0}
+ .tag{font-size:11px;letter-spacing:1.3px;margin:18px 0 8px}
+ .card h3{font-size:28px}
+ .art{width:100%;margin:0}
+ .card p,.memo p:not(.lead),.bio p:not(.lead),.roles p{font-size:16px}
+ .card p{margin-bottom:17px}
+ .rail a{font-size:14px}
+ .scenario{padding:22px 5%}
+ .scenario li{padding-left:37px}
+ .two{grid-template-columns:1fr;gap:18px}
+ .testmode{font-size:12px}
+ summary{font-size:16px;gap:9px}
+ .metric,summary .layers{width:43px}
+ .dialog-head{padding:10px 12px 10px 22px}
+ .reader{padding:25px 22px}
+ .end{gap:18px;font-size:13px;flex-wrap:wrap}
+ .reach .actions{gap:12px}
+ .reach .btn{min-height:46px;font-size:14px;padding:12px 14px}
+}
+@media(max-width:475px){
+ .brand{font-size:18px;gap:8px}.mark{width:30px}
+ .label{font-size:10.5px;letter-spacing:1.35px;gap:9px}
+ .label:before{width:23px}
+ .navline{gap:6px}
+ .menu{width:30px}
+ .intro .btn{padding-inline:11px;gap:7px;font-size:13.5px}
+ .intro .actions{flex-wrap:nowrap}
+ .intro .primary{flex:1.2}
+ .intro .secondary{flex:1}
+ .end span{width:100%}
+ .reach .btn{width:100%}
+ .reach .actions{width:100%}
+}
+@media(max-width:374px){
+ .brand{font-size:16px;letter-spacing:-.6px;gap:6px}.brand .mark{width:26px}
+ .contact{padding-inline:9px;font-size:12px}.contact svg{display:none}
+ .intro .btn{font-size:13px;padding-inline:7px}
+ .intro .btn svg{display:none}
+ .label{font-size:10px;letter-spacing:1px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@media print{
+ header,footer .actions,.actions,.menu,.rail,.ribbon,.end a,.card .textlink,.study .textlink,dialog{display:none!important}
+ body{font-size:11pt} .wrap{width:100%}
+ .block,.intro,.numbers,.reach{padding:20px 0}
+ .intro p{max-width:none}
+ .scenario[hidden],.library .study,details>*{display:block}
+ .study,.card,.scenario,.roles div{break-inside:avoid}
+}
 
-/* header */
-header.bar{border-bottom:1px solid var(--line2)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
-.bar .me{font-family:var(--mono);font-size:.82rem;color:var(--ink);font-weight:500}
-.bar nav{display:flex;gap:20px;font-size:.9rem}
-.bar nav a{color:var(--mut)} .bar nav a:hover{color:var(--ink);text-decoration:none}
-@media(max-width:620px){.bar nav a.hideable{display:none}}
+@media(min-width:806px) and (max-width:950px){.card h3{min-height:3.48em}}
+@media(min-width:951px) and (max-width:1120px){.card h3{min-height:3.48em}}
+@media(min-width:1121px){.card h3{min-height:2.32em}}
+.scenario li:before{content:counter(steps) / ""}
+button.menu svg{width:22px;height:22px}
+.explorer{scroll-margin-top:18px}
+.scenario{scroll-margin-top:78px}
+.scenario:focus-visible{outline-offset:-4px}
+@media(min-width:806px){
+ .scenario{scroll-margin-top:clamp(235px,19vw,282px)}
+ .explorer{scroll-margin-top:clamp(175px,calc(19vw - 60px),222px)}
+}
+.price-example{border-top:1px solid #c8daf0;margin-top:50px;padding-top:44px;scroll-margin-top:8px}
+.price-example h3{margin:13px 0;font-size:clamp(31px,3vw,42px);line-height:1.14}
+.price-example .explain{max-width:755px;font-size:17px;line-height:1.55}
+.exercise{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #ccdbef;border-radius:14px;background:white;margin-top:25px;box-shadow:0 9px 27px #15458b0a;overflow:hidden}
+.selectors,.receipt{min-width:0;padding:clamp(23px,2.6vw,42px)}
+.product,.receipt dl>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.product{font-weight:600;font-size:20px;line-height:1.35;letter-spacing:-.45px}
+.product span{font-size:15px;font-weight:500;letter-spacing:0;color:var(--text)}
+.selectors fieldset{border:none;padding:0;margin:20px 0;min-width:0}
+.selectors legend{padding:0;margin:0 0 7px;font-size:14px;font-weight:600;color:var(--text)}
+.choices{display:flex;gap:8px}
+.choices label{display:block;position:relative;flex:1;cursor:pointer}
+.choices label span{display:block;font-weight:500;border-radius:7px;border:1px solid #bdcde3;line-height:42px;text-align:center}
+.choices input{margin:0;position:absolute;height:100%;width:100%;opacity:0;cursor:pointer}
+.choices label:hover span{border-color:var(--blue)}
+.choices input:checked+span{color:white;background:var(--blue);border-color:var(--blue);font-weight:600}
+.choices input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
+.price-example .hint{font-size:14px;line-height:1.45}
+.price-example .legend{margin-top:12px;font-size:13px;line-height:1.5;color:#455972}
+.receipt{background:#f9fbff;border-left:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between}
+.receipt dl>div{margin-bottom:13px;color:var(--text);font-size:16px}
+.receipt dl dd{font-variant-numeric:tabular-nums;font-weight:500;color:var(--ink)}
+.receipt .total{padding-top:15px;border-top:1px solid #cadaee;font-weight:600;color:var(--ink)}
+.total dd{font-size:clamp(23px,2.1vw,33px);letter-spacing:-.7px}
+.outcome{padding:16px 19px;background:#e5f6f2;border-radius:8px}
+.outcome b{color:#096356}
+.outcome.review{background:#fff3dd}
+.outcome.review b{color:#804207}
+.outcome p{font-size:15px;color:var(--ink);margin-top:4px;line-height:1.45}
+.price-example+.more{margin-top:30px}
+.memo .textlink+.textlink{margin-top:17px}
+@media(max-width:805px){.exercise{grid-template-columns:1fr}.receipt{border-left:none;border-top:1px solid var(--border)}}
+@media(max-width:520px){
+ .price-example{margin-top:32px;padding-top:32px}
+ .price-example .explain{font-size:16px}
+ .product{font-size:18px}
+ .product span,.price-example .hint{font-size:13px}
+ .selectors,.receipt{padding:20px 16px}
+ .choices{gap:5px;font-size:15px}
+ .receipt dl>div{font-size:14px}
+ .outcome{padding:13px}
+ .outcome p{font-size:14px}
+}
+@media(max-width:374px){.choices,.receipt dl>div{font-size:13px}.product{font-size:16px}}
 
-/* hero */
-.hero{padding-block:clamp(48px,8vw,96px) clamp(30px,5vw,52px)}
-.hero h1{font-size:clamp(2.1rem,4.8vw,3.25rem);margin-top:18px;max-width:22ch}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lede{font-size:clamp(1.05rem,2.3vw,1.28rem);color:var(--mut);max-width:60ch;margin-top:20px}
-.hero .lede b{color:var(--ink);font-weight:600}
-.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.stat{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:1.05rem;font-weight:800} .stat span{font-size:.76rem;color:var(--mut)}
-.wave{display:flex;align-items:flex-end;gap:5px;height:34px;margin-top:30px;max-width:230px}
-.wave i{flex:1;border-radius:3px;background:linear-gradient(180deg,var(--quinn),var(--riley));height:30%;opacity:.8}
-@media (prefers-reduced-motion:no-preference){.wave i{animation:eq 1.3s ease-in-out infinite}}
-.wave i:nth-child(2n){animation-delay:-.6s}.wave i:nth-child(3n){animation-delay:-.3s}.wave i:nth-child(5n){animation-delay:-.9s}.wave i:nth-child(7n){animation-delay:-.15s}
-@keyframes eq{0%,100%{height:20%}50%{height:92%}}
+/* Customer questions and business systems. */
+.lab-links{display:grid;justify-items:start;gap:13px;margin-top:23px}
+.lab-links .textlink,.memo .lab-links .textlink+.textlink{margin:0}
+.call-label,.node>span{font-size:11px;text-transform:uppercase;font-weight:650;letter-spacing:1.35px;line-height:1.35}
+.call-label{color:var(--blue);margin-bottom:10px}
+.tool-list{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 2px}
+.tool-list code{padding:3px 7px;font:12px/1.5 ui-monospace,Menlo,monospace;background:#edf4ff;border-radius:4px;color:#0e489e}
+.lab-section{padding-top:43px;border-top:1px solid #c8daf0;margin-top:50px;scroll-margin-top:8px}
+.lab-section>h3{margin:13px 0;font-size:clamp(31px,3vw,42px);line-height:1.14}
+.lab-section .explain{max-width:760px;font-size:17px;line-height:1.55}
+.agent-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:24px 0 17px;align-items:start}
+.agent-card,.flows{background:#fff;border:1px solid #ccdbef;border-radius:14px;padding:0 clamp(21px,2.2vw,34px);box-shadow:0 9px 27px #15458b0a}
+.agent-card{--tint:#eaf2ff;--tone:#104dc4;scroll-margin-top:22px}
+.riley{--tone:#00695c;--tint:#e3f6f0}
+.agent-heading{display:flex;gap:14px;align-items:center;padding:24px 0}
+.agent-icon{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--tone);flex-shrink:0}
+.agent-icon .icon{width:25px;height:25px}
+.agent-heading h4{font:normal 29px/1.1 var(--serif);letter-spacing:-1px;color:var(--tone);margin:0 0 2px}
+.agent-heading p,.tool-count{font-size:14px;line-height:1.4}
+.tool-count{margin-left:auto;color:var(--tone);font-weight:600;white-space:nowrap}
+.agent-card summary{padding:19px 0;font-size:16px;justify-content:space-between}
+.agent-card summary .icon{color:var(--tone);width:18px;height:18px}
+.agent-card summary:hover{color:var(--tone)}
+.agent-card details p{padding:0 10px 19px 0;font-size:15.5px;line-height:1.55;margin-top:-4px}
+.agent-card .textlink{color:var(--tone);margin:-4px 0 21px;font-size:14px}
+.escalate{max-width:930px;font-size:15px}
+.flows{margin-top:24px}
+.flow-title,.flow-end{display:flex;gap:14px;align-items:center}
+.flow-title{padding:26px 0 19px}
+.flow-title>span{font-size:14px;letter-spacing:.8px;color:var(--blue);font-weight:600}
+.flow-title h4{font-size:20px;line-height:1.3;margin:0;letter-spacing:-.55px}
+.flows .textlink{margin-left:auto;font-size:14px;flex-shrink:0;gap:6px}
+.process{display:grid;grid-template-columns:1fr 4% 1.12fr 4% 1.17fr 4% 1fr;align-items:stretch;border-bottom:1px solid var(--border);padding-bottom:25px}
+.process .icon{height:23px;width:23px;place-self:center;color:#527295}
+.node{padding:clamp(16px,1.4vw,22px);border-radius:9px}
+.node>span{display:block;color:var(--tone);margin-bottom:9px}
+.node b{display:block;letter-spacing:-.35px;font-size:17px;line-height:1.28;margin-bottom:6px}
+.node p{font-size:14.5px;line-height:1.48;color:#304962}
+.source{--tone:#144cb9;background:#ecf3ff}
+.service{--tone:#006653;background:#e7f7f2}
+.record{--tone:#5b4293;background:#f3f0ff}
+.bill{--tone:#3b5a7f;background:#eff4fa}
+.token-flow{grid-template-columns:1.32fr 6% 1fr 4% 1fr;align-items:center}
+.inputs{display:grid;gap:11px}
+.inputs .node{padding-block:14px}
+.inputs .node>span{margin-bottom:5px}
+.inputs .node b{font-size:16px;margin-bottom:4px}
+.join{height:51%;position:relative}
+.join:before{content:"";position:absolute;inset:0 54% 0 0;border:1px solid #718aaa;border-left:0;border-radius:0 6px 6px 0}
+.join:after{content:"";position:absolute;top:50%;left:46%;right:14px;border-top:1px solid #718aaa}
+.join .icon{position:absolute;top:50%;right:0;margin-top:-11px}
+.flow-end{padding:20px 0}
+.flow-end p{font-size:14px}
+@media(max-width:1020px){
+ .quote-flow{grid-template-columns:1fr 4% 1.1fr 4% 1.15fr 4% 1fr}
+ .node b{font-size:16px}
+ .node p{font-size:14px}
+ .node{padding:14px}
+ .agent-pair{gap:16px}
+}
+@media(max-width:805px){
+ .agent-pair{grid-template-columns:1fr}
+ .flow-title,.flow-end{flex-wrap:wrap;gap:10px}
+ .flow-end .textlink{margin:0}
+ .quote-flow,.token-flow{grid-template-columns:1fr}
+ .process>.icon,.join{height:32px;width:22px;transform:rotate(90deg);justify-self:center}
+ .join{transform:none;width:100%;height:46px}
+ .join:before{inset:0 25% auto;border:1px solid #718aaa;border-top:none;border-radius:0 0 6px 6px;height:16px}
+ .join:after{display:none}
+ .join .icon{transform:rotate(90deg);right:calc(50% - 11.5px);margin-top:0;top:16px;height:30px}
+ .inputs{grid-template-columns:1fr 1fr}
+ .node{padding:18px}
+ .node p{font-size:15px}
+ .node>span{margin-bottom:5px}
+}
+@media(max-width:600px){
+ .lab-section{padding-top:32px;margin-top:34px}
+ .lab-section .explain{font-size:16px}
+ .flows,.agent-card{padding-inline:17px}
+ .agent-heading{gap:10px;padding:19px 0}
+ .agent-icon{width:39px;height:39px}
+ .agent-icon .icon{width:21px;height:21px}
+ .agent-heading h4{font-size:26px}
+ .agent-heading p,.tool-count{font-size:13px}
+ .agent-card summary{font-size:15.5px}
+ .agent-card details p{font-size:15px}
+ .flow-title{display:grid;grid-template-columns:auto 1fr;gap:7px 9px}
+ .flow-title .textlink{grid-column:2;margin:0}
+ .flow-title h4{font-size:18px}
+ .node{padding:14px}
+ .inputs{grid-template-columns:1fr;padding-left:14px;border-left:2px solid #c1d1e8;position:relative}
+ .join{height:32px}
+ .join:before{display:none}
+ .join .icon{top:0}
+ .inputs:before{content:"+";position:absolute;left:-10px;top:calc(50% - 12px);text-align:center;width:18px;background:white;color:#446485;font-weight:600}
+ .lab-links .textlink{min-height:29px}
+ .lab-links{gap:7px}
+}
+@media(max-width:369px){.agent-icon{display:none}.agent-heading{gap:6px}}
+@media print{.agent-card,.node,.flow-title{break-inside:avoid}.agent-card details>p{display:block}}
 
-/* section scaffold */
-section{padding-block:clamp(30px,6vw,60px)}
-.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
-.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
-.sec-head p{color:var(--mut);max-width:52ch}
-
-/* legend */
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:.8rem;color:var(--mut)}
-.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
-.tag::before{content:"";width:7px;height:7px;border-radius:50%}
-.tag.live{color:var(--accent)} .tag.live::before{background:var(--accent)}
-.tag.demo{color:var(--riley)} .tag.demo::before{background:var(--riley)}
-.tag.plan{color:var(--faint)} .tag.plan::before{background:var(--faint)}
-.tag.stripe{color:var(--stripe)} .tag.stripe::before{background:var(--stripe)}
-
-/* project grid (scalable) */
-.projects{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:stretch}
-@media(max-width:780px){.projects{grid-template-columns:1fr}}
-.project{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:var(--shadow);overflow:hidden}
-@media(max-width:480px){.project{padding:20px}}
-.project::before{content:"";position:absolute;inset:0 0 auto;height:4px}
-.project.q::before{background:linear-gradient(90deg,var(--quinn),transparent)}
-.project.r::before{background:linear-gradient(90deg,var(--riley),transparent)}
-.ptop{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.kind{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
-.q .kind{background:var(--quinn-soft);color:var(--quinn)} .r .kind{background:var(--riley-soft);color:var(--riley)}
-.project h3{font-size:1.95rem}
-.project .role{color:var(--mut);margin-top:-6px}
-.project .desc{font-size:.97rem}@media(min-width:781px){.project .desc{min-height:6.6em}}
-.project .desc b{color:var(--ink);font-weight:700}
-.demo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--line2);border-radius:15px;padding:15px 16px;background:var(--bg2)}
-.cta{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:700 1rem/1 var(--body);color:#06201e;padding:13px 19px;border-radius:12px}
-.q .cta{background:var(--quinn)} .r .cta{background:var(--riley)}
-.cta .dot{width:9px;height:9px;border-radius:50%;background:#06201e;position:relative}
-.r .cta,.r .cta .dot{color:#2a1c04}
-@media (prefers-reduced-motion:no-preference){.cta .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid currentColor;opacity:.5;animation:ping 1.9s ease-out infinite}}
-@keyframes ping{0%{transform:scale(.6);opacity:.6}100%{transform:scale(1.9);opacity:0}}
-.demo small{color:var(--mut);font-size:.78rem;max-width:30ch}
-.transcript{font-family:var(--mono);font-size:.8rem;line-height:1.75;background:var(--bg2);border:1px solid var(--line2);border-radius:13px;padding:15px;overflow-x:auto;white-space:pre}
-.transcript .you{color:var(--mut)} .transcript .sq{color:var(--quinn)} .transcript .sr{color:var(--riley)} .transcript .st{color:var(--stripe)}
-
-/* case study */
-.case{border-top:1px solid var(--line2);padding-top:14px;margin-top:auto}
-.case>summary{cursor:pointer;font-weight:700;font-size:.95rem;list-style:none;display:flex;align-items:center;gap:9px}
-.case>summary::-webkit-details-marker{display:none}
-.case>summary::before{content:"›";font-family:var(--mono);transition:transform .2s;color:var(--mut)}
-.case[open]>summary::before{transform:rotate(90deg)}
-.csgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;margin-top:16px}
-@media(max-width:560px){.csgrid{grid-template-columns:1fr}}
-.cs{min-width:0}
-.cs h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-bottom:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.cs h4 .mini{font-size:.6rem;padding:2px 7px}
-.cs p,.cs ul{font-size:.88rem;color:var(--ink);margin:0}
-.cs ul{padding-left:1.1em} .cs li{margin:3px 0}
-.cs.full{grid-column:1/-1}
-.techrow{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-family:var(--mono);font-size:.72rem;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
-.chip.st{color:var(--stripe);border-color:color-mix(in srgb,var(--stripe) 40%,var(--line));background:var(--stripe-soft)}
-
-/* "more work" card */
-.more{display:flex;flex-direction:column;justify-content:center;gap:12px;border:1px dashed var(--line);background:transparent;box-shadow:none}
-.more h3{font-size:1.4rem} .more p{color:var(--mut);font-size:.92rem}
-.more .lnk{font-weight:700}
-
-/* quote-to-cash loop */
-.q2c .lede{color:var(--mut);max-width:64ch;margin-top:12px;font-size:1.05rem}
-.q2c .lede b{color:var(--ink)}
-.loop{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:step}
-@media(max-width:900px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.loop{grid-template-columns:1fr}}
-.step{counter-increment:step;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column;gap:6px}
-.step::before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:.7rem;color:var(--faint)}
-.step .who{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
-.who.q{background:var(--quinn-soft);color:var(--quinn)}
-.who.r{background:var(--riley-soft);color:var(--riley)}
-.who.s{background:var(--stripe-soft);color:var(--stripe)}
-.step h3{font-size:1.06rem;font-weight:700;letter-spacing:-.01em}
-.step p{font-size:.85rem;color:var(--mut)}
-.step .proof{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:.7rem;color:var(--ink);overflow-wrap:anywhere}
-.loop-sub{margin-top:28px;font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.note{margin-top:16px;font-family:var(--mono);font-size:.74rem;color:var(--mut);border:1px dashed var(--line);border-radius:11px;padding:11px 13px;background:var(--bg2)}
-
-/* approach + diagram */
-.approach .lede{color:var(--mut);max-width:64ch;margin-top:12px;font-size:1.05rem}
-.approach .lede b{color:var(--ink)}
-.diagram{margin:24px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;overflow-x:auto;box-shadow:var(--shadow)}
-.dg{width:100%;height:auto;display:block;min-width:700px}
-.dg .t{font:700 15px var(--body);fill:var(--ink)}
-.dg .tb{font:700 14px var(--body);fill:var(--ink)}
-.dg .s{font:400 11px var(--mono);fill:var(--mut)}
-.dg .s.st{fill:var(--stripe)}
-.dg .l{font:500 10.5px var(--mono);fill:var(--mut);letter-spacing:.04em}
-.dg .box{fill:var(--bg2);stroke:var(--line);stroke-width:1.5}
-.dg .box.hi{stroke:var(--accent);stroke-width:2}
-.dg .e{stroke:var(--mut);stroke-width:1.6;fill:none}
-.dg .e.br{stroke:var(--riley);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
-.dg .lm{fill:var(--panel)}
-.dg .sp{fill:var(--stripe-soft);stroke:color-mix(in srgb,var(--stripe) 45%,var(--line));stroke-width:1.5}
-.dg .t.st,.dg .l.st{fill:var(--stripe)}
-.dg .ch{font:700 13px var(--body)} .dg .ch.q{fill:var(--quinn)} .dg .ch.r{fill:var(--riley)} .dg .ch.s{fill:var(--stripe)}
-.dg .it{font:400 12.5px var(--body);fill:var(--ink)}
-.dg .dq{fill:var(--quinn)} .dg .dr{fill:var(--riley)} .dg .ds{fill:var(--stripe)}
-.dg .e.wh{stroke:var(--stripe)}
-.diagram figcaption{margin-top:14px;font-size:.88rem;color:var(--mut);max-width:72ch}
-.pillrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
-@media(max-width:640px){.pillrow{grid-template-columns:1fr 1fr}}
-.pill{font-size:.88rem;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);box-shadow:var(--shadow)}
-.pill b{display:block;color:var(--accent);font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
-
-/* enterprise impact */
-.impact .lede{color:var(--mut);max-width:64ch;margin-top:12px;font-size:1.05rem}
-.impactgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
-@media(max-width:720px){.impactgrid{grid-template-columns:1fr}}
-.ic{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);min-width:0}
-.ic .lab{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.ic h3{font-size:1.06rem;font-weight:700;letter-spacing:-.01em}
-.ic p{color:var(--mut);font-size:.92rem;margin-top:7px}
-.tcap{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:-8px}
-
-/* about */
-.about .inner{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:1.5fr 1fr;gap:32px;box-shadow:var(--shadow)}
-@media(max-width:780px){.about .inner{grid-template-columns:1fr}}
-.about h2{font-size:1.6rem;margin-top:12px}
-.about p{color:var(--mut);margin-top:14px;max-width:56ch}
-.about p b{color:var(--ink)}
-.disc{font-family:var(--mono);font-size:.72rem;color:var(--mut);border:1px dashed var(--line);border-radius:11px;padding:11px 13px;margin-top:16px;background:var(--bg2)}
-.links{display:flex;flex-direction:column;gap:10px;align-self:center}
-.links a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;padding:13px 16px;color:var(--ink);font-weight:600;background:var(--bg2)}
-.links a:hover{border-color:var(--accent);text-decoration:none}
-.links span{font-family:var(--mono);font-size:.72rem;color:var(--mut);margin-left:auto}
-footer{border-top:1px solid var(--line2);color:var(--mut);font-size:.84rem;padding-block:22px 42px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
 </head>
-<body>
-
-<a class="skip" href="#work">Skip to work</a>
-
-<header class="bar">
-  <div class="wrap">
-    <div class="me">Levi Kurtright</div>
-    <nav aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#quote-to-cash" class="hideable">Quote-to-cash</a>
-      <a href="#quality" class="hideable">Quality</a>
-      <a href="#impact" class="hideable">Impact</a>
-      <a href="#about">About</a>
-      <a href="https://github.com/levi-kurtright" target="_blank" rel="noopener">GitHub ↗</a>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <div class="wrap navline">
+    <a href="#top" aria-label="Levi Kurtright home" class="brand"><svg class="mark" viewBox="0 0 46 38" fill="none" aria-hidden="true"><path fill="#102647" d="M1 2h7v27h10l-5 7H1z"/><path fill="#0c56d9" d="M16 2h7v17L36 2h8L18 36h-2zm15 17 13 17h-9L26.6 25z"/></svg> Levi Kurtright</a>
+    <nav id="site-nav" aria-label="Main">
+      <a href="#work">Client work</a><a href="#ai-lab">AI lab</a><a href="#about">About</a>
+      <a class="li" aria-label="Levi on LinkedIn (opens in a new tab)" href="https://www.linkedin.com/in/levikurtright/" target="_blank" rel="noopener"><svg class="icon linkedin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2" stroke="none" fill="currentColor"/><path fill="white" stroke="none" d="M5.4 9.6H8V19H5.4ZM6.7 5.2a1.58 1.58 0 1 1 0 3.16 1.58 1.58 0 1 1 0-3.16M10.2 9.6h2.6v1.26q1.05-1.57 2.97-1.57 3.4 0 3.4 4.46V19h-2.8v-4.66q0-2.47-1.53-2.47-1.9 0-1.9 2.47V19H10.2Z"/></svg><span>LinkedIn</span></a>
     </nav>
+    <a href="#contact" class="btn contact">Get in touch <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5l14 14"/></svg></button>
   </div>
 </header>
-
-<main class="wrap">
-
-  <section class="hero" id="top" aria-labelledby="h-title">
-    <div class="eyebrow">Enterprise AI delivery &amp; transformation leader</div>
-    <h1 id="h-title">Enterprise AI that goes <em>beyond conversation.</em></h1>
-    <p class="lede">Nearly 20 years in the Salesforce ecosystem, taking how companies quote, bill, and serve customers from executive strategy to production systems. Enterprise architecture, applied AI, and hands-on engineering in one person. Below is working proof: <b>two voice agents that quote, discount, and tax an order, bill it as a subscription or by usage, sell prepaid credit, issue credits, recover failed card payments, and explain every charge on Stripe Billing</b>, with an automated test suite behind them.</p>
-    <div class="stats">
-      <div class="stat"><b>$95M+</b><span>programs delivered</span></div>
-      <div class="stat"><b>$55M+</b><span>troubled programs recovered</span></div>
-      <div class="stat"><b>40+</b><span>architects developed</span></div>
-    </div>
-    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  </section>
-
-  <section id="work" aria-labelledby="h-work">
-    <div class="sec-head">
-      <h2 id="h-work">Featured work</h2>
-      <p>Applied AI I designed, built, and tested end to end. Two voice agents, one quote-to-cash loop, wired to the Stripe API.</p>
-    </div>
-    <div class="legend">
-      <span class="tag live">Working build</span> deployed and tested
-      <span class="tag stripe">Stripe</span> real API calls, test mode
-      <span class="tag demo">Demo data</span> synthetic, no customer data
-      <span class="tag plan">Planned</span> not yet built
-    </div>
-
-    <div class="projects">
-
-      <!-- ===== PROJECT: QUINN ===== -->
-      <article class="project q" aria-labelledby="h-quinn">
-        <div class="ptop"><span class="kind">● Quoting agent</span><span class="tag live">Working build</span><span class="tag stripe">Stripe</span><span class="tag demo">Demo data</span></div>
-        <div>
-          <h3 id="h-quinn">Quinn</h3>
-          <div class="role">Voice quoting agent for a dealer order desk.</div>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <svg class="ribbon" aria-hidden="true" focusable="false" viewBox="0 0 860 540" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="thread" gradientUnits="userSpaceOnUse" x1="60" x2="858">
+       <stop stop-color="#bddafc" stop-opacity="0"/><stop offset=".2" stop-color="#77aaff" stop-opacity=".58"/>
+       <stop offset=".43" stop-color="#2967f2"/><stop offset=".61" stop-color="#073da7"/>
+       <stop offset=".79" stop-color="#175ef7"/><stop offset="1" stop-color="#70b4ff"/></linearGradient>
+      <linearGradient id="depth" x1="260" y1="390" x2="780" y2="205" gradientUnits="userSpaceOnUse">
+       <stop stop-color="#91ceff" stop-opacity="0"/><stop offset=".36" stop-color="#2898ff" stop-opacity=".4"/>
+       <stop offset=".65" stop-color="#275dee" stop-opacity=".55"/><stop offset="1" stop-color="#8ec8ff" stop-opacity=".6"/></linearGradient>
+      <pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".88" fill="#2666c2" opacity=".38"/></pattern>
+      <linearGradient id="dx"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".7"/><stop offset="1" stop-color="white" stop-opacity=".85"/></linearGradient>
+      <mask id="dm"><path d="M0 0H860V540H0Z" fill="url(#dx)"/></mask>
+    </defs>
+    <path d="M0 0H860V540H0Z" fill="url(#d)" mask="url(#dm)"/><g stroke="url(#depth)" stroke-width=".8"><path d="M0 399.0C330 595.0 476 -60.0 863 194.0"/><path d="M0 400.6C330 594.0 476 -57.3 863 198.0"/><path d="M0 402.2C330 592.9 476 -54.6 863 202.1"/><path d="M0 403.8C330 591.9 476 -51.9 863 206.1"/><path d="M0 405.5C330 590.9 476 -49.2 863 210.1"/><path d="M0 407.1C330 589.9 476 -46.5 863 214.1"/><path d="M0 408.7C330 588.8 476 -43.8 863 218.2"/><path d="M0 410.3C330 587.8 476 -41.2 863 222.2"/><path d="M0 411.9C330 586.8 476 -38.5 863 226.2"/><path d="M0 413.5C330 585.8 476 -35.8 863 230.2"/><path d="M0 415.2C330 584.7 476 -33.1 863 234.3"/><path d="M0 416.8C330 583.7 476 -30.4 863 238.3"/><path d="M0 418.4C330 582.7 476 -27.7 863 242.3"/><path d="M0 420.0C330 581.7 476 -25.0 863 246.3"/><path d="M0 421.6C330 580.6 476 -22.3 863 250.4"/><path d="M0 423.2C330 579.6 476 -19.6 863 254.4"/><path d="M0 424.8C330 578.6 476 -16.9 863 258.4"/><path d="M0 426.5C330 577.6 476 -14.2 863 262.4"/><path d="M0 428.1C330 576.5 476 -11.5 863 266.5"/><path d="M0 429.7C330 575.5 476 -8.8 863 270.5"/><path d="M0 431.3C330 574.5 476 -6.2 863 274.5"/><path d="M0 432.9C330 573.5 476 -3.5 863 278.5"/><path d="M0 434.5C330 572.4 476 -0.8 863 282.6"/><path d="M0 436.2C330 571.4 476 1.9 863 286.6"/><path d="M0 437.8C330 570.4 476 4.6 863 290.6"/><path d="M0 439.4C330 569.4 476 7.3 863 294.6"/><path d="M0 441.0C330 568.3 476 10.0 863 298.7"/><path d="M0 442.6C330 567.3 476 12.7 863 302.7"/><path d="M0 444.2C330 566.3 476 15.4 863 306.7"/><path d="M0 445.8C330 565.3 476 18.1 863 310.7"/><path d="M0 447.5C330 564.2 476 20.8 863 314.8"/><path d="M0 449.1C330 563.2 476 23.5 863 318.8"/><path d="M0 450.7C330 562.2 476 26.2 863 322.8"/><path d="M0 452.3C330 561.2 476 28.8 863 326.8"/><path d="M0 453.9C330 560.1 476 31.5 863 330.9"/><path d="M0 455.5C330 559.1 476 34.2 863 334.9"/><path d="M0 457.2C330 558.1 476 36.9 863 338.9"/><path d="M0 458.8C330 557.1 476 39.6 863 342.9"/><path d="M0 460.4C330 556.0 476 42.3 863 347.0"/><path d="M0 462.0C330 555.0 476 45.0 863 351.0"/></g><g stroke="url(#thread)" stroke-width="1" stroke-opacity=".84"><path d="M0.0 178.0C238.0 145.0 346.0 525.0 503.0 355.0S720.0 9.0 865.0 95.0"/><path d="M0.0 180.4C239.4 148.8 344.8 520.9 503.2 350.8S719.1 12.9 865.0 97.3"/><path d="M0.0 182.9C240.8 152.5 343.7 516.8 503.4 346.6S718.3 16.9 865.0 99.7"/><path d="M0.0 185.3C242.2 156.3 342.5 512.8 503.6 342.5S717.4 20.8 865.0 102.0"/><path d="M0.0 187.7C243.6 160.1 341.3 508.7 503.9 338.3S716.6 24.8 865.0 104.4"/><path d="M0.0 190.2C245.0 163.9 340.1 504.6 504.1 334.2S715.7 28.7 865.0 106.7"/><path d="M0.0 192.6C246.4 167.6 339.0 500.5 504.3 330.0S714.9 32.7 865.0 109.1"/><path d="M0.0 195.0C247.8 171.4 337.8 496.4 504.5 325.9S714.0 36.6 865.0 111.4"/><path d="M0.0 197.5C249.2 175.2 336.6 492.4 504.7 321.7S713.2 40.6 865.0 113.7"/><path d="M0.0 199.9C250.6 179.0 335.5 488.3 504.9 317.6S712.3 44.5 865.0 116.1"/><path d="M0.0 202.3C252.0 182.7 334.3 484.2 505.2 313.5S711.4 48.5 865.0 118.4"/><path d="M0.0 204.8C253.4 186.5 333.1 480.1 505.4 309.5S710.6 52.4 865.0 120.8"/><path d="M0.0 207.2C254.8 190.3 331.9 476.0 505.6 305.4S709.7 56.4 865.0 123.1"/><path d="M0.0 209.6C256.2 194.1 330.8 471.9 505.8 301.4S708.9 60.3 865.0 125.5"/><path d="M0.0 212.1C257.5 197.8 329.6 467.9 506.0 297.4S708.0 64.2 865.0 127.8"/><path d="M0.0 214.5C258.9 201.6 328.4 463.8 506.2 293.4S707.2 68.2 865.0 130.1"/><path d="M0.0 216.9C260.3 205.4 327.3 459.7 506.5 289.4S706.3 72.1 865.0 132.5"/><path d="M0.0 219.4C261.7 209.2 326.1 455.6 506.7 285.5S705.5 76.1 865.0 134.8"/><path d="M0.0 221.8C263.1 212.9 324.9 451.5 506.9 281.6S704.6 80.0 865.0 137.2"/><path d="M0.0 224.2C264.5 216.7 323.7 447.5 507.1 277.7S703.7 84.0 865.0 139.5"/><path d="M0.0 226.6C265.9 220.5 322.6 443.4 507.3 273.9S702.9 87.9 865.0 141.8"/><path d="M0.0 229.1C267.3 224.3 321.4 439.3 507.5 270.1S702.0 91.9 865.0 144.2"/><path d="M0.0 231.5C268.7 228.0 320.2 435.2 507.8 266.3S701.2 95.8 865.0 146.5"/><path d="M0.0 233.9C270.1 231.8 319.1 431.1 508.0 262.6S700.3 99.8 865.0 148.9"/><path d="M0.0 236.4C271.5 235.6 317.9 427.1 508.2 258.9S699.5 103.7 865.0 151.2"/><path d="M0.0 238.8C272.9 239.4 316.7 423.0 508.4 255.3S698.6 107.6 865.0 153.6"/><path d="M0.0 241.2C274.3 243.1 315.5 418.9 508.6 251.7S697.7 111.6 865.0 155.9"/><path d="M0.0 243.7C275.7 246.9 314.4 414.8 508.8 248.2S696.9 115.5 865.0 158.2"/><path d="M0.0 246.1C277.1 250.7 313.2 410.7 509.1 244.6S696.0 119.5 865.0 160.6"/><path d="M0.0 248.5C278.5 254.5 312.0 406.6 509.3 241.2S695.2 123.4 865.0 162.9"/><path d="M0.0 251.0C279.9 258.2 310.9 402.6 509.5 237.8S694.3 127.4 865.0 165.3"/><path d="M0.0 253.4C281.3 262.0 309.7 398.5 509.7 234.4S693.5 131.3 865.0 167.6"/><path d="M0.0 255.8C282.7 265.8 308.5 394.4 509.9 231.1S692.6 135.3 865.0 170.0"/><path d="M0.0 258.3C284.1 269.6 307.4 390.3 510.1 227.8S691.8 139.2 865.0 172.3"/><path d="M0.0 260.7C285.5 273.3 306.2 386.2 510.4 224.6S690.9 143.2 865.0 174.6"/><path d="M0.0 263.1C286.9 277.1 305.0 382.2 510.6 221.5S690.0 147.1 865.0 177.0"/><path d="M0.0 265.6C288.3 280.9 303.8 378.1 510.8 218.4S689.2 151.1 865.0 179.3"/><path d="M0.0 268.0C289.7 284.7 302.7 374.0 511.0 215.3S688.3 155.0 865.0 181.7"/><path d="M0.0 270.4C291.1 288.4 301.5 369.9 511.2 212.3S687.5 158.9 865.0 184.0"/><path d="M0.0 272.9C292.5 292.2 300.3 365.8 511.4 209.4S686.6 162.9 865.0 186.4"/><path d="M0.0 275.3C293.9 296.0 299.2 361.8 511.6 206.5S685.8 166.8 865.0 188.7"/><path d="M0.0 277.7C295.3 299.8 298.0 357.7 511.9 203.7S684.9 170.8 865.0 191.0"/><path d="M0.0 280.2C296.6 303.5 296.8 353.6 512.1 201.0S684.1 174.7 865.0 193.4"/><path d="M0.0 282.6C298.0 307.3 295.6 349.5 512.3 198.3S683.2 178.7 865.0 195.7"/><path d="M0.0 285.0C299.4 311.1 294.5 345.4 512.5 195.6S682.3 182.6 865.0 198.1"/><path d="M0.0 287.5C300.8 314.9 293.3 341.4 512.7 193.1S681.5 186.6 865.0 200.4"/><path d="M0.0 289.9C302.2 318.6 292.1 337.3 512.9 190.6S680.6 190.5 865.0 202.7"/><path d="M0.0 292.3C303.6 322.4 291.0 333.2 513.2 188.1S679.8 194.5 865.0 205.1"/><path d="M0.0 294.8C305.0 326.2 289.8 329.1 513.4 185.8S678.9 198.4 865.0 207.4"/><path d="M0.0 297.2C306.4 330.0 288.6 325.0 513.6 183.4S678.1 202.4 865.0 209.8"/><path d="M0.0 299.6C307.8 333.7 287.4 320.9 513.8 181.2S677.2 206.3 865.0 212.1"/><path d="M0.0 302.1C309.2 337.5 286.3 316.9 514.0 179.0S676.4 210.2 865.0 214.5"/><path d="M0.0 304.5C310.6 341.3 285.1 312.8 514.2 176.9S675.5 214.2 865.0 216.8"/><path d="M0.0 306.9C312.0 345.1 283.9 308.7 514.5 174.8S674.6 218.1 865.0 219.1"/><path d="M0.0 309.4C313.4 348.8 282.8 304.6 514.7 172.9S673.8 222.1 865.0 221.5"/><path d="M0.0 311.8C314.8 352.6 281.6 300.5 514.9 170.9S672.9 226.0 865.0 223.8"/><path d="M0.0 314.2C316.2 356.4 280.4 296.5 515.1 169.1S672.1 230.0 865.0 226.2"/><path d="M0.0 316.6C317.6 360.2 279.2 292.4 515.3 167.3S671.2 233.9 865.0 228.5"/><path d="M0.0 319.1C319.0 363.9 278.1 288.3 515.5 165.6S670.4 237.9 865.0 230.9"/><path d="M0.0 321.5C320.4 367.7 276.9 284.2 515.8 163.9S669.5 241.8 865.0 233.2"/><path d="M0.0 323.9C321.8 371.5 275.7 280.1 516.0 162.3S668.6 245.8 865.0 235.5"/><path d="M0.0 326.4C323.2 375.3 274.6 276.1 516.2 160.8S667.8 249.7 865.0 237.9"/><path d="M0.0 328.8C324.6 379.0 273.4 272.0 516.4 159.3S666.9 253.6 865.0 240.2"/><path d="M0.0 331.2C326.0 382.8 272.2 267.9 516.6 157.9S666.1 257.6 865.0 242.6"/><path d="M0.0 333.7C327.4 386.6 271.0 263.8 516.8 156.6S665.2 261.5 865.0 244.9"/><path d="M0.0 336.1C328.8 390.4 269.9 259.7 517.1 155.3S664.4 265.5 865.0 247.3"/><path d="M0.0 338.5C330.2 394.1 268.7 255.6 517.3 154.1S663.5 269.4 865.0 249.6"/><path d="M0.0 341.0C331.6 397.9 267.5 251.6 517.5 153.0S662.7 273.4 865.0 251.9"/><path d="M0.0 343.4C333.0 401.7 266.4 247.5 517.7 151.9S661.8 277.3 865.0 254.3"/><path d="M0.0 345.8C334.4 405.5 265.2 243.4 517.9 150.9S660.9 281.3 865.0 256.6"/><path d="M0.0 348.3C335.7 409.2 264.0 239.3 518.1 149.9S660.1 285.2 865.0 259.0"/><path d="M0.0 350.7C337.1 413.0 262.8 235.2 518.4 149.0S659.2 289.2 865.0 261.3"/><path d="M0.0 353.1C338.5 416.8 261.7 231.2 518.6 148.2S658.4 293.1 865.0 263.6"/><path d="M0.0 355.6C339.9 420.6 260.5 227.1 518.8 147.4S657.5 297.1 865.0 266.0"/><path d="M0.0 358.0C341.3 424.3 259.3 223.0 519.0 146.7S656.7 301.0 865.0 268.3"/><path d="M0.0 360.4C342.7 428.1 258.2 218.9 519.2 146.0S655.8 304.9 865.0 270.7"/><path d="M0.0 362.9C344.1 431.9 257.0 214.8 519.4 145.4S655.0 308.9 865.0 273.0"/><path d="M0.0 365.3C345.5 435.7 255.8 210.8 519.6 144.8S654.1 312.8 865.0 275.4"/><path d="M0.0 367.7C346.9 439.4 254.6 206.7 519.9 144.3S653.2 316.8 865.0 277.7"/><path d="M0.0 370.2C348.3 443.2 253.5 202.6 520.1 143.9S652.4 320.7 865.0 280.0"/><path d="M0.0 372.6C349.7 447.0 252.3 198.5 520.3 143.5S651.5 324.7 865.0 282.4"/><path d="M0.0 375.0C351.1 450.8 251.1 194.4 520.5 143.1S650.7 328.6 865.0 284.7"/><path d="M0.0 377.5C352.5 454.5 250.0 190.4 520.7 142.8S649.8 332.6 865.0 287.1"/><path d="M0.0 379.9C353.9 458.3 248.8 186.3 520.9 142.6S649.0 336.5 865.0 289.4"/><path d="M0.0 382.3C355.3 462.1 247.6 182.2 521.2 142.4S648.1 340.5 865.0 291.8"/><path d="M0.0 384.8C356.7 465.9 246.5 178.1 521.4 142.2S647.3 344.4 865.0 294.1"/><path d="M0.0 387.2C358.1 469.6 245.3 174.0 521.6 142.1S646.4 348.4 865.0 296.4"/><path d="M0.0 389.6C359.5 473.4 244.1 169.9 521.8 142.0S645.5 352.3 865.0 298.8"/><path d="M0.0 392.1C360.9 477.2 242.9 165.9 522.0 142.0S644.7 356.2 865.0 301.1"/><path d="M0.0 394.5C362.3 481.0 241.8 161.8 522.2 142.0S643.8 360.2 865.0 303.5"/><path d="M0.0 396.9C363.7 484.7 240.6 157.7 522.5 142.1S643.0 364.1 865.0 305.8"/><path d="M0.0 399.4C365.1 488.5 239.4 153.6 522.7 142.1S642.1 368.1 865.0 308.2"/><path d="M0.0 401.8C366.5 492.3 238.3 149.5 522.9 142.3S641.3 372.0 865.0 310.5"/><path d="M0.0 404.2C367.9 496.1 237.1 145.5 523.1 142.4S640.4 376.0 865.0 312.8"/><path d="M0.0 406.6C369.3 499.8 235.9 141.4 523.3 142.6S639.5 379.9 865.0 315.2"/><path d="M0.0 409.1C370.7 503.6 234.7 137.3 523.5 142.8S638.7 383.9 865.0 317.5"/><path d="M0.0 411.5C372.1 507.4 233.6 133.2 523.8 143.1S637.8 387.8 865.0 319.9"/><path d="M0.0 413.9C373.5 511.2 232.4 129.1 524.0 143.3S637.0 391.8 865.0 322.2"/><path d="M0.0 416.4C374.8 514.9 231.2 125.1 524.2 143.6S636.1 395.7 865.0 324.5"/><path d="M0.0 418.8C376.2 518.7 230.1 121.0 524.4 144.0S635.3 399.6 865.0 326.9"/><path d="M0.0 421.2C377.6 522.5 228.9 116.9 524.6 144.3S634.4 403.6 865.0 329.2"/><path d="M0.0 423.7C379.0 526.3 227.7 112.8 524.8 144.7S633.6 407.5 865.0 331.6"/><path d="M0.0 426.1C380.4 530.0 226.5 108.7 525.1 145.0S632.7 411.5 865.0 333.9"/><path d="M0.0 428.5C381.8 533.8 225.4 104.6 525.3 145.4S631.8 415.4 865.0 336.3"/><path d="M0.0 431.0C383.2 537.6 224.2 100.6 525.5 145.9S631.0 419.4 865.0 338.6"/><path d="M0.0 433.4C384.6 541.4 223.0 96.5 525.7 146.3S630.1 423.3 865.0 340.9"/><path d="M0.0 435.8C386.0 545.1 221.9 92.4 525.9 146.7S629.3 427.3 865.0 343.3"/><path d="M0.0 438.3C387.4 548.9 220.7 88.3 526.1 147.2S628.4 431.2 865.0 345.6"/><path d="M0.0 440.7C388.8 552.7 219.5 84.2 526.4 147.6S627.6 435.2 865.0 348.0"/><path d="M0.0 443.1C390.2 556.5 218.3 80.2 526.6 148.1S626.7 439.1 865.0 350.3"/><path d="M0.0 445.6C391.6 560.2 217.2 76.1 526.8 148.5S625.9 443.1 865.0 352.7"/><path d="M0.0 448.0C393.0 564.0 216.0 72.0 527.0 149.0S625.0 447.0 865.0 355.0"/></g><path d="M221 110h8m-4 -4v8" stroke="#4385e1" stroke-opacity=".62" stroke-width="1"/><path d="M551 462h8m-4 -4v8" stroke="#4385e1" stroke-opacity=".62" stroke-width="1"/><path d="M765 438h8m-4 -4v8" stroke="#4385e1" stroke-opacity=".62" stroke-width="1"/><path d="M440 69h8m-4 -4v8" stroke="#4385e1" stroke-opacity=".62" stroke-width="1"/><path d="M332 441h8m-4 -4v8" stroke="#4385e1" stroke-opacity=".62" stroke-width="1"/><path d="M684 68h8m-4 -4v8" stroke="#4385e1" stroke-opacity=".62" stroke-width="1"/><path d="M178 363h8m-4 -4v8" stroke="#4385e1" stroke-opacity=".62" stroke-width="1"/></svg>
+      <div class="intro">
+        <div class="label">Enterprise technology &amp; applied AI</div>
+        <h1 id="title">I lead teams.<br><em>I build with them.</em></h1>
+        <p>I help executives decide where to invest in technology. I build working prototypes with AI and lead enterprise programs from the first workshop through launch.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore client work <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+          <a class="btn secondary" href="#ai-lab"><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg> Visit the AI lab</a>
         </div>
-        <p class="desc">Takes an order over the phone and returns an <b>exact</b> quote in seconds, from a <b>deterministic pricing service</b>, never the model's arithmetic. Quinn turns it into a <b>formal Stripe Quote</b> with a number, expiry, and PDF. When the caller accepts, <b>Stripe generates the invoice and subscription</b> itself. Quinn applies <b>Stripe-validated promo codes</b>, changes plans with <b>Stripe proration</b>, and compares <b>usage-based print plans</b> against real meter data. The same quoting rules are open to <b>AI purchasing agents over MCP</b>: a buyer's AI assistant can price an order and get a formal Stripe quote, but only a person can accept it.</p>
-        <div class="demo">
-          <a class="cta" href="https://www.linkedin.com/in/levikurtright/" target="_blank" rel="noopener">Request the code and a live demo ↗</a>
-          <small>Quinn's code and tests are in a private repository, available on request. The agents create real Stripe test-mode records, so live calls are by invitation.</small>
-        </div>
-        <div class="tcap">Sample call · text transcript</div>
-        <div class="transcript"><span class="you">Caller:</span> 50 sit-stand desks and 50 chairs, with install.
-<span class="sq">Quinn:</span>  That's $36,810 one-time plus $332.50 a month,
-        with 10% and 5% volume discounts applied.
-<span class="you">Caller:</span> Great, invoice it.
-<span class="sq">Quinn:</span>  Invoice G1O1OVID-0001 for $36,810.00 is on its way
-        with a pay-online link. Your toner subscription of
-        $332.50 a month is set up and billed monthly.</div>
-        <details class="case">
-          <summary>Technical case study</summary>
-          <div class="csgrid">
-            <div class="cs full"><h4>Problem</h4><p>Quoting is where revenue starts, and where it leaks. Prices get calculated by hand, discounts drift, approvals get skipped, and the hand-off from "yes" to an invoice is manual. The goal: let a dealer place an order in natural speech, keep every number exact, and turn the confirmed quote into billing without re-keying.</p></div>
-            <div class="cs"><h4>Architecture</h4><p>Caller ↔ ElevenLabs voice agent with four webhook tools. <code>calculate_quote</code> hits a stateless pricing service. <code>send_quote</code> creates and finalizes a Stripe Quote with one-time and recurring lines. <code>accept_quote</code> accepts it by number, and Stripe generates the invoice and subscription. <code>preview_subscription_change</code> and <code>change_subscription</code> handle mid-term plan changes with Stripe proration. <code>check_promo_code</code> validates a spoken code against Stripe promotion codes before <code>send_quote</code> applies it. <code>check_print_plan_options</code> prices the dealer's metered usage on both print plans, and <code>change_print_plan</code> schedules a switch with a Stripe subscription schedule. <code>create_invoice</code> is a direct-invoice fallback. Billing questions transfer to Riley.</p></div>
-            <div class="cs"><h4>Design decisions</h4><ul><li>The agent never does math; a service owns every number</li><li>Invoicing runs only after the caller confirms the quote</li><li>Quinn reads back Stripe's own invoice number and never invents one</li><li>One-time and recurring split at the source: invoice vs. subscription</li><li>Idempotent by quote ID: a repeated "yes" or a retried call returns the original invoice, never a second one</li><li>Stripe secret key lives server-side, never in the agent or the prompt</li><li>Plan changes are two-step: the caller hears Stripe's prorated amount before anything changes, and the confirmed change bills exactly that amount</li><li>No invented discounts: only codes that exist in Stripe and pass its rules (expiry, minimum order, first order only), one per quote, with redemptions tracked by Stripe</li><li>Every quote and invoice is repriced from the catalog on the server, so no agent, by phone or over MCP, can change a price</li><li>AI buyers can request quotes but never accept one; a discount above the limit goes to a manager instead of producing a quote</li><li>Print-plan switches start at the next billing period, so this month's pages bill at the rates the dealer agreed to; the recommendation is honest, including "stay where you are"</li></ul></div>
-            <div class="cs"><h4>Technologies</h4><div class="techrow"><span class="chip">ElevenLabs ElevenAgents</span><span class="chip st">Stripe Quotes</span><span class="chip st">Stripe Invoicing</span><span class="chip st">Stripe Subscriptions</span><span class="chip st">Proration</span><span class="chip st">Coupons &amp; promotion codes</span><span class="chip st">Billing meters</span><span class="chip st">Subscription schedules</span><span class="chip st">Stripe Tax</span><span class="chip st">Billing credits</span><span class="chip">Claude Haiku 5.5</span><span class="chip">Agent-to-agent transfer</span><span class="chip">TypeScript on Val Town</span><span class="chip">Webhook tool schemas</span><span class="chip">Claude Code</span></div></div>
-            <div class="cs"><h4>Testing <span class="tag live mini">Demonstrated</span></h4><ul><li>Standard order → prices with volume + extra discount</li><li>Discount push → routes to manager approval</li><li>250 desks → over $50k, flagged for approval</li><li>Unknown product → explains what it can quote</li><li>Mid-order change → confirms and re-prices</li><li>Confirmed order → Stripe invoice + $332.50/mo subscription; invoice paid on Stripe's hosted page</li><li>Same quote sent twice → same invoice returned; a later repeat → "already invoiced"</li><li>Send quote → QT-G1O1OVID-0002-1, $5,700 + $166.25/mo; accepted by spoken number → Stripe generated invoice + subscription</li><li>"5 → 8 printers" → previewed $99.69 prorated; confirmed change billed exactly $99.69; retry didn't double-charge</li><li>Plan decrease → prorated credit; cancel request → specialist follow-up</li><li>"Toner fifteen" → TONER15 checked in Stripe; quote QT-G1O1OVID-0005-1 accepted → invoice $1,671.31 after $294.94 off, redemption recorded</li><li>Below-minimum, expired, and first-order-only codes → declined with the reason, quote unchanged</li><li>50,700 pages projected → 25K plan saves ~$167/mo, switch scheduled for the next period; 15,000 pages → "stay on 5K"</li><li>Quote shipped to Austin 78704 → $578 + $150 delivery, Stripe Tax adds $65.84 (8.25%), first invoice $863.84; no ZIP → Quinn asks for one</li><li>AI buyer over MCP: 2 sit-stand desks + toner for 2 printers → quote QT-CPGODWZY-0002-1, $1,248 + $70/mo with $108.74 tax; the same request again returned the same quote; a 12% discount request went to a manager; a price sent by the agent was ignored</li><li>"$250 of print credit" → reads back Stripe&#39;s terms and waits for a yes before invoicing; $100 sold, paid, and granted by webhook</li></ul></div>
-            <div class="cs full"><h4>Current limitations <span class="tag plan mini">Current</span></h4><ul><li>Stripe runs in test mode; catalog, tiers, and approval thresholds are synthetic demo data</li><li>Accepted quotes aren't yet written to a CRM; single currency, validated on the scenarios listed</li></ul></div>
-            <div class="cs full"><h4>Future enhancements <span class="tag plan mini">Planned</span></h4><ul><li>Text the Stripe payment link to the caller during the call</li><li>Extend the Stripe webhooks to update Salesforce Quote &amp; Order records and notify the rep</li></ul></div>
-          </div>
-        </details>
-      </article>
-
-      <!-- ===== PROJECT: RILEY ===== -->
-      <article class="project r" aria-labelledby="h-riley">
-        <div class="ptop"><span class="kind">● Billing agent</span><span class="tag live">Working build</span><span class="tag stripe">Stripe</span><span class="tag demo">Demo data</span></div>
-        <div>
-          <h3 id="h-riley">Riley</h3>
-          <div class="role">Guardrail-first billing agent for a dealer network.</div>
-        </div>
-        <p class="desc">Answers dealer billing questions from a <b>governed knowledge base</b> and <b>live Stripe data</b>: invoice status, plans, and <b>metered print usage</b>, explained line by line. It issues <b>Stripe credit notes within policy</b>, <b>gets declined card payments paid without ever taking a card number</b>, <b>knows the limits of its authority</b>, and hands off the moment a call exceeds them.</p>
-        <div class="demo">
-          <a class="cta" href="https://www.linkedin.com/in/levikurtright/" target="_blank" rel="noopener">Request the code and a live demo ↗</a>
-          <small>Live voice demo on request. The agents create real Stripe test-mode records, so calls are by invitation.</small>
-        </div>
-        <div class="tcap">Sample call · text transcript</div>
-        <div class="transcript"><span class="you">Caller:</span> I'm dealer D-1042. What do I owe?
-<span class="sr">Riley:</span>  Downtown Office Dealer has 1 open invoice totaling
-        $332.50. The oldest, CPGODWZY-0002, is for $332.50
-        and is due December 6, 2026.
-<span class="you">Caller:</span> And is CPGODWZY-0001 paid?
-<span class="sr">Riley:</span>  Invoice CPGODWZY-0001 for $36,810.00 is paid in
-        full. Nothing is outstanding.</div>
-        <details class="case">
-          <summary>Technical case study</summary>
-          <div class="csgrid">
-            <div class="cs full"><h4>Problem</h4><p>Distributors field a steady stream of routine billing calls: "is my invoice paid," "what do I owe," "why this fee." An agent can resolve them in one call, but only if it answers from policy and live billing data, never guesses, and knows exactly when to stop.</p></div>
-            <div class="cs"><h4>Architecture</h4><p>Caller ↔ ElevenLabs voice agent grounded in a retrieval knowledge base of billing policies, plus a <code>check_invoice_status</code> webhook tool. The tool looks up an invoice by number, or a dealer's open invoices by dealer ID, email, or name, and returns a spoken summary built from Stripe's own fields, including a plain-language breakdown of metered usage. <code>check_print_usage</code> reads Stripe meter summaries and the next-invoice preview. <code>preview_credit</code> and <code>issue_credit</code> create Stripe credit notes after the caller confirms. <code>send_payment_link</code> has Stripe email its hosted payment page, <code>retry_card_payment</code> has Stripe retry a declined card after the owner updates it in Stripe&#39;s customer portal, and <code>check_print_credits</code> reads Stripe Billing credits. Stripe webhooks open and close payment follow-ups automatically.</p></div>
-            <div class="cs"><h4>Design decisions</h4><ul><li>Read-only by default; the one write is a credit note, and only within policy</li><li>Credits: preview first, issue on a clear yes, up to $100 per invoice by phone (counting earlier phone credits), never more than is owed, never a card refund</li><li>Reads back Stripe's status and amounts verbatim and never invents them; usage projections are labeled as estimates</li><li>Never takes card or bank numbers: Stripe emails its payment page only to the billing email on file, never to an address read out on the call</li><li>A card retry reads back the amount and runs only after a clear yes</li><li>Every "a specialist will follow up" is logged first as a tracked ticket with a reference number</li><li>Escalates upset callers or issues over $5,000</li><li>Read-only by design: order and plan-change requests transfer to Quinn</li></ul></div>
-            <div class="cs"><h4>Technologies</h4><div class="techrow"><span class="chip">ElevenLabs ElevenAgents</span><span class="chip st">Stripe Billing API</span><span class="chip st">Credit notes</span><span class="chip st">Billing meters</span><span class="chip st">Test clocks</span><span class="chip st">Automatic payment retries</span><span class="chip st">Customer portal</span><span class="chip st">Webhooks</span><span class="chip st">Billing credits</span><span class="chip st">Subscriptions lookup</span><span class="chip">Claude Haiku 5.5</span><span class="chip">Agent-to-agent transfer</span><span class="chip">Retrieval knowledge base</span><span class="chip">System-prompt guardrails</span></div></div>
-            <div class="cs"><h4>Testing <span class="tag live mini">Demonstrated</span></h4><ul><li>Late-fee question → explains 1.5% after 15 days</li><li>Price vs. quote → 60-day dispute window, fees pause</li><li>Caller offers a card → declines, points to portal</li><li>Frustrated $12k issue → offers specialist transfer</li><li>Invoice number → "paid in full," from Stripe</li><li>Dealer ID → open invoices, total owed, due date</li><li>"What's my plan?" → 10 at $33.25, $332.50/mo, next invoice Dec 6</li><li>Cracked cartridges, $30 → previewed $74.69 → $44.69, issued only after "go ahead"; a retry didn't credit twice</li><li>$150 request, or $60 + $50 on one invoice → over the $100 phone limit, specialist follow-up</li><li>"How much have we printed?" → 9,466 pages, $53.59 overage, Stripe estimate $102.59; "is that final?" → "no, it's an estimate"</li><li>Test-clock month-end → explains invoice SJ0HSXCP-0002: 13,600 pages, 5,000 included, 8,600 at 1.2¢ = $103.20</li><li>Card declined at renewal → explains the decline and Stripe's retry date, refuses a card number, logs follow-up FU-1003; after the card was updated, Stripe's retry recovered the payment</li><li>Owner updated the card → Riley read back $199.50, retried on a yes → paid; the webhook closed the follow-up</li><li>"I want to pay CPGODWZY-0002" → Stripe emailed its payment page to the billing contact on file</li><li>Prepaid credit → $100 available; Stripe's estimate falls to $0.00 "after $53.59 of your prepaid print credit"</li></ul></div>
-            <div class="cs full"><h4>Current limitations <span class="tag plan mini">Current</span></h4><ul><li>Billing status comes from Stripe in test mode; policy answers are limited to the demo knowledge base</li><li>Escalation is demonstrated conversationally; no live transfer is wired yet</li><li>English only; validated on the scenarios listed</li></ul></div>
-            <div class="cs full"><h4>Future enhancements <span class="tag plan mini">Planned</span></h4><ul><li>Transfer to a human specialist with full context (agent-to-agent transfer to Quinn is live)</li><li>Call the dealer when a card payment fails, triggered by the Stripe webhook</li><li>Notify the specialist team when a follow-up is logged</li></ul></div>
-          </div>
-        </details>
-      </article>
-
-      <!-- ===== ADD FUTURE PROJECTS AS <article class="project …"> HERE ===== -->
-      <article class="project more" aria-label="More projects">
-        <h3>More in the pipeline</h3>
-        <p>New builds land here: quote-to-cash automations, applied-AI delivery tools, and production agents.</p>
-        <a class="lnk" href="https://github.com/levi-kurtright" target="_blank" rel="noopener">See everything on GitHub ↗</a>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="quote-to-cash" class="q2c" aria-labelledby="h-q2c">
-    <div class="eyebrow">Quote-to-cash on Stripe</div>
-    <h2 id="h-q2c" style="font-size:clamp(1.6rem,3.6vw,2.3rem);margin-top:10px">From a phone call to a paid invoice</h2>
-    <p class="lede">Quinn and Riley are two halves of one revenue loop. Quinn turns a spoken order into <b>billing objects in Stripe</b>. Riley answers questions about them afterward. Every step below has run end to end against the Stripe API.</p>
-    <ol class="loop">
-      <li class="step"><span class="who q">Quinn</span><h3>Quote</h3><p><code>calculate_quote</code> prices the order with volume tiers and approval rules.</p><div class="proof">$36,810 + $332.50/mo</div></li>
-      <li class="step"><span class="who q">Quinn</span><h3>Quote &amp; accept</h3><p><code>send_quote</code> issues a Stripe Quote. <code>accept_quote</code> accepts it, and Stripe generates the invoice.</p><div class="proof">QT-G1O1OVID-0002-1 → G1O1OVID-0003</div></li>
-      <li class="step"><span class="who q">Quinn</span><h3>Subscribe</h3><p>Monthly lines become a Stripe subscription, so the toner plan bills itself.</p><div class="proof">$332.50 / month</div></li>
-      <li class="step"><span class="who s">Stripe</span><h3>Pay</h3><p>The dealer pays on Stripe's hosted invoice page, and Stripe marks the invoice paid.</p><div class="proof">CPGODWZY-0001 · paid</div></li>
-      <li class="step"><span class="who r">Riley</span><h3>Status</h3><p><code>check_invoice_status</code> and <code>check_subscription</code> answer "is it paid, what do I owe, what's my plan" from live Stripe data, read-only.</p><div class="proof">1 open · $332.50 due</div></li>
-    </ol>
-    <h3 class="loop-sub">After the first invoice</h3>
-    <ol class="loop" style="counter-reset:step 5;margin-top:12px">
-      <li class="step"><span class="who q">Quinn</span><h3>Discount</h3><p>A spoken promo code is checked against Stripe promotion codes and applied to the quote only if it passes Stripe's rules.</p><div class="proof">TONER15 · −$294.94</div></li>
-      <li class="step"><span class="who s">Stripe</span><h3>Meter</h3><p>Printers report pages as Stripe meter events. Stripe adds them up and bills overage on a graduated tier.</p><div class="proof">9,466 pages · $53.59 over</div></li>
-      <li class="step"><span class="who q">Quinn</span><h3>Right-size</h3><p>Prices the dealer's real usage on both print plans and schedules a switch for the next period with a subscription schedule.</p><div class="proof">5K → 25K · saves ~$167/mo</div></li>
-      <li class="step"><span class="who r">Riley</span><h3>Credit</h3><p>Damaged goods? Riley previews a Stripe credit note, issues it on a yes, and stays inside a $100 phone limit.</p><div class="proof">$74.69 → $44.69</div></li>
-      <li class="step"><span class="who s">Stripe</span><h3>Close the month</h3><p>A Stripe test clock runs a dealer through a full month. Stripe issues the usage invoice, and Riley explains it.</p><div class="proof">SJ0HSXCP-0002 · $103.20</div></li>
-    </ol>
-    <h3 class="loop-sub">Tax, prepay, recover, AI buyers, report</h3>
-    <ol class="loop" style="counter-reset:step 10;margin-top:12px">
-      <li class="step"><span class="who q">Quinn</span><h3>Tax</h3><p>Stripe Tax calculates sales tax from the ship-to ZIP code on every quote, and Quinn reads Stripe's tax and totals.</p><div class="proof">Austin 78704 · $65.84 tax</div></li>
-      <li class="step"><span class="who q">Quinn</span><h3>Prepay</h3><p>Prepaid print credit is sold as an invoice. When Stripe reports it paid, a webhook grants Stripe Billing credits that draw down on overage.</p><div class="proof">$100 credit → estimate $0.00</div></li>
-      <li class="step"><span class="who r">Riley</span><h3>Recover</h3><p>A declined renewal opens a follow-up by webhook. After the owner updates the card in Stripe's portal, Riley has Stripe retry it on the call.</p><div class="proof">past due → paid · follow-up closed</div></li>
-      <li class="step"><span class="who q">AI buyer</span><h3>Agent-to-agent</h3><p>A buyer's AI assistant connects over MCP, prices the order with Quinn's rules, and gets a formal Stripe quote. Only a person can accept it.</p><div class="proof">QT-CPGODWZY-0002-1 · $1,426.74</div></li>
-      <li class="step"><span class="who s">Stripe</span><h3>Report</h3><p>A live dashboard reads Stripe and the call logs: recurring revenue, receivables, failed and recovered payments, credits, and tax.</p><div class="proof">$1,378.50 MRR · 2 recovered</div></li>
-    </ol>
-    <p class="note">Stripe runs in test mode: real API calls and real objects, no real money. Payments use Stripe's published test card.</p>
-  </section>
-
-  <section id="quality" class="impact" aria-labelledby="h-quality">
-    <div class="eyebrow">Quality</div>
-    <h2 id="h-quality" style="font-size:clamp(1.6rem,3.6vw,2.3rem);margin-top:10px">Tested like production, not like a demo</h2>
-    <p class="lede">Agents that move money need regression tests. Every feature above ships with automated ElevenLabs tests, and every real call is scored afterward.</p>
-    <div class="impactgrid">
-      <article class="ic"><div class="lab">Regression suite</div><h3>18 automated tests across both agents</h3><p>Simulated callers run full conversations against live Stripe data, and tool-call tests check the exact action and parameters. Any tool that writes to Stripe is mocked, so a test can never charge, credit, or change a real record.</p></article>
-      <article class="ic"><div class="lab">Every call scored</div><h3>Post-call analysis on real calls</h3><p>Three pass/fail checks on every call: no money moves without a read-back and a clear yes, every number comes from a tool, and each request reaches the right agent. Four fields are extracted for reporting: dealer, intent, outcome, and dollars committed.</p></article>
-      <article class="ic"><div class="lab">Caught before callers did</div><h3>Bugs the tests found</h3><p>A transfer loop that bounced callers between agents. An agent that said "connecting you now" and never transferred. A model that spoke its own reasoning out loud after a hand-off, fixed by moving both agents to Claude Haiku 5.5. An agent that skipped Stripe's read-back and bought credit in one breath, fixed with an explicit stop-and-wait rule.</p></article>
-      <article class="ic"><div class="lab">Verified against Stripe</div><h3>Numbers reconciled to the source</h3><p>Every spoken figure was checked against Stripe: quote totals, prorations, credit balances, and usage overage matching Stripe's own invoice preview to the cent. Retries were tested for idempotency, so a repeated "yes" never bills twice.</p></article>
-    </div>
-  </section>
-
-  <section id="approach" class="approach" aria-labelledby="h-app">
-    <div class="eyebrow">How I build</div>
-    <h2 id="h-app" style="font-size:clamp(1.6rem,3.6vw,2.3rem);margin-top:10px">Conversation and calculation, kept separate</h2>
-    <p class="lede">Both agents share one principle: the model never invents the answer. Quinn calls a <b>deterministic pricing service</b> for every number and lets <b>Stripe</b> own the invoice and subscription. Riley retrieves answers from a <b>governed knowledge base</b> and <b>live Stripe data</b>, and hands off the moment a request exceeds its authority. It's the pattern I bring to enterprise AI: prototype fast, then ship with guardrails.</p>
-    <figure class="diagram">
-      <svg class="dg" viewBox="0 0 920 556" role="img" aria-label="A caller talks to the voice agent, Quinn or Riley on Claude Haiku 5.5. The agent calls a service layer for every number, and the service calls Stripe with idempotency keys. Quinn uses Stripe Quotes, promotion codes, Stripe Tax, proration, subscription schedules, billing meters, credit grants, a billing pause offered before any cancellation, and formal quotes for AI purchasing agents over MCP that only a person can accept. Riley uses invoices, credit notes, meter usage, invoice previews, emailed payment links, the customer portal, automatic retries, an on-call card retry and plan features from Stripe Entitlements. Stripe webhooks flow back to open and close follow-ups, grant prepaid credit, log activity and feed a live revenue dashboard. Out-of-scope calls escalate to a person.">
-        <defs>
-          <marker id="dgA" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="var(--mut)"/></marker>
-          <marker id="dgB" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="var(--riley)"/></marker>
-          <marker id="dgS" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="var(--stripe)"/></marker>
-        </defs>
-        <path class="e" d="M174,56 L379,56" marker-end="url(#dgA)"/>
-        <path class="e" d="M575,56 L741,56" marker-end="url(#dgA)"/>
-        <path class="e" d="M746,92 L580,92" marker-end="url(#dgA)"/>
-        <path class="e" d="M385,92 L179,92" marker-end="url(#dgA)"/>
-        <path class="e br" d="M430,120 L430,172 L180,172" marker-end="url(#dgB)"/>
-        <path class="e" d="M790,120 L790,234" marker-end="url(#dgA)"/>
-        <path class="e wh" d="M860,240 L860,126" marker-end="url(#dgS)"/>
-        <rect class="box" x="24" y="24" width="150" height="96" rx="16"/>
-        <rect class="box hi" x="385" y="24" width="190" height="96" rx="16"/>
-        <rect class="box" x="746" y="24" width="150" height="96" rx="16"/>
-        <rect class="box" x="24" y="146" width="150" height="52" rx="14"/>
-        <text class="t" x="99" y="68" text-anchor="middle">Caller</text>
-        <text class="s" x="99" y="88" text-anchor="middle">on the phone</text>
-        <text class="t" x="480" y="62" text-anchor="middle">Voice agent</text>
-        <text class="s" x="480" y="82" text-anchor="middle">Quinn · Riley</text>
-        <text class="s" x="480" y="99" text-anchor="middle">Claude Haiku 5.5</text>
-        <text class="t" x="821" y="58" text-anchor="middle">Service layer</text>
-        <text class="s" x="821" y="78" text-anchor="middle">pricing API</text>
-        <text class="s" x="821" y="95" text-anchor="middle">governed KB</text>
-        <text class="tb" x="99" y="169" text-anchor="middle">Human handoff</text>
-        <text class="s" x="99" y="187" text-anchor="middle">tracked follow-up</text>
-        <rect class="lm" x="255" y="48" width="42" height="15"/><text class="l" x="276" y="59" text-anchor="middle">voice</text>
-        <rect class="lm" x="628" y="48" width="60" height="15"/><text class="l" x="658" y="59" text-anchor="middle">tool call</text>
-        <rect class="lm" x="604" y="84" width="112" height="15"/><text class="l" x="660" y="95" text-anchor="middle">structured result</text>
-        <rect class="lm" x="240" y="84" width="72" height="15"/><text class="l" x="276" y="95" text-anchor="middle">reads back</text>
-        <rect class="lm" x="276" y="164" width="60" height="15"/><text class="l" x="306" y="175" text-anchor="middle" fill="var(--riley)">escalate</text>
-        <rect class="lm" x="734" y="152" width="112" height="15"/><text class="l" x="790" y="163" text-anchor="middle">API · idempotent</text>
-        <rect class="lm" x="826" y="196" width="68" height="15"/><text class="l st" x="860" y="207" text-anchor="middle">webhooks</text>
-        <rect class="sp" x="24" y="240" width="872" height="308" rx="18"/>
-        <text class="t st" x="44" y="268">Stripe Billing</text>
-        <text class="s" x="160" y="268">system of record · test mode</text>
-        <rect class="box" x="40" y="284" width="272" height="248" rx="14"/>
-        <text class="ch q" x="56" y="310">Quinn · quote to cash</text>
-        <circle class="dq" cx="61" cy="334" r="2.6"/><text class="it" x="71" y="338">Quotes → invoice + subscription</text>
-        <circle class="dq" cx="61" cy="357" r="2.6"/><text class="it" x="71" y="361">Promotion codes, validated</text>
-        <circle class="dq" cx="61" cy="380" r="2.6"/><text class="it" x="71" y="384">Stripe Tax on every quote</text>
-        <circle class="dq" cx="61" cy="403" r="2.6"/><text class="it" x="71" y="407">Mid-term changes with proration</text>
-        <circle class="dq" cx="61" cy="426" r="2.6"/><text class="it" x="71" y="430">Plan switches via schedules</text>
-        <circle class="dq" cx="61" cy="449" r="2.6"/><text class="it" x="71" y="453">Usage plans on billing meters</text>
-        <circle class="dq" cx="61" cy="472" r="2.6"/><text class="it" x="71" y="476">Prepaid credit (credit grants)</text>
-        <circle class="dq" cx="61" cy="495" r="2.6"/><text class="it" x="71" y="499">Pause instead of cancel</text>
-        <circle class="dq" cx="61" cy="518" r="2.6"/><text class="it" x="71" y="522">Quotes for AI buyers over MCP</text>
-        <rect class="box" x="324" y="284" width="272" height="248" rx="14"/>
-        <text class="ch r" x="340" y="310">Riley · billing support</text>
-        <circle class="dr" cx="345" cy="334" r="2.6"/><text class="it" x="355" y="338">Invoice and balance lookup</text>
-        <circle class="dr" cx="345" cy="357" r="2.6"/><text class="it" x="355" y="361">Credit notes within policy</text>
-        <circle class="dr" cx="345" cy="380" r="2.6"/><text class="it" x="355" y="384">Print usage from billing meters</text>
-        <circle class="dr" cx="345" cy="403" r="2.6"/><text class="it" x="355" y="407">Next-invoice estimate</text>
-        <circle class="dr" cx="345" cy="426" r="2.6"/><text class="it" x="355" y="430">Stripe-emailed payment links</text>
-        <circle class="dr" cx="345" cy="449" r="2.6"/><text class="it" x="355" y="453">Customer portal for card updates</text>
-        <circle class="dr" cx="345" cy="472" r="2.6"/><text class="it" x="355" y="476">Automatic retry schedule</text>
-        <circle class="dr" cx="345" cy="495" r="2.6"/><text class="it" x="355" y="499">Card retry, only on a yes</text>
-        <circle class="dr" cx="345" cy="518" r="2.6"/><text class="it" x="355" y="522">Plan features from Entitlements</text>
-        <rect class="box" x="608" y="284" width="272" height="248" rx="14"/>
-        <text class="ch s" x="624" y="310">After the call · webhooks</text>
-        <circle class="ds" cx="629" cy="334" r="2.6"/><text class="it" x="639" y="338">Payment failed → follow-up opened</text>
-        <circle class="ds" cx="629" cy="357" r="2.6"/><text class="it" x="639" y="361">Invoice paid → follow-up closed</text>
-        <circle class="ds" cx="629" cy="380" r="2.6"/><text class="it" x="639" y="384">Top-up paid → credit granted</text>
-        <circle class="ds" cx="629" cy="403" r="2.6"/><text class="it" x="639" y="407">Every event → activity log</text>
-        <circle class="ds" cx="629" cy="426" r="2.6"/><text class="it" x="639" y="430">Live revenue dashboard</text>
-        <circle class="ds" cx="629" cy="449" r="2.6"/><text class="it" x="639" y="453">Test clocks replay billing months</text>
-      </svg>
-      <figcaption>Every Stripe capability sits behind a tool, so the agent only talks: it reads back what Stripe returned and writes only after a clear yes. Webhooks close the loop after the call, without anyone on the phone.</figcaption>
-    </figure>
-    <div class="pillrow">
-      <div class="pill"><b>Grounded</b>Answers only from approved sources</div>
-      <div class="pill"><b>Deterministic</b>A service owns every number</div>
-      <div class="pill"><b>System of record</b>Stripe owns invoices and payments</div>
-      <div class="pill"><b>Human handoff</b>A person when it matters</div>
-    </div>
-  </section>
-
-  <section id="impact" class="impact" aria-labelledby="h-impact">
-    <div class="eyebrow">Enterprise impact</div>
-    <h2 id="h-impact" style="font-size:clamp(1.6rem,3.6vw,2.3rem);margin-top:10px">The same instinct, at enterprise scale</h2>
-    <p class="lede">The agents above are how I prototype today. The same approach has run through my enterprise programs since 2007, and now through my production AI work: find the real problem, prove it with something working, ship it with guardrails. A few examples, with customers kept anonymous:</p>
-    <div class="impactgrid">
-      <article class="ic"><div class="lab">Production AI</div><h3>A service agent live in production</h3><p>Designed and shipped an AI service agent for a global aviation software company, cutting customer wait times from hours in a queue to seconds. It runs on real-time data, with strict guardrails and a clear human handoff.</p></article>
-      <article class="ic"><div class="lab">Prototype → decision</div><h3>A four-week pilot that won a $30M+ program</h3><p>Built a working lead-to-cash pilot in four weeks, against a typical six to twelve months, that won a global manufacturer's decision to replace its legacy revenue system.</p></article>
-      <article class="ic"><div class="lab">Transformation at scale</div><h3>A 9,000-seller rollout</h3><p>Led Revenue Cloud architecture for a 9,000-seller rollout at a global technology company. The productivity gain was featured in a Dreamforce keynote.</p></article>
-      <article class="ic"><div class="lab">Delivery leadership</div><h3>$55M+ in programs recovered</h3><p>Brought three troubled enterprise programs worth more than $55M combined back on track, directing onshore and offshore teams of 90+, and developed 40+ architects along the way.</p></article>
-    </div>
-  </section>
-
-  <section id="about" class="about" aria-labelledby="h-about">
-    <div class="inner">
-      <div>
-        <div class="eyebrow">About</div>
-        <h2 id="h-about">Levi Kurtright</h2>
-        <p>Since 2007 I've led enterprise technology and transformation across the Salesforce ecosystem: <b>enterprise architecture, executive advisory, and complex, multimillion-dollar programs</b>. I've delivered programs worth more than $95M combined, recovered three troubled programs worth $55M+, led a 9,000-seller rollout featured in a Dreamforce keynote, and developed 40+ architects.</p>
-        <p>I work directly with C-suite and finance leaders to tie technology to business outcomes, and I still build. I use <b>Claude Code and OpenAI Codex every day</b> to design and ship applied AI, from a production service agent that cut customer wait times from hours to seconds, to Quinn and Riley above.</p>
-        <div class="disc">Demonstrations use synthetic data for a fictional distributor (“Summit Office Supply”). No customer information is used. Stripe runs in test mode, so no real money moves. Items marked <b>Planned</b> are not yet built.</div>
       </div>
-      <nav class="links" aria-label="Links and projects">
-        <a href="https://www.linkedin.com/in/levikurtright/" target="_blank" rel="noopener">LinkedIn <span>profile</span></a>
-        <a href="https://www.linkedin.com/in/levikurtright/" target="_blank" rel="noopener">Quinn: code <span>on request</span></a>
-        <a href="https://www.linkedin.com/in/levikurtright/" target="_blank" rel="noopener">Riley: code <span>on request</span></a>
-        <a href="https://github.com/levi-kurtright" target="_blank" rel="noopener">All projects <span>github</span></a>
-      </nav>
     </div>
   </section>
+  <section class="metrics" id="impact" aria-label="Selected career results">
+    <div class="wrap numbers">
+      <div><svg class="icon case" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="M8 6V3h8v3M2 11a24 24 0 0 0 20 0M12 12v3"/></svg><div><strong>$95M+</strong><span>Enterprise work delivered</span></div></div>
+      <div><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><div><strong>$27M</strong><span>Program I led across seven workstreams</span></div></div>
+      <div><svg class="icon win" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 10 11l4 4 8-9m-7 0h7v7M3 4v4M1 6h4"/></svg><div><strong>$5M</strong><span>New business won with the account team</span></div></div>
+      <div><svg class="icon clock" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M10 2h4M12 2v4M18 8l2-2"/></svg><div><strong>83%+</strong><span>Reduction in contract validation time</span></div></div>
+    </div>
+  </section>
+  <section class="wrap block" id="work" aria-labelledby="work-title">
+    <div class="label">Case studies</div>
+    <h2 id="work-title">Selected client work</h2>
+    <div class="clients">
+  <a class="card" href="#aviation" aria-label="Read the aviation support case study">
+    <div class="art"><svg xmlns="http://www.w3.org/2000/svg" class="visual" viewBox="0 0 420 212" fill="none" aria-hidden="true"><defs>
+    <linearGradient id="asky" x2=".93" y2=".68"><stop stop-color="#e8f5ff"/><stop offset="1" stop-color="#b9d6ff"/></linearGradient>
+    <linearGradient id="aink" x2=".8" y2="1"><stop stop-color="#1162d7"/><stop offset="1" stop-color="#103986"/></linearGradient>
+    <linearGradient id="ashine" x2=".8" y2=".4"><stop stop-color="white"/><stop offset=".45" stop-color="white" stop-opacity=".64"/><stop offset="1" stop-color="#1162d7" stop-opacity=".52"/></linearGradient>
+    <pattern id="adots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#103986" opacity=".18"/></pattern>
+    </defs>
+    <path fill="url(#asky)" d="M0 0h420v212H0z"/>
+    <path fill="url(#adots)" d="M0 0h420v212H0z"/><g opacity=".5" stroke="#fff" stroke-width="1"><path d="M-5 45Q65 120 132 40 T278 58T480 10"/><path d="M-5 54Q65 127 132 49 T278 67T480 17"/><path d="M-5 63Q65 134 132 58 T278 76T480 24"/><path d="M-5 72Q65 141 132 67 T278 85T480 31"/><path d="M-5 81Q65 148 132 76 T278 94T480 38"/><path d="M-5 90Q65 155 132 85 T278 103T480 45"/><path d="M-5 99Q65 162 132 94 T278 112T480 52"/><path d="M-5 108Q65 169 132 103 T278 121T480 59"/><path d="M-5 117Q65 176 132 112 T278 130T480 66"/><path d="M-5 126Q65 183 132 121 T278 139T480 73"/><path d="M-5 135Q65 190 132 130 T278 148T480 80"/><path d="M-5 144Q65 197 132 139 T278 157T480 87"/><path d="M-5 153Q65 204 132 148 T278 166T480 94"/><path d="M-5 162Q65 211 132 157 T278 175T480 101"/><path d="M-5 171Q65 218 132 166 T278 184T480 108"/><path d="M-5 180Q65 225 132 175 T278 193T480 115"/><path d="M-5 189Q65 232 132 184 T278 202T480 122"/><path d="M-5 198Q65 239 132 193 T278 211T480 129"/></g><path d="M-15 210Q65 118 151 121 T437 15" stroke="#367ad7" stroke-dasharray="4 5"/><circle cx="71" cy="142" r="4" fill="#1162d7" stroke="white" stroke-width="2"/><circle cx="71" cy="142" r="12" stroke="#1162d7" opacity=".6"/>
+        <g transform="translate(216,106) rotate(56)">
+        <g fill="#2167c5" opacity=".22"><circle r="86" stroke="white" stroke-width="1.5" fill="none"/><circle r="73" stroke="white" stroke-width="1.5" fill="none"/></g>
+        <g stroke="#ffffff" stroke-width="1.2" opacity=".55"><path d="M-4 65L-8 277M4 65l4 218M-47 24v251M47 24v251"/></g>
+        <path d="M0 -80Q-9 -75 -9 -54L-9 -20L-87 28L-87 36L-8 11L-6 48L-30 67L-30 73L0 64L30 73L30 67L6 48L8 11L87 36L87 28L9 -20L9 -54Q9 -75 0 -80Z" transform="translate(13 13)" fill="#063e9d" opacity=".13"/>
+        <g fill="url(#aink)"><rect x="-40" y="-12" width="10" height="27" rx="4"/><rect x="30" y="-12" width="10" height="27" rx="4"/>
+        <path d="M-6 -24L-88 27L-88 36L-7 12H7L88 36L88 27L6 -24ZM-4 45L-29 66V73L0 63L29 73V66L4 45Z"/></g>
+        <path d="M-7 -21L-86 28V31L-7 3H7L86 31V28L7 -21Z" fill="#479bff"/>
+        <path d="M0 -81C-7 -79 -10 -65 -10 -53L-9 24Q-6 61 0 70Q6 61 9 24L10 -53C10 -65 7 -79 0 -81Z" fill="white" stroke="#6b9eeb" stroke-width=".7"/>
+        <path d="M0 -81C7 -79 10 -65 10 -53L9 24Q6 61 0 70Q7 10 0 -81" fill="#85b8f5"/>
+        <path d="M-7 -62Q0 -70 7 -62L7 -58Q0 -63 -7 -58Z" fill="#0b3378"/></g></svg></div>
+    <div class="tag">Aviation <span>·</span> Production AI</div>
+    <h3>Cutting wait times from minutes to seconds</h3>
+    <p>I built a 24/7 AI agent that checks coverage against live records and routes exceptions to a specialist.</p>
+    <span class="textlink">Read case study <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+  </a>
+  <a class="card" href="#platform" aria-label="Read the manufacturing prototype case study">
+    <div class="art"><svg xmlns="http://www.w3.org/2000/svg" class="visual" viewBox="0 0 420 212" fill="none" aria-hidden="true"><defs>
+    <linearGradient id="psky" x2=".93" y2=".68"><stop stop-color="#e2f8f6"/><stop offset="1" stop-color="#a9e2e4"/></linearGradient>
+    <linearGradient id="pink" x2=".8" y2="1"><stop stop-color="#018691"/><stop offset="1" stop-color="#01596d"/></linearGradient>
+    <linearGradient id="pshine" x2=".8" y2=".4"><stop stop-color="white"/><stop offset=".45" stop-color="white" stop-opacity=".64"/><stop offset="1" stop-color="#018691" stop-opacity=".52"/></linearGradient>
+    <pattern id="pdots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#01596d" opacity=".18"/></pattern>
+    </defs>
+    <path fill="url(#psky)" d="M0 0h420v212H0z"/>
+    <path fill="url(#pdots)" d="M0 0h420v212H0z"/><g stroke="#fff" opacity=".6" stroke-width="1"><path d="M-344 0l470 220M-344 220L126 0"/><path d="M-297 0l470 220M-297 220L173 0"/><path d="M-250 0l470 220M-250 220L220 0"/><path d="M-203 0l470 220M-203 220L267 0"/><path d="M-156 0l470 220M-156 220L314 0"/><path d="M-109 0l470 220M-109 220L361 0"/><path d="M-62 0l470 220M-62 220L408 0"/><path d="M-15 0l470 220M-15 220L455 0"/><path d="M32 0l470 220M32 220L502 0"/><path d="M79 0l470 220M79 220L549 0"/><path d="M126 0l470 220M126 220L596 0"/><path d="M173 0l470 220M173 220L643 0"/><path d="M220 0l470 220M220 220L690 0"/><path d="M267 0l470 220M267 220L737 0"/><path d="M314 0l470 220M314 220L784 0"/></g><g transform="translate(210 149)"><path d="M-105 0L0 -47L105 0V10L0 57L-105 10Z" fill="url(#pink)" opacity="0.9199999999999999"/><path d="M-105 0L0 47V57L-105 10Z" fill="#00606d" opacity="0.8099999999999999"/><path d="M-105 0L0 -47L105 0L0 47Z" fill="url(#pshine)" stroke="#fff" stroke-width="1.25"/></g><g transform="translate(210 102)"><path d="M-105 0L0 -47L105 0V10L0 57L-105 10Z" fill="url(#pink)" opacity="0.6699999999999999"/><path d="M-105 0L0 47V57L-105 10Z" fill="#00606d" opacity="0.51"/><path d="M-105 0L0 -47L105 0L0 47Z" fill="url(#pshine)" stroke="#fff" stroke-width="1.25"/></g><g transform="translate(210 55)"><path d="M-105 0L0 -47L105 0V10L0 57L-105 10Z" fill="url(#pink)" opacity="0.42"/><path d="M-105 0L0 47V57L-105 10Z" fill="#00606d" opacity="0.21"/><path d="M-105 0L0 -47L105 0L0 47Z" fill="url(#pshine)" stroke="#fff" stroke-width="1.25"/><g stroke="#137b8b" stroke-width="1" fill="none">
+                <path d="M-69 0L-35 15L32 -15L68 0M-35 -15L35 15"/><path d="M-35 15V67M35 15V67" stroke-dasharray="3 4"/>
+                </g><circle cx="-69" cy="0" r="3.6" fill="#007080" stroke="white" stroke-width="1.5"/><circle cx="-35" cy="-15" r="3.6" fill="#007080" stroke="white" stroke-width="1.5"/><circle cx="-35" cy="15" r="3.6" fill="#007080" stroke="white" stroke-width="1.5"/><circle cx="35" cy="15" r="3.6" fill="#007080" stroke="white" stroke-width="1.5"/><circle cx="32" cy="-15" r="3.6" fill="#007080" stroke="white" stroke-width="1.5"/><circle cx="68" cy="0" r="3.6" fill="#007080" stroke="white" stroke-width="1.5"/><circle cx="0" cy="0" r="5" fill="#007080" stroke="white" stroke-width="1.5"/></g></svg></div>
+    <div class="tag">Manufacturing <span>·</span> Strategy</div>
+    <h3>A four-week prototype for a $2.8M decision</h3>
+    <p>I used the manufacturer’s own data to show executives how a new platform would handle their pricing rules.</p>
+    <span class="textlink">Read case study <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+  </a>
+  <a class="card" href="#contracts" aria-label="Read the contract validation case study">
+    <div class="art"><svg xmlns="http://www.w3.org/2000/svg" class="visual" viewBox="0 0 420 212" fill="none" aria-hidden="true"><defs>
+    <linearGradient id="csky" x2=".93" y2=".68"><stop stop-color="#edf0ff"/><stop offset="1" stop-color="#ced2fc"/></linearGradient>
+    <linearGradient id="cink" x2=".8" y2="1"><stop stop-color="#4f5ed7"/><stop offset="1" stop-color="#2b358c"/></linearGradient>
+    <linearGradient id="cshine" x2=".8" y2=".4"><stop stop-color="white"/><stop offset=".45" stop-color="white" stop-opacity=".64"/><stop offset="1" stop-color="#4f5ed7" stop-opacity=".52"/></linearGradient>
+    <pattern id="cdots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#2b358c" opacity=".18"/></pattern>
+    </defs>
+    <path fill="url(#csky)" d="M0 0h420v212H0z"/>
+    <path fill="url(#cdots)" d="M0 0h420v212H0z"/><defs><radialGradient id="cglobe" cx=".3" cy=".2" r=".84"><stop stop-color="white" stop-opacity=".8"/><stop offset=".5" stop-color="#969ff1" stop-opacity=".5"/><stop offset="1" stop-color="#343eab"/></radialGradient></defs>
+        <g transform="translate(217 133) rotate(-25)">
+        <circle r="109" fill="url(#cglobe)" stroke="#fff"/>
+        <g stroke="#fff" stroke-width=".8" opacity=".85"><ellipse rx="0.0" ry="109"/><ellipse rx="18.9" ry="109"/><ellipse rx="37.3" ry="109"/><ellipse rx="54.5" ry="109"/><ellipse rx="70.1" ry="109"/><ellipse rx="83.5" ry="109"/><ellipse rx="94.4" ry="109"/><ellipse rx="102.4" ry="109"/><ellipse rx="107.3" ry="109"/><path d="M-18.9 -107.3H18.9"/><path d="M-37.3 -102.4H37.3"/><path d="M-54.5 -94.4H54.5"/><path d="M-70.1 -83.5H70.1"/><path d="M-83.5 -70.1H83.5"/><path d="M-94.4 -54.5H94.4"/><path d="M-102.4 -37.3H102.4"/><path d="M-107.3 -18.9H107.3"/><path d="M-109.0 0.0H109.0"/><path d="M-107.3 18.9H107.3"/><path d="M-102.4 37.3H102.4"/><path d="M-94.4 54.5H94.4"/><path d="M-83.5 70.1H83.5"/><path d="M-70.1 83.5H70.1"/><path d="M-54.5 94.4H54.5"/><path d="M-37.3 102.4H37.3"/><path d="M-18.9 107.3H18.9"/></g><g stroke="#353daf" stroke-width="1.45">
+        <path d="M-104 -33 Q-55 -162 40 -56 T116 4M-41 52 Q-30 -47 40 -56 Q93 -62 128 30"/></g>
+        <ellipse rx="184" ry="50" stroke="#5364d4" stroke-width=".9" transform="rotate(3)"/>
+        <ellipse rx="168" ry="60" stroke="white" transform="rotate(55)"/><circle cx="-104" cy="-33" r="5" fill="#383bad" stroke="white" stroke-width="2"/><circle cx="-41" cy="52" r="5" fill="#383bad" stroke="white" stroke-width="2"/><circle cx="40" cy="-56" r="5" fill="#383bad" stroke="white" stroke-width="2"/><circle cx="105" cy="-9" r="5" fill="#383bad" stroke="white" stroke-width="2"/><circle cx="-75" cy="-44" r="5" fill="#383bad" stroke="white" stroke-width="2"/><circle cx="4" cy="51" r="5" fill="#383bad" stroke="white" stroke-width="2"/><circle cx="153" cy="36" r="5" fill="#383bad" stroke="white" stroke-width="2"/></g></svg></div>
+    <div class="tag">Technology <span>·</span> Architecture</div>
+    <h3>Cutting contract validation time by over 83%</h3>
+    <p>I led solution architecture for a platform that showed about 9,000 sellers which deals needed approval.</p>
+    <span class="textlink">Read case study <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+  </a>
+</div>
+<div class="library">
+  <article id="aviation" class="study">
+    <div class="label">Aviation software</div>
+    <h2>What can a support agent resolve on its own?</h2>
+    <p class="highlight">Routine wait times fell from minutes to seconds. The agent handles hundreds of conversations a month, around the clock.</p>
+    <h3>The decision</h3>
+    <p>A customer calling about coverage needs an answer specific to their aircraft. Before we could expand self-service, I needed a way to check the customer’s current coverage and decide when a specialist should take over.</p>
+    <h3>What I built</h3>
+    <p>I designed the conversations and connected the agent to a real-time API. It looks up coverage by aircraft tail number. I defined the conditions for handing off a call and verified the agent’s answers against license and subscription records before launch.</p>
+    <h3>What changed after launch</h3>
+    <p>I automated three checks on each call. Was the answer accurate? Did the customer agree before a charge? Did the right specialist get the exception? I used the conversations and escalations to decide which requests the agent could handle next.</p>
+    <a class="textlink" href="#platform">Next case · Manufacturing <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </article>
+  <article id="platform" class="study">
+    <div class="label">Manufacturing</div>
+    <h2>Could the new platform reproduce the client’s prices?</h2>
+    <p class="highlight">A working prototype helped the executive team select a platform for a $2.8M enterprise program.</p>
+    <h3>The decision</h3>
+    <p>The manufacturer was considering replacing its existing revenue system. The practical question was whether the new platform could apply the company’s pricing rules in the right sequence, using its own data.</p>
+    <h3>What I built</h3>
+    <p>Over four weeks I used AI-assisted development to build a working prototype in Salesforce Revenue Cloud. I recreated the steps from list price to final price so executives could see where each adjustment came from.</p>
+    <h3>Why it mattered</h3>
+    <p>Executives could evaluate the software against the way they actually priced a deal. That demonstration helped them choose the platform.</p>
+    <a class="textlink" href="#contracts">Next case · Enterprise architecture <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </article>
+  <article id="contracts" class="study">
+    <div class="label">Global technology company</div>
+    <h2>Which deals need approval?</h2>
+    <p class="highlight">Contract validation time dropped from 30 minutes to under five, a reduction of more than 83%.</p>
+    <h3>The decision</h3>
+    <p>Before a seller could move a deal forward, they needed to know whether the terms met company policy and who had to approve any exceptions. Contract validation took 30 minutes.</p>
+    <h3>My role</h3>
+    <p>I led solution architecture for a sales platform serving about 9,000 users. We made compliance and approval requirements visible as sellers prepared each deal. I also designed discount recommendations based on historical deals across regions.</p>
+    <h3>What changed</h3>
+    <p>Sellers could see which terms needed a second look. The client featured the rollout in a Dreamforce keynote.</p>
+    <a class="textlink" href="#aviation">Next case · Aviation <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </article>
+</div>
+<dialog aria-labelledby="case-title">
+  <div class="dialog-head"><span>Client work</span><button class="dismiss" type="button" aria-label="Close case study"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5l14 14"/></svg></button></div>
+  <div class="reader"></div>
+</dialog>
+
+  </section>
+  <section id="ai-lab" aria-labelledby="lab-title" class="lab block">
+  <div class="wrap">
+    <div class="label">Independent AI lab</div>
+    <h2 id="lab-title">AI agents for commerce and billing</h2>
+    <div class="labgrid" id="quote-to-cash">
+      <div class="memo">
+        <p class="lead">Would a buyer get the same price from a sales rep, a voice agent and an AI purchasing assistant?</p>
+        <p>I built <b>Summit Office Supply</b>, a fictional distributor, in two weeks with Claude Code. Quinn handles sales and Riley handles billing. I connected these ElevenLabs voice agents, a Shopify store and an MCP server to the same pricing service.</p>
+        <p>I also built <b>Summit Assist</b>, a Claude ordering assistant that dealers can buy by the token. I connected Salesforce Revenue Cloud, Metronome and Stripe to compare what each answer costs with what the dealer pays.</p>
+        <div class="lab-links">
+          <a class="textlink" href="#agents">Meet Quinn and Riley <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+          <a class="textlink" href="#architecture">Explore the architecture <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+          <a class="textlink" href="#pricing">Try the pricing example <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+        </div>
+      </div>
+      <div class="explorer" id="approach">
+        <div class="rail" aria-label="Explore three AI workflows">
+          <a href="#voice">Voice agents</a><a href="#mcp">MCP tools</a><a href="#usage">AI usage</a>
+        </div>
+        <article id="voice" class="scenario">
+          <div class="call-label">Sample call · Managed print</div>
+          <h3>“Why is our print bill up? Would a bigger plan cost less?”</h3>
+          <ol>
+            <li><b>Riley explains the bill.</b> Stripe shows 9,466 pages on a 5,000-page plan. Riley explains the $53.59 overage and gives a $102.59 estimate for the next bill.</li>
+            <li><b>Quinn compares both plans.</b> Riley transfers the call. Quinn checks projected volume. The $199 plan costs less only above 17,500 pages per month.</li>
+            <li><b>The dealer decides.</b> At 9,466 pages a month, keeping the current plan costs less. A switch requires approval and starts next billing period.</li>
+          </ol>
+        </article>
+        <article id="mcp" class="scenario">
+          <h3>A purchasing agent asks for a price</h3>
+          <ol>
+            <li><b>Four tools define its authority.</b> My remote Model Context Protocol (MCP) server accepts requests over Streamable HTTP.<span class="tool-list"><code>get_catalog</code><code>price_order</code><code>request_quote</code><code>get_quote_status</code></span></li>
+            <li><b>The service recalculates the price.</b> The buyer’s software supplies products and quantities. The pricing service applies the rules and Revenue Cloud handles approvals.</li>
+            <li><b>Acceptance stays with a person.</b> The buyer can review the formal Stripe quote. The MCP server has no tool for accepting it or placing an order.</li>
+          </ol>
+        </article>
+        <article id="usage" class="scenario">
+          <h3>What does an AI answer cost?</h3>
+          <ol>
+            <li><b>Claude calls read-only tools.</b> Summit Assist looks up the catalog and prices an order. I capture input and output tokens for each model call.</li>
+            <li><b>Metronome applies the contract.</b> It prices those tokens at the dealer’s rates and draws down prepaid commitments. I pair the message ID with the token type so retries count each event once.</li>
+            <li><b>Stripe bills overages.</b> I built a view that puts estimated model cost beside the customer charge and remaining balance for each question.</li>
+          </ol>
+        </article>
+        <div class="testmode">Independent demonstration &nbsp;·&nbsp; Synthetic data &nbsp;·&nbsp; Stripe test mode</div>
+      </div>
+    </div>
+    <section class="agent-examples lab-section" id="agents" aria-labelledby="agents-heading">
+      <div class="label">Customer conversations</div>
+      <h3 id="agents-heading">What can Quinn and Riley do for a dealer?</h3>
+      <p class="explain">I gave each voice agent a different set of tools. Select a sample question to see what the agent checks, what it can change and when it needs permission.</p>
+      <div class="agent-pair">
+        <article class="agent-card quinn" id="quinn" aria-labelledby="h-quinn">
+          <div class="agent-heading">
+            <span class="agent-icon"><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg></span>
+            <div><h4 id="h-quinn">Quinn</h4><p>Sales and subscriptions</p></div>
+            <span class="tool-count">13 tools</span>
+          </div>
+          <details open>
+            <summary>Can you quote 50 desks with delivery? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+            <p>Quinn confirms the items, checks volume discounts and asks about installation. Revenue Cloud applies the approval rules. The dealer gets a formal quote with tax and a signed link to review the offer.</p>
+            <a class="textlink" href="#pricing">Compare 49 and 50 desks <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+          </details>
+          <details>
+            <summary>Can we pause toner billing for two months? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+            <p>Quinn checks eligibility, reads back which invoices Stripe will skip and gives the restart date. Billing pauses only after the dealer agrees. If the dealer still wants to cancel, Quinn opens a case for a specialist.</p>
+          </details>
+          <details>
+            <summary>Can we start at $250 a month for Summit Assist? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+            <p>Quinn reads back the prepaid commitment and asks the dealer to confirm. An eligible dealer gets a Stripe invoice. The first payment triggers contract creation in Metronome. Accounts that need approval go to a manager first.</p>
+          </details>
+        </article>
+        <article class="agent-card riley" id="riley" aria-labelledby="h-riley">
+          <div class="agent-heading">
+            <span class="agent-icon"><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg></span>
+            <div><h4 id="h-riley">Riley</h4><p>Billing and support</p></div>
+            <span class="tool-count">11 tools</span>
+          </div>
+          <details open>
+            <summary>Can we get a credit for a damaged chair? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+            <p>Riley checks prior credits against the $100 limit per invoice and previews the new balance. In one test, a $30 credit brought the balance from $74.69 to $44.69. Riley waited for the dealer’s approval before issuing the credit.</p>
+            <a class="textlink" href="#quality">See how I tested the agents <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+          </details>
+          <details>
+            <summary>Our payment failed. Can you try again? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+            <p>Riley explains the decline and the next retry date. The dealer updates the card in the billing portal. Riley reads back the amount and waits for a clear yes before retrying. Payment links go only to the billing email on file.</p>
+          </details>
+          <details>
+            <summary>How much of our AI credit is left? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+            <p>Riley checks Metronome for the dealer’s Summit Assist token usage, charges and remaining prepaid balance. If the dealer has used all the credit, Riley explains what will appear on the next invoice.</p>
+          </details>
+        </article>
+      </div>
+      <p class="escalate"><b>Specialist follow-up</b> &nbsp; For cancellations and credits above the limit, the agent opens a Salesforce Case and gives the dealer a reference number.</p>
+    </section>
+    <section class="lab-section systems" id="architecture" aria-labelledby="architecture-heading">
+      <div class="label">System architecture</div>
+      <h3 id="architecture-heading">From a conversation to an invoice</h3>
+      <p class="explain">A desk order and a question answered by AI both end up on a bill. I built a separate pricing path for each so the dealer can trace every charge back to an approved quote or contract.</p>
+      <div class="flows">
+        <div class="flow-title"><span>01</span><h4>Quoting a product</h4><a class="textlink" href="#revenue-cloud">Revenue Cloud details <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a></div>
+        <div class="process quote-flow">
+          <div class="node source"><span>Request</span><b>Voice or MCP</b><p>Quinn or an AI buyer sends products and quantities.</p></div>
+          <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          <div class="node service"><span>Reprice</span><b>Cloudflare Workers</b><p>My TypeScript service checks catalog prices and logs request timings in D1.</p></div>
+          <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          <div class="node record"><span>Approve</span><b>Salesforce RCA</b><p>Revenue Cloud Advanced prices the quote, calls Stripe Tax through the Worker and routes approvals.</p></div>
+          <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          <div class="node bill"><span>Bill</span><b>Stripe Billing</b><p>After the dealer accepts, Stripe starts billing. Payment status flows back to Salesforce.</p></div>
+        </div>
+        <div class="flow-title"><span>02</span><h4>Billing for AI usage</h4><a class="textlink" href="#delivery">Plan and rate details <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a></div>
+        <div class="process token-flow">
+          <div class="inputs">
+            <div class="node record"><span>Contract terms</span><b>Salesforce RCA</b><p>On order activation, my Apex integration sends the commitment and negotiated token rates.</p></div>
+            <div class="node service"><span>Usage events</span><b>Claude API and Worker</b><p>The Worker sends input and output token counts. Message ID and token type prevent double counting.</p></div>
+          </div>
+          <div class="join" aria-hidden="true"><svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+          <div class="node source"><span>Price the usage</span><b>Metronome</b><p>The dealer ID connects usage to the contract. Metronome applies each rate and draws down prepaid credit.</p></div>
+          <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          <div class="node bill"><span>Bill and explain</span><b>Stripe Billing</b><p>Stripe invoices the commitment and overages. Riley can explain usage and the remaining balance.</p></div>
+        </div>
+        <div class="flow-end"><p>My demo uses synthetic dealer records and sandbox billing. The source code is private.</p><a class="textlink" href="mailto:levi.michael@gmail.com?subject=Summit%20Office%20Supply%20demo">Request a walkthrough <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+    </section>
+    <section aria-labelledby="price-title" id="pricing" class="price-example">
+  <div class="label">Revenue Cloud integration</div>
+  <h3 id="price-title">Why 50 desks cost less than 49</h3>
+  <p class="explain">Two volume tiers overlapped at 50 desks. I corrected the pricing schedule so exactly one tier applies to each quantity. Try moving from 49 to 50 desks, then ask for an extra 6% off.</p>
+  <div class="exercise">
+    <div class="selectors">
+      <div class="product">Sit-stand desk <span>$549 each</span></div>
+      <fieldset>
+        <legend>Quantity</legend>
+        <div class="choices">
+          <label><input type="radio" name="desks" value="49"><span>49</span></label>
+          <label><input type="radio" name="desks" value="50" checked><span>50</span></label>
+          <label><input type="radio" name="desks" value="120"><span>120</span></label>
+          <label><input type="radio" name="desks" value="200"><span>200</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Extra discount</legend>
+        <div class="choices">
+          <label><input type="radio" name="extra" value="0"><span>0%</span></label>
+          <label><input type="radio" name="extra" value="3" checked><span>3%</span></label>
+          <label><input type="radio" name="extra" value="5"><span>5%</span></label>
+          <label><input type="radio" name="extra" value="6"><span>6%</span></label>
+          <label><input type="radio" name="extra" value="12"><span>12%</span></label>
+        </div>
+      </fieldset>
+      <p class="hint">A manager reviews extra discounts over 5% or one-time totals over $50,000 before tax. The volume discount alone never triggers review.</p>
+    </div>
+    <div class="receipt" aria-live="polite" aria-atomic="true">
+      <dl>
+        <div><dt id="order">50 desks at list price</dt><dd id="list">$27,450.00</dd></div>
+        <div><dt id="tier">Volume discount · 10%</dt><dd id="tier-value">−$2,745.00</dd></div>
+        <div><dt id="reduction">Extra discount · 3%</dt><dd id="extra-value">−$741.15</dd></div>
+        <div class="total"><dt>Before tax</dt><dd id="total">$23,963.85</dd></div>
+      </dl>
+      <div class="outcome"><b id="route">Within policy</b><p id="why">The volume rate doubles at 50. At the same extra discount, 50 desks cost $825.42 less than 49.</p></div>
+    </div>
+  </div>
+  <p class="legend">Interactive example using the demo catalog. All calculations run here in your browser. No orders are placed.</p>
+</section>
+
+    <div class="more">
+<details id="revenue-cloud">
+  <summary><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> <span>Inside the Revenue Cloud integration</span> <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+  <div class="inside two">
+    <div><h4>One catalog across channels</h4><p>I made Revenue Cloud the source for the catalog, list prices and volume tiers. Salesforce flows send updates to Stripe. The voice and MCP tools use a shared pricing service that reads those prices and recalculates each line from the products and quantities.</p></div>
+    <div><h4>From an agent request to a quote</h4><p>I used the Place Sales Transaction API to create and price the formal quote in one call. A unique reference lets a retry find the original quote. Flow handles approvals. For an approved quote, Apex creates a Stripe quote and returns the reference to the agent.</p></div>
+    <div><h4>Keeping tax and discounts consistent</h4><p>I built a tax adapter that brings Stripe Tax estimates into Revenue Cloud. For a 10% volume discount followed by 3% off the reduced price, the effective discount is 12.7%. I use a Stripe coupon only if the result matches the approved total to the cent. Otherwise I send the net price.</p></div>
+    <div><h4>Two billing paths</h4><p>A self-service buyer accepts a quote to start billing. For a negotiated deal, the rep activates a Salesforce order. My integration turns one-time items into invoices with purchase order numbers and payment terms, and recurring items into subscription schedules.</p></div>
+    <div><h4>From an AI service line to a contract</h4><p>For Summit Assist, my Apex integration creates a Metronome contract from the order. One test checks a 12-month agreement with a $1,000 monthly commitment, 45-day payment terms and a negotiated rate of $3.50 per million input tokens.</p></div>
+    <div><h4>Connecting the services</h4><p>I used OAuth with a signed JWT for calls from the Worker to Salesforce, and HMAC for signed requests back to the Worker. My Apex integration calls Metronome through a Salesforce Named Credential.</p></div>
+    <div><h4>Keeping rate cards in sync</h4><p>I built a Salesforce Flow that sends a new token rate to Metronome. After Metronome accepts it, Revenue Cloud adds a rate for the same hour and keeps the old entry for reference.</p></div>
+    <div><h4>Closing the loop in Salesforce</h4><p>Stripe events update the quote after acceptance or cancellation. Billing Sync brings invoice status back to the account and, where applicable, the quote or order. If a payment fails, a webhook creates a follow-up case for the rep. Payment closes it.</p></div>
+  </div>
+</details>
+<details id="delivery">
+  <summary><svg class="icon case" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="M8 6V3h8v3M2 11a24 24 0 0 0 20 0M12 12v3"/></svg> <span>How I priced the AI service</span> <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+  <div class="inside two">
+    <div><h4>Five self-service plans</h4><p>I modeled a free trial with expiring credits, pay-as-you-go with automatic top-ups, a subscription with monthly credits, a tiered plan and a team plan with pooled credits. Customers could also buy an extra usage bundle.</p></div>
+    <div><h4>Enrollment and activation</h4><p>I built two self-service paths. A customer can start at Stripe Checkout or request a prepaid commitment through Quinn. On the voice path, the contract activates only when the first invoice is paid. Higher-risk requests go to a specialist for review.</p></div>
+    <div><h4>What a question costs</h4><p>One question can require several Claude calls. I track input and output tokens separately and tag each event by message and token type. If an event is sent again, Metronome can recognize the duplicate.</p></div>
+    <div><h4>What the dealer owes</h4><p>Metronome applies the plan or negotiated rates and draws down prepaid credit. Stripe handles billing. Riley can report usage, charges and remaining balance. I also built a dashboard for recurring revenue, receivables, credits and payment recovery.</p></div>
+  </div>
+</details>
+
+      <details id="quality">
+        <summary><span class="metric">18/18</span> <span>Voice agent tests passed</span> <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <div class="inside">
+          <p>All nine tests for each agent passed on November 9 and again on November 14, 2026, after the move to Cloudflare Workers and before the Revenue Cloud integration. I used simulated callers, an LLM judge and checks on the exact tools and parameters the agents used. The tests read Stripe test data and simulated any changes to billing records.</p>
+          <div class="two">
+            <div><h4>Quinn · Purchase approval</h4><p>A dealer asked for $250 in print credit. I tested that Quinn read back the terms and waited for explicit consent. The test verified that Quinn requested a preview and made no purchase request while waiting.</p></div>
+            <div><h4>Riley · Billing accuracy</h4><p>Riley reported 9,466 pages, a $53.59 overage and an estimated bill of $102.59. I checked those figures against Stripe. Riley also distinguished an estimate from a final invoice.</p></div>
+          </div>
+          <p><b>Post-call evaluation.</b> I configured checks for consent, the source of each number the agent read back and whether the caller reached the right agent. To verify a financial action, I also check the underlying billing record.</p>
+        </div>
+      </details>
+<details id="engineering">
+  <summary><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg> <span>Agent testing, system traces and rollout</span> <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+  <div class="inside two">
+    <div><h4>Two agents on a browser call</h4><p>I built Dana, a test caller, and connected two ElevenLabs sessions so Dana and Quinn can speak in a browser. I can stage a new order, a discount negotiation or a price check. A live panel follows the quote through the MCP status tool and shows what Stripe actually recorded.</p></div>
+    <div><h4>One service for the agents</h4><p>I moved the TypeScript service to Cloudflare Workers with D1 storage. I built a timeline that shows individual requests to Salesforce, Stripe, Metronome and Claude. I can replay the sequence and inspect timings without logging raw requests or payment details.</p></div>
+    <div><h4>Checking the billing records</h4><p>A subscription change from five to eight seats produced a $99.69 proration preview in Stripe test mode. The charge matched the preview, and retrying the request caused no second charge. I also wrote 30 Apex test methods across seven classes using simulated external responses.</p></div>
+    <div><h4>How I would run a client pilot</h4><p>I would start with read-only pricing and compare responses across channels. Before enabling purchases, I would verify caller identity, run a complete manager review on an agent-generated quote and reconcile the invoice with the approved terms.</p></div>
+  </div>
+</details>
+
+    </div>
+  </div>
+</section>
+
+  <section class="wrap block about" id="about" aria-labelledby="bio-title">
+  <div class="bio">
+    <div class="label">About me</div>
+    <h2 id="bio-title">Levi Kurtright</h2>
+    <p class="lead">I started in enterprise technology in 2007 and moved into consulting in 2014. Today I’m a director at Salesforce.</p>
+    <p>In executive workshops, I look for the one question a working prototype can answer. Sometimes it’s whether the software can reproduce a customer’s price. Sometimes it’s whether an AI agent knows when to ask for help.</p>
+    <p>I stay involved through delivery. That means working with sponsors on budget and staffing, reviewing technical decisions with architects, and looking at what customers actually experience after launch.</p>
+    <div class="location"><svg class="icon pin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></svg> Republic, Missouri</div>
+  </div>
+  <div class="roles">
+    <h3>How I lead engagements</h3>
+    <div><h4>Winning the work</h4><p>For a global automaker, I led discovery and planned delivery on two engagements. The account team and I won $5M in new business.</p></div>
+    <div><h4>Owning delivery</h4><p>I managed delivery, budget and staffing for a $27M program across seven workstreams. I helped reset priorities with sponsors and negotiate $7.7M in extensions.</p></div>
+    <div><h4>Developing technical leaders</h4><p>I trained approximately 40 architects through an internal program. I also wrote playbooks for AI-assisted software delivery and coached architects on using them from design through release.</p></div>
+  </div>
+</section>
 
 </main>
-
-<footer>
+<footer id="contact">
   <div class="wrap">
-    <div>Levi Kurtright · enterprise AI delivery &amp; transformation</div>
-    <div>Built with applied AI · demo data · Stripe test mode</div>
+    <div class="reach">
+      <div><div class="label">Get in touch</div><h2>Let’s talk.</h2></div>
+      <div class="actions">
+        <a href="mailto:levi.michael@gmail.com" class="btn primary"><svg class="icon mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg> levi.michael@gmail.com</a>
+        <a href="https://www.linkedin.com/in/levikurtright/" class="btn secondary" target="_blank" rel="noopener"><svg class="icon linkedin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2" stroke="none" fill="currentColor"/><path fill="white" stroke="none" d="M5.4 9.6H8V19H5.4ZM6.7 5.2a1.58 1.58 0 1 1 0 3.16 1.58 1.58 0 1 1 0-3.16M10.2 9.6h2.6v1.26q1.05-1.57 2.97-1.57 3.4 0 3.4 4.46V19h-2.8v-4.66q0-2.47-1.53-2.47-1.9 0-1.9 2.47V19H10.2Z"/></svg> LinkedIn <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    <div class="end">
+      <span>© 2026 Levi Kurtright</span>
+      <a href="https://github.com/levi-kurtright" target="_blank" rel="noopener">GitHub <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a href="#top">Back to top <svg class="icon up" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a>
+    </div>
   </div>
 </footer>
 
+<script>
+const dialog = document.querySelector('dialog');
+const reader = dialog.querySelector('.reader');
+const library = document.querySelector('.library');
+const dismiss = dialog.querySelector('.dismiss');
+let fromLink;
+const cases = Array.from(library.querySelectorAll('.study'));
+function showCase(){
+  const current = cases.find(article => '#' + article.id === location.hash);
+  if (!current) {
+    if(dialog.open) {
+      dialog.close();
+      library.append(reader.firstElementChild);
+      if(fromLink && fromLink.isConnected) fromLink.focus({preventScroll:true});
+    }
+    return;
+  }
+  if(reader.firstElementChild) library.append(reader.firstElementChild);
+  reader.append(current);
+  const title = current.querySelector('h2');
+  title.id = current.id + '-heading';
+  dialog.setAttribute('aria-labelledby',title.id);
+  if(!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  dismiss.focus({preventScroll:true});
+}
+function exitCase(){
+  if(history.state?.openedCase) history.back();
+  else {
+    history.replaceState(null,'','#work');
+    showCase();
+    document.querySelector('#work').scrollIntoView();
+  }
+}
+if(dialog.showModal) {
+  document.querySelectorAll('.card, .study .textlink').forEach(link=>link.addEventListener('click', e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    if(!dialog.open) {
+      fromLink = link;
+      history.pushState({openedCase:true},'',link.hash);
+    } else history.replaceState(history.state,'',link.hash);
+    showCase();
+  }));
+  window.addEventListener('hashchange',showCase);
+  dialog.addEventListener('cancel',event=>{event.preventDefault();exitCase()});
+  dismiss.addEventListener('click',exitCase);
+  dialog.addEventListener('click',event=>{if(event.target===dialog)exitCase()});
+  showCase();
+}
+const menu = document.querySelector('button.menu');
+const nav = document.querySelector('nav');
+function navigation(open) {
+  menu.setAttribute('aria-expanded',String(open));
+  nav.classList.toggle('expanded',open);
+}
+menu.addEventListener('click',()=>{
+  navigation(!nav.classList.contains('expanded'));
+  if(nav.classList.contains('expanded'))nav.querySelector('a').focus({preventScroll:true});
+});
+document.addEventListener('click',e=>{if(!menu.contains(e.target))navigation(false)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && nav.classList.contains('expanded')){navigation(false);menu.focus()}
+});
+document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&& !menu.contains(e.target))navigation(false)});
+const rail=document.querySelector('.rail');
+const tabs=Array.from(rail.children);
+const panels=tabs.map(a=>document.querySelector(a.hash));
+rail.setAttribute('role','tablist');
+function choose(i) {
+  tabs.forEach((a,j)=>{
+    a.setAttribute('aria-selected',String(j===i));
+    a.tabIndex = j===i?0:-1;
+    panels[j].hidden=j!==i;
+  });
+}
+tabs.forEach((a,j)=>{
+  a.setAttribute('role','tab');
+  a.id='switch-'+panels[j].id;
+  a.setAttribute('aria-controls',panels[j].id);
+  panels[j].setAttribute('role','tabpanel');
+  panels[j].setAttribute('aria-labelledby',a.id);
+  panels[j].tabIndex=0;
+  function activate(i){
+    choose(i);
+    history.replaceState(null,'',tabs[i].hash);
+    tabs[i].focus({preventScroll:true});
+  }
+  a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();activate(j)});
+  a.addEventListener('keydown',e=>{
+    const key={ArrowRight:(j+1)%tabs.length,ArrowLeft:(j+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};
+    if(key[e.key]!==undefined){e.preventDefault();activate(key[e.key])}
+  });
+});
+function anchor(){
+  const i=tabs.findIndex(a=>a.hash===location.hash);
+  if(i>=0){choose(i);document.querySelector('.explorer').scrollIntoView({block:'start'})}
+  const target=document.getElementById(location.hash.slice(1));
+  if(target && target.matches('details'))target.open=true;
+}
+choose(0);
+anchor();
+window.addEventListener('hashchange',anchor);
+const links=Array.from(nav.querySelectorAll('a[href^="#"]'));
+const sections=links.map(a=>document.querySelector(a.hash));
+function track(){
+  let pos=-1;
+  sections.forEach((node,i)=>{if(node.getBoundingClientRect().top<window.innerHeight*.36)pos=i});
+  links.forEach((a,i)=>{if(pos===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+track();
+window.addEventListener('scroll',track,{passive:true});
+window.addEventListener('resize',track);
 
+// Independent, browser-only illustration of a single desk line in the demo catalog.
+function examplePrice(n,discount) {
+  const tier=n>=200?15:n>=50?10:5;
+  const cents=54900*n;
+  const afterVolume=cents*(100-tier)/100;
+  const total=Math.round(cents*(100-tier)*(100-discount)/10000);
+  return {tier,cents,afterVolume,total,byAmount:total>5000000,byDiscount:discount>5};
+}
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+function dollars(cents){return usd.format(cents/100)}
+function showPricing(){
+  const target=id=>document.getElementById(id);
+  const read=name=>Number(document.querySelector('input[name="'+name+'"]:checked').value);
+  const change=(id,value)=>target(id).textContent=value;
+  const n=read('desks'),e=read('extra');
+  const {tier,cents,afterVolume,total,byAmount,byDiscount}=examplePrice(n,e);
+  change('order',n+' desks at list price');
+  change('list',dollars(cents));
+  change('tier','Volume discount · '+tier+'%');
+  change('tier-value',dollars(afterVolume-cents).replace('-','−'));
+  change('reduction','Extra discount · '+e+'%');
+  change('extra-value',dollars(total-afterVolume).replace('-','−'));
+  change('total',dollars(total));
+  const review=byAmount||byDiscount;
+  target('route').parentElement.classList.toggle('review',review);
+  change('route',review?'Manager review required':'Within policy');
+  const gap=dollars(examplePrice(49,e).total-examplePrice(50,e).total);
+  let detail='The volume rate doubles at 50. At the same extra discount, 50 desks cost '+gap+' less than 49.';
+  if(byDiscount&&byAmount) detail='Both limits apply. The extra discount exceeds 5% and the total exceeds $50,000.';
+  else if(byDiscount) detail='The extra '+e+'% exceeds the 5% limit. A manager must approve it before the buyer can accept.';
+  else if(byAmount) detail='The discount is within policy. The order exceeds $50,000 before tax, so a manager must review it.';
+  change('why',detail);
+}
+document.querySelector('.selectors').addEventListener('change',showPricing);
+showPricing();
 
+</script>
 </body>
 </html>
