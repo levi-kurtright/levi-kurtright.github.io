@@ -1,334 +1,21 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Levi Kurtright | Enterprise Technology &amp; Applied AI</title>
-<meta name="description" content="Client work and independent engineering by Levi Kurtright. Executive advisory, enterprise delivery and AI systems tested against real business decisions.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Levi Kurtright | Enterprise Technology &amp; Applied AI">
-<meta property="og:description" content="How I help executives choose technology, lead delivery teams and build AI systems. Explore the decisions behind my work.">
-<meta property="og:url" content="https://levi-kurtright.github.io/">
-<link rel="canonical" href="https://levi-kurtright.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 38'%3E%3Crect fill='%23fff' width='46' height='38' rx='3'/%3E%3Cpath fill='%23102647' d='M1 2h7v27h10l-5 7H1z'/%3E%3Cpath fill='%230c56d9' d='M16 2h7v17L36 2h8L18 36h-2zm15 17 13 17h-9L26.6 25z'/%3E%3C/svg%3E">
-<style>
-:root {
-  color-scheme: light; --ink:#102544; --text:#3e536d; --blue:#104fcb; --light:#f2f7fe;
-  --border:#d8e2f0; --brand:#104dc4; --head:78px; --gutter:7.4vw;
-  --serif:Georgia, "Times New Roman", serif; --sans:"Helvetica Neue", Arial, sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.58 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button,summary{font:inherit;cursor:pointer;color:inherit}
-button{background:none;border:none;padding:0}
-button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-:focus-visible{outline:3px solid #1052ce;outline-offset:5px}
-::selection{background:#d1e6ff;color:#052656}
-h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}
-p{color:var(--text);text-wrap:pretty}
-svg{display:block;flex-shrink:0}
-.icon{width:1.2em;height:1.2em}
-.wrap{width:min(calc(100% - var(--gutter) * 2),1216px);margin-inline:auto}
-.skip{position:fixed;top:-120px;left:20px;z-index:50;background:white;padding:12px 22px}
-.skip:focus{top:10px}
-header{position:sticky;top:0;z-index:10;background:#fffffff7;border-bottom:1px solid var(--border)}
-.navline,nav,.brand,.btn,.actions,.li,.menu,.textlink{display:flex;align-items:center}
-.navline{height:calc(var(--head) - 1px);gap:32px}
-.brand{gap:14px;margin-right:auto;font-size:22px;font-weight:650;letter-spacing:-.85px}
-.mark{width:41px}
-nav{gap:clamp(24px,3vw,46px);font-weight:500;font-size:15px;letter-spacing:-.18px}
-nav a{padding:8px 0;position:relative}
-nav a:hover,nav a[aria-current],.textlink:hover{color:var(--blue)}
-nav a[aria-current]:after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue)}
-.li span,.menu{display:none}
-.li:before{content:'';position:absolute;left:-1.5vw;height:21px;border-left:1px solid var(--border)}
-.li svg{width:23px;height:23px}
-.btn,.textlink{justify-content:center;gap:13px;font-size:15px;font-weight:550;line-height:1.25;letter-spacing:-.18px;transition:background .2s,border-color .2s,color .2s}
-.btn{padding:15px 23px;border:1px solid transparent;border-radius:7px;min-height:51px}
-.contact{background:var(--ink);color:white;padding:11px 18px;min-height:42px;font-size:14px;gap:16px}
-.primary{background:var(--blue);color:white;box-shadow:0 3px 7px #0a4cb41a}
-.primary:hover,.contact:hover{background:#073791}
-.secondary{border-color:#b7cbe5;background:#ffffffc9;gap:11px}
-.secondary .icon{color:var(--brand);width:20px;height:20px}
-.secondary:hover{border-color:var(--blue);color:var(--blue);background:white}
-.actions{gap:16px;flex-wrap:wrap}
-.hero{background:linear-gradient(107deg,#fcfdff 0%,#f6f9ff 48%,#e5f0ff 100%);overflow:hidden}
-.hero .wrap{position:relative}
-.ribbon{position:absolute;pointer-events:none;width:max(73%,55vw);left:38%;height:100%;top:0}
-.intro{position:relative;padding:clamp(66px,6.2vw,99px) 0 clamp(66px,6.2vw,99px)}
-.label{color:var(--blue);display:flex;align-items:center;gap:13px;font-size:12px;line-height:1.45;font-weight:650;text-transform:uppercase;letter-spacing:2px}
-.label:before{content:'';width:33px;border-top:2px solid currentColor}
-h1,h2{font-family:var(--serif);font-weight:400}
-h1{font-size:clamp(66px,6.25vw,92px);line-height:1.06;letter-spacing:-.055em;margin:23px 0 22px}
-h1 em{color:var(--brand);letter-spacing:-.056em}
-.intro p{max-width:min(47%,525px);font-size:clamp(18px,1.5vw,21px);line-height:1.55;letter-spacing:-.23px}
-.intro .actions{margin-top:32px}
-.metrics{border-block:1px solid var(--border)}
-.numbers{display:grid;grid-template-columns:1fr 1.09fr 1.1fr 1.05fr;padding:37px 0 38px}
-.numbers>div{display:flex;gap:17px;padding-left:clamp(18px,2.75vw,46px);padding-right:18px;border-left:1px solid var(--border)}
-.numbers>div:first-child{border:0;padding-left:0}
-.numbers>div:last-child{padding-right:0}
-.numbers .icon{margin-top:5px;width:30px;height:30px;stroke-width:1.45;color:var(--blue)}
-.numbers strong{display:block;font:normal clamp(36px,3.1vw,47px)/1 var(--serif);letter-spacing:-.045em;font-variant-numeric:lining-nums}
-.numbers small{font-size:.79em}
-.numbers span{font-size:15px;line-height:1.4;color:var(--text);display:block;max-width:182px;margin-top:8px;text-wrap:pretty}
-.block{padding-block:clamp(65px,6vw,96px)}
-h2{font-size:clamp(43px,4.1vw,64px);line-height:1.1;letter-spacing:-.045em;margin:13px 0 35px}
-.clients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.4vw,38px)}
-.card{display:flex;flex-direction:column}
-.art{overflow:hidden;border-radius:10px;background:var(--light)}
-.visual{width:100%;height:auto;transition:transform .45s}
-.card:hover .visual{transform:scale(1.05)}
-.tag,.dialog-head span{font-size:11px;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase;font-weight:650}
-.tag{margin:25px 0 12px}.tag span{padding:0 .32em}
-.card h3,.lab h3{font:normal clamp(28px,2.35vw,36px)/1.16 var(--serif);text-wrap:balance;letter-spacing:-.036em}
-.card p{margin:13px 0 22px;font-size:16px}
-.textlink{width:fit-content;justify-content:flex-start;color:var(--blue);font-weight:600;gap:10px}
-.card .textlink{margin-top:auto}
-.textlink svg{transition:transform .2s}
-.card:hover .textlink svg,.textlink:hover .next{transform:translateX(4px)}
-.card:hover h3,.textlink:hover{color:var(--blue)}
-.library .study{display:none}
-.library .study:target{display:block;padding:32px 0}
-dialog{max-width:min(680px,94vw);width:100%;max-height:89vh;max-height:89dvh;padding:0;overscroll-behavior:contain;color:var(--ink);border-radius:14px;border:0;box-shadow:0 24px 90px #001c4b33}
-dialog::backdrop{background:rgb(15 39 74 / 44%);backdrop-filter:blur(4px)}
-html:has(dialog[open]){overflow:hidden}
-.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:12px 24px 12px 36px;position:sticky;top:0;background:white;z-index:1;border-bottom:1px solid var(--border)}
-.dialog-head span{color:var(--text)}
-.dismiss,.menu{align-items:center;justify-content:center;width:38px;height:38px}
-.dismiss{display:flex;border-radius:50%;background:var(--light)}
-.dismiss:hover{background:#dfeafa}
-.reader{padding:32px 36px 38px}
-.study h2{font-size:clamp(33px,3.3vw,44px);margin-bottom:22px}
-.study h3{font-size:18px;letter-spacing:-.45px;margin:22px 0 5px}
-.study .highlight{border-left:3px solid var(--blue);padding:12px 18px;background:var(--light);font-weight:500;color:var(--ink)}
-.study .textlink{margin-top:28px;border-top:1px solid var(--border);padding-top:24px;width:100%}
-.ribbon{mask-image:linear-gradient(to right,transparent 12%,black 32%)}
-@media(min-width:960px) and (max-height:800px){
- .intro{padding-block:clamp(38px,6.3vh,57px)}
- .intro p{font-size:18px;max-width:min(48%,520px)}
- h1{font-size:clamp(64px,5.95vw,81px);margin-block:17px}
- .intro .actions{margin-top:25px}
- .numbers{padding-block:26px}
-}
-.lab,footer{background:linear-gradient(120deg,#f5f9ff,#eaf2ff);border-block:1px solid var(--border)}
-.labgrid,.about{display:grid;grid-template-columns: .94fr 1.12fr;gap:7%;align-items:start}
-.memo p,.bio p{font-size:17px}
-.memo p+p,.inside p+p,.bio p+p{margin-top:16px}
-.memo .lead,.bio .lead{font-size:clamp(20px,1.65vw,25px);line-height:1.42;letter-spacing:-.5px;color:var(--ink)}
-.memo .textlink{margin-top:25px}
-.explorer{border:1px solid #cddbec;border-radius:14px;background:#fff;box-shadow:0 10px 30px #1449a00d;overflow:hidden}
-.rail{position:relative;display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--border)}
-.rail a{flex:1;font-size:15px;font-weight:550;line-height:1.4;text-align:center;border-bottom:3px solid transparent;padding:19px 0 16px;color:var(--text)}
-.rail a:hover{background:var(--light)}
-.rail a[aria-selected=true]{color:var(--blue);border-color:var(--blue)}
-.rail a:focus-visible{outline-offset:-5px}
-.scenario{padding:26px 6% 24px}
-.lab h3{font-size:clamp(25px,2vw,31px);text-wrap:pretty}
-.scenario ol{padding:0;margin:21px 0 0;counter-reset:steps;list-style:none}
-.scenario li{position:relative;color:var(--text);font-size:15.5px;padding:0 0 17px 43px;line-height:1.5}
-.scenario li:last-child{padding-bottom:0}
-.scenario li:before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:0;font-size:13px;font-weight:600;color:var(--blue);background:#e9f2ff;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;z-index:1}
-.scenario li:not(:last-child):after{content:'';position:absolute;left:13.5px;top:0;bottom:0;border-left:1px solid #c3d7f9}
-b{font-weight:600;color:var(--ink)}
-.testmode{font-size:13px;color:#495f7b;padding:13px 6%;border-top:1px solid var(--border);background:#f8fbff;text-wrap:pretty}
-.more{margin-top:45px;border-bottom:1px solid #ccdcef}
-details{border-top:1px solid #ccdcef;scroll-margin-top:20px}
-summary{display:flex;align-items:center;gap:16px;font-size:18px;line-height:1.35;letter-spacing:-.3px;font-weight:550;list-style:none;padding:23px 0}
-summary:hover{color:var(--blue)}
-summary::-webkit-details-marker{display:none}
-summary .icon{color:var(--blue)}
-.metric,summary .layers{width:52px;text-align:center;color:var(--blue)}
-summary .plus{margin-left:auto;transition:transform .2s}
-details[open] summary .plus{transform:rotate(45deg)}
-.inside{padding-bottom:28px;max-width:1020px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 5%}
-.inside .two{margin:22px 0}
-.about{grid-template-columns:.93fr 1fr;gap:10%}
-.bio h2{margin-bottom:22px}
-.location{display:flex;align-items:center;gap:7px;margin-top:24px;color:var(--blue);font-size:15px;font-weight:500}
-.roles h3{font:normal 30px/1.2 var(--serif);letter-spacing:-1px;margin-bottom:18px}
-.roles div{padding:18px 0;border-top:1px solid var(--border)}
-.roles div:last-child{padding-bottom:0}
-h4{font-weight:600;font-size:17px;letter-spacing:-.35px;margin-bottom:4px}
-footer{border-bottom:none}
-.reach,.end,.end a,.location{display:flex;align-items:center}
-.reach{padding:60px 0;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.reach h2{margin-bottom:0}
-.end{border-top:1px solid #c9d9ef;gap:34px;font-size:14px;color:var(--text);padding:22px 0}
-.end a{gap:7px}
-.end a:hover{color:var(--blue)}
-.end span{margin-right:auto}
-.end svg{width:15px}
-@media(min-width:1700px){.ribbon{left:42%;width:calc(55vw + 140px);mask-image:linear-gradient(90deg,transparent 7%,black 23%)}}
-@media(max-width:1100px){
- :root{--gutter:5vw}
- .ribbon{left:40%;mask-image:linear-gradient(90deg,transparent 15%,black 36%)}
- .numbers>div{padding-left:18px;gap:12px}
- .numbers .icon{width:26px;height:26px}
- .numbers span{font-size:14px}
- .tag{font-size:10px;letter-spacing:1.1px}
- .labgrid,.about{gap:5%}
-}
-@media(max-width:950px){
- :root{--head:71px}
- .navline{gap:23px}
- .intro p{max-width:52%}
- h1{font-size:6.95vw}
- .intro .btn{font-size:14px;padding:13px 17px;gap:9px;min-height:47px}
- .ribbon{left:42%;width:74%}
- .numbers>div{display:block;padding-inline:20px}
- .numbers .icon{display:none}
- .numbers{padding:28px 0}
- .card h3{font-size:25px}
- .card p,.roles p,.bio p:not(.lead),.memo p:not(.lead){font-size:15.5px}
- .clients{gap:19px}
- .labgrid{grid-template-columns:.85fr 1.1fr;gap:4%}
-}
-@media(max-width:805px){
- .menu{display:flex}
- .menu[aria-expanded=false] .close,.menu[aria-expanded=true] .menu{display:none}
- .navline{gap:11px}
- .brand{font-size:20px;gap:10px}.mark{width:34px}
- nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;box-shadow:0 10px 14px #18397217;border-block:1px solid var(--border);padding:12px var(--gutter);font-size:16px}
- nav.expanded{display:grid;gap:3px}
- nav a{width:fit-content;padding:11px 0}
- .li{gap:8px}.li span{display:inline}.li:before{display:none}
- .intro .actions{gap:10px}.intro p{font-size:17px;max-width:55%}
- .intro{padding-block:53px}
- .labgrid,.about{grid-template-columns:1fr;gap:32px}
- .labgrid .memo .lead,.bio .lead{font-size:21px}
- .clients{grid-template-columns:1fr;gap:32px}
- .card{display:grid;grid-template-columns:36% 1fr;gap:0 24px}
- .art{grid-row:1/span 4;align-self:start;margin-top:4px}
- .tag{margin:0 0 8px}
- .card p{margin:8px 0 12px}
- .card h3{text-wrap:pretty}
- .label{font-size:11px;letter-spacing:1.6px}
- .reach{padding:44px 0}
-}
-@media(max-width:680px){
- :root{--gutter:6vw;--head:65px}
- .hero .wrap{position:relative}
- .intro{padding:42px 0 calc(28vw + 22px)}
- h1{font-size:clamp(40px,11.5vw,69px);margin:18px 0;line-height:1.08}
- .intro p{font-size:17px;max-width:510px;letter-spacing:-.05px}
- .intro .actions{margin-top:22px}
- .intro .btn{padding-inline:16px}
- .ribbon{height:34vw;width:124vw;left:-12vw;top:auto;bottom:-3.6vw;mask-image:linear-gradient(90deg,transparent 0,black 30%)}
- .contact{font-size:13px;padding:8px 12px;gap:7px;min-height:38px}
- .numbers{grid-template-columns:repeat(2,1fr);gap:26px 0}
- .numbers>div{padding-inline:20px 0}
- .numbers>div:nth-child(odd){padding-inline:0 15px;border:none}
- .numbers strong{font-size:34px}.numbers span{font-size:14px}
- .block{padding-block:52px}
- h2{font-size:39px;margin:12px 0 26px}
- .clients{gap:38px}
- .card{display:flex;gap:0}
- .tag{font-size:11px;letter-spacing:1.3px;margin:18px 0 8px}
- .card h3{font-size:28px}
- .art{width:100%;margin:0}
- .card p,.memo p:not(.lead),.bio p:not(.lead),.roles p{font-size:16px}
- .card p{margin-bottom:17px}
- .rail a{font-size:14px}
- .scenario{padding:22px 5%}
- .scenario li{padding-left:37px}
- .two{grid-template-columns:1fr;gap:18px}
- .testmode{font-size:12px}
- summary{font-size:16px;gap:9px}
- .metric,summary .layers{width:43px}
- .dialog-head{padding:10px 12px 10px 22px}
- .reader{padding:25px 22px}
- .end{gap:18px;font-size:13px;flex-wrap:wrap}
- .reach .actions{gap:12px}
- .reach .btn{min-height:46px;font-size:14px;padding:12px 14px}
-}
-@media(max-width:475px){
- .brand{font-size:18px;gap:8px}.mark{width:30px}
- .label{font-size:10.5px;letter-spacing:1.35px;gap:9px}
- .label:before{width:23px}
- .navline{gap:6px}
- .menu{width:30px}
- .intro .btn{padding-inline:11px;gap:7px;font-size:13.5px}
- .intro .actions{flex-wrap:nowrap}
- .intro .primary{flex:1.2}
- .intro .secondary{flex:1}
- .end span{width:100%}
- .reach .btn{width:100%}
- .reach .actions{width:100%}
-}
-@media(max-width:374px){
- .brand{font-size:16px;letter-spacing:-.6px;gap:6px}.brand .mark{width:26px}
- .contact{padding-inline:9px;font-size:12px}.contact svg{display:none}
- .intro .btn{font-size:13px;padding-inline:7px}
- .intro .btn svg{display:none}
- .label{font-size:10px;letter-spacing:1px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-@media print{
- header,footer .actions,.actions,.menu,.rail,.ribbon,.end a,.card .textlink,.study .textlink,dialog{display:none!important}
- body{font-size:11pt} .wrap{width:100%}
- .block,.intro,.numbers,.reach{padding:20px 0}
- .intro p{max-width:none}
- .scenario[hidden],.library .study,details>*{display:block}
- .study,.card,.scenario,.roles div{break-inside:avoid}
-}
-
-@media(min-width:806px) and (max-width:950px){.card h3{min-height:3.48em}}
-@media(min-width:951px) and (max-width:1120px){.card h3{min-height:3.48em}}
-@media(min-width:1121px){.card h3{min-height:2.32em}}
-.scenario li:before{content:counter(steps) / ""}
-button.menu svg{width:22px;height:22px}
-.explorer{scroll-margin-top:18px}
-.scenario{scroll-margin-top:78px}
-.scenario:focus-visible{outline-offset:-4px}
-@media(min-width:806px){
- .scenario{scroll-margin-top:clamp(235px,19vw,282px)}
- .explorer{scroll-margin-top:clamp(175px,calc(19vw - 60px),222px)}
-}
-.teaser{background:linear-gradient(120deg,#f7faff,#e6f1ff);border-block:1px solid var(--border)}
-.peek,.welcome{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:7%;padding-block:clamp(58px,6vw,92px)}
-.peek h2{text-wrap:balance;font-size:clamp(36px,3.45vw,54px);margin-bottom:18px}
-.peek p{font-size:17px;line-height:1.56}
-.peek .btn{width:fit-content;margin-top:25px}
-.preview-art{display:block;padding:0 22px 22px;border:1px solid #cdddef;border-radius:14px;background:white;box-shadow:0 15px 42px #15488110;transition:transform .2s}
-.preview-art:hover{transform:translateY(-4px)}
-.preview-art img{width:100%;height:auto}
-.cap{display:flex;align-items:center;gap:10px;padding:16px 0;margin-bottom:15px;font-size:15px;font-weight:600;color:var(--blue);border-bottom:1px solid var(--border)}
-.cap .out{margin-left:auto}
-@media(max-width:805px){.peek,.welcome{grid-template-columns:1fr;gap:32px}.peek p{font-size:16px}.preview-art{padding:0 14px 14px}}
-
-</style>
-<script>
-(function(){
-  const destinations = new Set('ai-lab lab-title agents quinn riley h-quinn h-riley quote-to-cash architecture system approach mcp usage voice demos pricing handoff metering testing quality delivery engineering revenue-cloud walkthrough'.split(' '));
-  function route(){
-    const target=location.hash.slice(1);
-    if (destinations.has(target)) location.replace('./ai-lab/'+location.search+'#'+target);
-  }
-  route(); window.addEventListener('hashchange',route);
-})();
-</script>
-</head>
-<body id="top">
-<a class="skip" href="#main">Skip to main content</a>
-<header>
-  <div class="wrap navline">
-    <a href="#top" aria-label="Levi Kurtright home" class="brand"><svg class="mark" viewBox="0 0 46 38" fill="none" aria-hidden="true"><path fill="#102647" d="M1 2h7v27h10l-5 7H1z"/><path fill="#0c56d9" d="M16 2h7v17L36 2h8L18 36h-2zm15 17 13 17h-9L26.6 25z"/></svg> Levi Kurtright</a>
-    <nav id="site-nav" aria-label="Main">
-      <a href="#work">Client work</a><a href="./ai-lab/">AI Lab</a><a href="#about">About</a>
-      <a class="li" aria-label="Levi on LinkedIn (opens in a new tab)" href="https://www.linkedin.com/in/levikurtright/" target="_blank" rel="noopener"><svg class="icon linkedin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2" stroke="none" fill="currentColor"/><path fill="white" stroke="none" d="M5.4 9.6H8V19H5.4ZM6.7 5.2a1.58 1.58 0 1 1 0 3.16 1.58 1.58 0 1 1 0-3.16M10.2 9.6h2.6v1.26q1.05-1.57 2.97-1.57 3.4 0 3.4 4.46V19h-2.8v-4.66q0-2.47-1.53-2.47-1.9 0-1.9 2.47V19H10.2Z"/></svg><span>LinkedIn</span></a>
-    </nav>
-    <a href="#contact" class="btn contact">Get in touch <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5l14 14"/></svg></button>
-  </div>
-</header>
-<main id="main">
-  <section class="hero" aria-labelledby="title">
+<meta name="description" content="Enterprise technology and applied AI leadership by Levi Kurtright. Explore $95M+ in enterprise work, AI agents, client outcomes and interactive demos.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://www.levikurtright.com/">
+<meta name="author" content="Levi Kurtright"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Levi Kurtright"><meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.levikurtright.com/assets/share/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="I lead teams. · I build with them.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.levikurtright.com/assets/share/home.png"><meta name="twitter:title" content="Enterprise Technology &amp; Applied AI"><meta name="twitter:description" content="Enterprise technology and applied AI leadership by Levi Kurtright. Explore $95M+ in enterprise work, AI agents, client outcomes and interactive demos.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.levikurtright.com/#site","url":"https://www.levikurtright.com/","name":"Levi Kurtright","inLanguage":"en-US","publisher":{"@id":"https://www.levikurtright.com/about/#levi"}},{"@type":"Person","@id":"https://www.levikurtright.com/about/#levi","name":"Levi Kurtright","url":"https://www.levikurtright.com/about/","jobTitle":"Director","worksFor":{"@type":"Organization","name":"Salesforce"},"sameAs":["https://github.com/levi-kurtright","https://www.linkedin.com/in/levikurtright/"],"knowsAbout":["Applied AI","Enterprise architecture","Technology consulting","Revenue technology","AI agents","Enterprise program delivery"]},{"@type":"WebPage","@id":"https://www.levikurtright.com/#page","url":"https://www.levikurtright.com/","name":"Enterprise Technology & Applied AI","isPartOf":{"@id":"https://www.levikurtright.com/#site"},"description":"Enterprise technology and applied AI leadership by Levi Kurtright. Explore $95M+ in enterprise work, AI agents, client outcomes and interactive demos.","inLanguage":"en-US","image":"https://www.levikurtright.com/assets/share/home.png","author":{"@id":"https://www.levikurtright.com/about/#levi"},"about":{"@id":"https://www.levikurtright.com/about/#levi"}}]}</script>
+<meta property="og:type" content="website"><meta property="og:title" content="Levi Kurtright | Enterprise Technology &amp; Applied AI"><meta property="og:description" content="Enterprise technology and applied AI leadership by Levi Kurtright. Explore $95M+ in enterprise work, AI agents, client outcomes and interactive demos."><meta property="og:url" content="https://www.levikurtright.com/">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css">
+<script>const oldRoutes={"aviation":"/work/aviation/","platform":"/work/platform/","contracts":"/work/contracts/","work":"/work/","about":"/about/","contact":"/contact/","lab-preview":"/ai-lab/","ai-lab":"/ai-lab/","work-title":"/work/","bio-title":"/about/"};function oldPath(){const key=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(oldRoutes,key))location.replace(oldRoutes[key])}oldPath();window.addEventListener("hashchange",oldPath)</script><script defer src="/assets/site.js"></script>
+</head><body id="top" class=" "><a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap navline"><a href="/" aria-label="Levi Kurtright home" class="brand"><svg class="mark" viewBox="0 0 46 38" fill="none" aria-hidden="true"><path fill="#102647" d="M1 2h7v27h10l-5 7H1z"/><path fill="#0c56d9" d="M16 2h7v17L36 2h8L18 36h-2zm15 17 13 17h-9L26.6 25z"/></svg> Levi Kurtright</a>
+<nav id="site-nav" aria-label="Main"><a href="/work/">Client work</a><a href="/ai-lab/">AI Lab</a><a href="/demos/">Demos</a><a href="/about/">About</a></nav>
+<a href="/contact/" class="btn contact">Get in touch <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5l14 14"/></svg></button></div></header>
+<main id="main"><section class="hero" aria-labelledby="title">
     <div class="wrap">
       <svg class="ribbon" aria-hidden="true" focusable="false" viewBox="0 0 860 540" preserveAspectRatio="none" fill="none">
     <defs>
@@ -347,27 +34,22 @@ button.menu svg{width:22px;height:22px}
       <div class="intro">
         <div class="label">Enterprise technology &amp; applied AI</div>
         <h1 id="title">I lead teams.<br><em>I build with them.</em></h1>
-        <p>I help executives decide where to invest in technology. I build working prototypes with AI and lead enterprise programs from the first workshop through launch.</p>
+        <p>I’m Levi Kurtright, a technology director and hands-on AI builder. I help executives choose where to invest, build prototypes with their teams and lead delivery through launch.</p>
         <div class="actions">
-          <a class="btn primary" href="#work">Explore client work <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
-          <a class="btn secondary" href="./ai-lab/"><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg> Visit the AI Lab</a>
+          <a class="btn primary" href="/work/">Explore client work <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn secondary" href="/ai-lab/"><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg> Visit the AI Lab</a>
         </div>
       </div>
     </div>
-  </section>
-  <section class="metrics" id="impact" aria-label="Selected career results">
+  </section><section class="metrics" id="impact" aria-label="Selected career results">
     <div class="wrap numbers">
       <div><svg class="icon case" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="M8 6V3h8v3M2 11a24 24 0 0 0 20 0M12 12v3"/></svg><div><strong>$95M+</strong><span>Enterprise work delivered</span></div></div>
       <div><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><div><strong>$27M</strong><span>Program I led across seven workstreams</span></div></div>
       <div><svg class="icon win" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 10 11l4 4 8-9m-7 0h7v7M3 4v4M1 6h4"/></svg><div><strong>$5M</strong><span>New business won with the account team</span></div></div>
       <div><svg class="icon clock" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-4M10 2h4M12 2v4M18 8l2-2"/></svg><div><strong>83%+</strong><span>Reduction in contract validation time</span></div></div>
     </div>
-  </section>
-  <section class="wrap block" id="work" aria-labelledby="work-title">
-    <div class="label">Case studies</div>
-    <h2 id="work-title">Selected client work</h2>
-    <div class="clients">
-  <a class="card" href="#aviation" aria-label="Read the aviation support case study">
+  </section><section class="wrap block selected"><div class="label">Case studies</div><div class="secttop"><h2>Selected client work</h2><a class="textlink" href="/work/">All client work <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div><div class="clients">
+  <a class="card" href="/work/aviation/" aria-label="Read the aviation support case study">
     <div class="art"><svg xmlns="http://www.w3.org/2000/svg" class="visual" viewBox="0 0 420 212" fill="none" aria-hidden="true"><defs>
     <linearGradient id="asky" x2=".93" y2=".68"><stop stop-color="#e8f5ff"/><stop offset="1" stop-color="#b9d6ff"/></linearGradient>
     <linearGradient id="aink" x2=".8" y2="1"><stop stop-color="#1162d7"/><stop offset="1" stop-color="#103986"/></linearGradient>
@@ -391,7 +73,7 @@ button.menu svg{width:22px;height:22px}
     <p>I built a 24/7 AI agent that checks coverage against live records and routes exceptions to a specialist.</p>
     <span class="textlink">Read case study <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
   </a>
-  <a class="card" href="#platform" aria-label="Read the manufacturing prototype case study">
+  <a class="card" href="/work/platform/" aria-label="Read the manufacturing prototype case study">
     <div class="art"><svg xmlns="http://www.w3.org/2000/svg" class="visual" viewBox="0 0 420 212" fill="none" aria-hidden="true"><defs>
     <linearGradient id="psky" x2=".93" y2=".68"><stop stop-color="#e2f8f6"/><stop offset="1" stop-color="#a9e2e4"/></linearGradient>
     <linearGradient id="pink" x2=".8" y2="1"><stop stop-color="#018691"/><stop offset="1" stop-color="#01596d"/></linearGradient>
@@ -407,7 +89,7 @@ button.menu svg{width:22px;height:22px}
     <p>I used the manufacturer’s own data to show executives how a new platform would handle their pricing rules.</p>
     <span class="textlink">Read case study <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
   </a>
-  <a class="card" href="#contracts" aria-label="Read the contract validation case study">
+  <a class="card" href="/work/contracts/" aria-label="Read the contract validation case study">
     <div class="art"><svg xmlns="http://www.w3.org/2000/svg" class="visual" viewBox="0 0 420 212" fill="none" aria-hidden="true"><defs>
     <linearGradient id="csky" x2=".93" y2=".68"><stop stop-color="#edf0ff"/><stop offset="1" stop-color="#ced2fc"/></linearGradient>
     <linearGradient id="cink" x2=".8" y2="1"><stop stop-color="#4f5ed7"/><stop offset="1" stop-color="#2b358c"/></linearGradient>
@@ -427,170 +109,15 @@ button.menu svg{width:22px;height:22px}
     <p>I led solution architecture for a platform that showed about 9,000 sellers which deals needed approval.</p>
     <span class="textlink">Read case study <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
   </a>
-</div>
-<div class="library">
-  <article id="aviation" class="study">
-    <div class="label">Aviation software</div>
-    <h2>What can a support agent resolve on its own?</h2>
-    <p class="highlight">Routine wait times fell from minutes to seconds. The agent handles hundreds of conversations a month, around the clock.</p>
-    <h3>The decision</h3>
-    <p>A customer calling about coverage needs an answer specific to their aircraft. Before we could expand self-service, I needed a way to check the customer’s current coverage and decide when a specialist should take over.</p>
-    <h3>What I built</h3>
-    <p>I designed the conversations and connected the agent to a real-time API. It looks up coverage by aircraft tail number. I defined the conditions for handing off a call and verified the agent’s answers against license and subscription records before launch.</p>
-    <h3>What changed after launch</h3>
-    <p>I automated three checks on each call. Was the answer accurate? Did the customer agree before a charge? Did the right specialist get the exception? I used the conversations and escalations to decide which requests the agent could handle next.</p>
-    <a class="textlink" href="#platform">Next case · Manufacturing <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-  </article>
-  <article id="platform" class="study">
-    <div class="label">Manufacturing</div>
-    <h2>Could the new platform reproduce the client’s prices?</h2>
-    <p class="highlight">A working prototype helped the executive team select a platform for a $2.8M enterprise program.</p>
-    <h3>The decision</h3>
-    <p>The manufacturer was considering replacing its existing revenue system. The practical question was whether the new platform could apply the company’s pricing rules in the right sequence, using its own data.</p>
-    <h3>What I built</h3>
-    <p>Over four weeks I used AI-assisted development to build a working prototype in Salesforce Revenue Cloud. I recreated the steps from list price to final price so executives could see where each adjustment came from.</p>
-    <h3>Why it mattered</h3>
-    <p>Executives could evaluate the software against the way they actually priced a deal. That demonstration helped them choose the platform.</p>
-    <a class="textlink" href="#contracts">Next case · Enterprise architecture <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-  </article>
-  <article id="contracts" class="study">
-    <div class="label">Global technology company</div>
-    <h2>Which deals need approval?</h2>
-    <p class="highlight">Contract validation time dropped from 30 minutes to under five, a reduction of more than 83%.</p>
-    <h3>The decision</h3>
-    <p>Before a seller could move a deal forward, they needed to know whether the terms met company policy and who had to approve any exceptions. Contract validation took 30 minutes.</p>
-    <h3>My role</h3>
-    <p>I led solution architecture for a sales platform serving about 9,000 users. We made compliance and approval requirements visible as sellers prepared each deal. I also designed discount recommendations based on historical deals across regions.</p>
-    <h3>What changed</h3>
-    <p>Sellers could see which terms needed a second look. The client featured the rollout in a Dreamforce keynote.</p>
-    <a class="textlink" href="#aviation">Next case · Aviation <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-  </article>
-</div>
-<dialog aria-labelledby="case-title">
-  <div class="dialog-head"><span>Client work</span><button class="dismiss" type="button" aria-label="Close case study"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5l14 14"/></svg></button></div>
-  <div class="reader"></div>
-</dialog>
-
-  </section>
-  <section class="teaser" id="lab-preview" aria-labelledby="preview-title">
+</div></section><section class="teaser" id="lab-preview" aria-labelledby="preview-title">
 <div class="wrap peek"><div><div class="label">Independent AI Lab</div>
 <h2 id="preview-title">AI agents for commerce and billing</h2>
 <p>When should a sales agent advise against an upgrade? I built a sandbox where you can change the numbers, follow a quote through approval and see what happens when an agent gets the same credit request twice.</p>
-<a class="btn primary" href="./ai-lab/">Explore the AI Lab <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
-<a class="preview-art" href="./ai-lab/#architecture" aria-label="View all four AI Lab architecture diagrams"><span class="cap"><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> System architecture <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span><img src="./ai-lab/system.svg" width="732" height="355" loading="lazy" alt="Voice and MCP channels, Cloudflare, Salesforce, Stripe and Metronome"></a></div></section>
-  <section class="wrap block about" id="about" aria-labelledby="bio-title">
-  <div class="bio">
-    <div class="label">About me</div>
-    <h2 id="bio-title">Levi Kurtright</h2>
-    <p class="lead">I started in enterprise technology in 2007 and moved into consulting in 2014. Today I’m a director at Salesforce.</p>
-    <p>In executive workshops, I look for the one question a working prototype can answer. Sometimes it’s whether the software can reproduce a customer’s price. Sometimes it’s whether an AI agent knows when to ask for help.</p>
-    <p>I stay involved through delivery. That means working with sponsors on budget and staffing, reviewing technical decisions with architects, and looking at what customers actually experience after launch.</p>
-    <div class="location"><svg class="icon pin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></svg> Republic, Missouri</div>
-  </div>
-  <div class="roles">
-    <h3>How I lead engagements</h3>
-    <div><h4>Winning the work</h4><p>For a global automaker, I led discovery and planned delivery on two engagements. The account team and I won $5M in new business.</p></div>
-    <div><h4>Owning delivery</h4><p>I managed delivery, budget and staffing for a $27M program across seven workstreams. I helped reset priorities with sponsors and negotiate $7.7M in extensions.</p></div>
-    <div><h4>Developing technical leaders</h4><p>I trained approximately 40 architects through an internal program. I also wrote playbooks for AI-assisted software delivery and coached architects on using them from design through release.</p></div>
-  </div>
-</section>
-
-</main>
-<footer id="contact">
-  <div class="wrap">
-    <div class="reach">
-      <div><div class="label">Get in touch</div><h2>Let’s talk.</h2></div>
-      <div class="actions">
-        <a href="mailto:levi.michael@gmail.com" class="btn primary"><svg class="icon mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg> levi.michael@gmail.com</a>
-        <a href="https://www.linkedin.com/in/levikurtright/" class="btn secondary" target="_blank" rel="noopener"><svg class="icon linkedin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2" stroke="none" fill="currentColor"/><path fill="white" stroke="none" d="M5.4 9.6H8V19H5.4ZM6.7 5.2a1.58 1.58 0 1 1 0 3.16 1.58 1.58 0 1 1 0-3.16M10.2 9.6h2.6v1.26q1.05-1.57 2.97-1.57 3.4 0 3.4 4.46V19h-2.8v-4.66q0-2.47-1.53-2.47-1.9 0-1.9 2.47V19H10.2Z"/></svg> LinkedIn <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-      </div>
-    </div>
-    <div class="end">
-      <span>© 2026 Levi Kurtright</span>
-      <a href="https://github.com/levi-kurtright" target="_blank" rel="noopener">GitHub <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-      <a href="#top">Back to top <svg class="icon up" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a>
-    </div>
-  </div>
-</footer>
-
-<script>
-const dialog = document.querySelector('dialog');
-const reader = dialog.querySelector('.reader');
-const library = document.querySelector('.library');
-const dismiss = dialog.querySelector('.dismiss');
-let fromLink;
-const cases = Array.from(library.querySelectorAll('.study'));
-function showCase(){
-  const current = cases.find(article => '#' + article.id === location.hash);
-  if (!current) {
-    if(dialog.open) {
-      dialog.close();
-      library.append(reader.firstElementChild);
-      if(fromLink && fromLink.isConnected) fromLink.focus({preventScroll:true});
-    }
-    return;
-  }
-  if(reader.firstElementChild) library.append(reader.firstElementChild);
-  reader.append(current);
-  const title = current.querySelector('h2');
-  title.id = current.id + '-heading';
-  dialog.setAttribute('aria-labelledby',title.id);
-  if(!dialog.open) dialog.showModal();
-  dialog.scrollTop = 0;
-  dismiss.focus({preventScroll:true});
-}
-function exitCase(){
-  if(history.state?.openedCase) history.back();
-  else {
-    history.replaceState(null,'','#work');
-    showCase();
-    document.querySelector('#work').scrollIntoView();
-  }
-}
-if(dialog.showModal) {
-  document.querySelectorAll('.card, .study .textlink').forEach(link=>link.addEventListener('click', e=>{
-    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    if(!dialog.open) {
-      fromLink = link;
-      history.pushState({openedCase:true},'',link.hash);
-    } else history.replaceState(history.state,'',link.hash);
-    showCase();
-  }));
-  window.addEventListener('hashchange',showCase);
-  dialog.addEventListener('cancel',event=>{event.preventDefault();exitCase()});
-  dismiss.addEventListener('click',exitCase);
-  dialog.addEventListener('click',event=>{if(event.target===dialog)exitCase()});
-  showCase();
-}
-const menu = document.querySelector('button.menu');
-const nav = document.querySelector('nav');
-function navigation(open) {
-  menu.setAttribute('aria-expanded',String(open));
-  nav.classList.toggle('expanded',open);
-}
-menu.addEventListener('click',()=>{
-  navigation(!nav.classList.contains('expanded'));
-  if(nav.classList.contains('expanded'))nav.querySelector('a').focus({preventScroll:true});
-});
-document.addEventListener('click',e=>{if(!menu.contains(e.target))navigation(false)});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && nav.classList.contains('expanded')){navigation(false);menu.focus()}
-});
-document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&& !menu.contains(e.target))navigation(false)});
-const links=Array.from(nav.querySelectorAll('a[href^="#"]'));
-const sections=links.map(a=>document.querySelector(a.hash));
-links.splice(1,0,nav.querySelector('[href="./ai-lab/"]'));sections.splice(1,0,document.querySelector("#lab-preview"));
-function track(){
-  let pos=-1;
-  sections.forEach((node,i)=>{if(node.getBoundingClientRect().top<window.innerHeight*.36)pos=i});
-  links.forEach((a,i)=>{if(pos===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
-}
-track();
-window.addEventListener('scroll',track,{passive:true});
-window.addEventListener('resize',track);
-
-
-</script>
-</body>
-</html>
+<a class="btn primary" href="/ai-lab/">Explore the AI Lab <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+<a class="preview-art" href="/ai-lab/architecture/" aria-label="View all four AI Lab architecture diagrams"><span class="cap"><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> System architecture <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span><img src="/ai-lab/system.svg" width="732" height="355" loading="lazy" alt="Voice and MCP channels, Cloudflare, Salesforce, Stripe and Metronome"></a></div></section><div class="wrap continu"><div class="label">About me</div><a class="nextcase" href="/about/">How I lead and build <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn secondary" href="/contact/">Get in touch <svg class="icon next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></main>
+<footer><div class="wrap"><div class="footgrid">
+ <div><a class="brand" href="/"><svg class="mark" viewBox="0 0 46 38" fill="none" aria-hidden="true"><path fill="#102647" d="M1 2h7v27h10l-5 7H1z"/><path fill="#0c56d9" d="M16 2h7v17L36 2h8L18 36h-2zm15 17 13 17h-9L26.6 25z"/></svg> Levi Kurtright</a><p>Enterprise technology &amp; applied AI<br>Republic, Missouri</p></div>
+ <div><h3>Portfolio</h3><a href="/work/">Client work</a><a href="/ai-lab/">AI Lab</a><a href="/demos/">Interactive demos</a></div>
+ <div><h3>Connect</h3><a href="/about/">About me</a><a href="/contact/">Get in touch</a><a href="https://www.linkedin.com/in/levikurtright/">LinkedIn ↗</a><a href="https://github.com/levi-kurtright">GitHub ↗</a></div>
+ <div><h3>Build guide</h3><a href="/ai-lab/commerce-and-billing.pdf">Agents for commerce<br>and billing · PDF ↗</a></div>
+ </div><div class="end"><span>© 2026 Levi Kurtright</span><a href="#top">Back to top ↑</a></div></div></footer></body></html>
