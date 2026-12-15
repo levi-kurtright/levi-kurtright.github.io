@@ -91,7 +91,7 @@
       }catch(error){
         if(pending===task){
           box.classList.add('caution');
-          box.textContent=error.message==='busy'?'Preview limit reached. Try again in one minute. The instant estimate is still available.':'Live preview unavailable. The sample still works. Try again in a moment.';
+          box.textContent=error.message==='busy'?'Live checks are at capacity. The instant estimate is still available.':'Live preview unavailable. The sample still works. Try again in a moment.';
         }
       }finally{
         clearTimeout(timer);

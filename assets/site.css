@@ -849,3 +849,13 @@ header,.subrail{flex-shrink:0}
  .dc-outcome h3{margin-top:9px}
  .dc-log{margin-top:22px}
 }
+.dc-ask,.dc-ask a{display:flex;align-items:center}
+.dc-ask{margin-top:18px;gap:10px;flex-wrap:wrap}
+.dc-ask a{border:1px solid #adbfdd;border-radius:8px;background:white;color:#104dc4;padding:9px 16px;font-size:15px;font-weight:600;gap:12px}
+.dc-ask a:first-child{background:#124dc0;color:white;border-color:#124dc0}
+.dc-ask a:hover{box-shadow:0 4px 14px #113c871f;border-color:var(--accent)}
+.dc-ask small{font-size:13px;color:var(--muted);margin-left:3px}
+.dc-follow{display:inline-block;font-size:14px;font-weight:600;color:var(--accent);margin-top:16px}
+.dc-follow:hover{text-decoration:underline}
+.agents-jump{padding-bottom:40px}
+@media(max-width:490px){.dc-ask a{padding:8px 12px}.dc-ask small{flex-basis:100%}}

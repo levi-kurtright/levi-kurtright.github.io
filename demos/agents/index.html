@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Quinn or Riley · Interactive Agent Demo | Levi Kurtright</title>
+<meta name="description" content="Compare a desk order, question an invoice and explore a print plan in a guided sales and billing conversation with fictional records.">
+<meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://www.levikurtright.com/demos/agents/">
+<meta name="author" content="Levi Kurtright"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Levi Kurtright"><meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.levikurtright.com/assets/share/demos-agents.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ask Quinn · or Riley">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.levikurtright.com/assets/share/demos-agents.png"><meta name="twitter:title" content="Ask Quinn or Riley · Interactive Agent Demo"><meta name="twitter:description" content="Compare a desk order, question an invoice and explore a print plan in a guided sales and billing conversation with fictional records.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.levikurtright.com/#site","url":"https://www.levikurtright.com/","name":"Levi Kurtright","inLanguage":"en-US","publisher":{"@id":"https://www.levikurtright.com/about/#levi"}},{"@type":"Person","@id":"https://www.levikurtright.com/about/#levi","name":"Levi Kurtright","url":"https://www.levikurtright.com/about/","jobTitle":"Director","worksFor":{"@type":"Organization","name":"Salesforce"},"sameAs":["https://github.com/levi-kurtright","https://www.linkedin.com/in/levikurtright/"],"knowsAbout":["Applied AI","Enterprise architecture","Technology consulting","Revenue technology","AI agents","Enterprise program delivery"]},{"@type":"WebPage","@id":"https://www.levikurtright.com/demos/agents/#page","url":"https://www.levikurtright.com/demos/agents/","name":"Ask Quinn or Riley · Interactive Agent Demo","isPartOf":{"@id":"https://www.levikurtright.com/#site"},"description":"Compare a desk order, question an invoice and explore a print plan in a guided sales and billing conversation with fictional records.","inLanguage":"en-US","image":"https://www.levikurtright.com/assets/share/demos-agents.png","author":{"@id":"https://www.levikurtright.com/about/#levi"},"breadcrumb":{"@id":"https://www.levikurtright.com/demos/agents/#trail"}},{"@type":"BreadcrumbList","@id":"https://www.levikurtright.com/demos/agents/#trail","itemListElement":[{"@type":"ListItem","position":1,"item":"https://www.levikurtright.com/","name":"Home"},{"@type":"ListItem","position":2,"item":"https://www.levikurtright.com/demos/","name":"Demos"},{"@type":"ListItem","position":3,"item":"https://www.levikurtright.com/demos/agents/","name":"Ask Quinn or Riley · Interactive Agent Demo"}]}]}</script>
+<meta property="og:type" content="website"><meta property="og:title" content="Ask Quinn or Riley · Interactive Agent Demo | Levi Kurtright"><meta property="og:description" content="Compare a desk order, question an invoice and explore a print plan in a guided sales and billing conversation with fictional records."><meta property="og:url" content="https://www.levikurtright.com/demos/agents/">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/agents.css"><script defer src="/assets/site.js"></script><script defer src="/assets/scenarios.js"></script><script defer src="/assets/agents.js"></script><script defer src="/assets/session.js"></script>
+</head><body id="top" class="lab-page "><a class="skip" href="#main">Skip to main content</a>
+<header><div class="wrap navline"><a href="/" aria-label="Levi Kurtright home" class="brand"><svg class="mark" viewBox="0 0 46 38" fill="none" aria-hidden="true"><path fill="#102647" d="M1 2h7v27h10l-5 7H1z"/><path fill="#0c56d9" d="M16 2h7v17L36 2h8L18 36h-2zm15 17 13 17h-9L26.6 25z"/></svg> Levi Kurtright</a>
+<nav id="site-nav" aria-label="Main"><a href="/work/">Client work</a><a href="/ai-lab/">AI Lab</a><a href="/demos/" aria-current="page">Demos</a><a href="/about/">About</a></nav>
+<a href="/contact/" class="btn contact">Get in touch <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5l14 14"/></svg></button></div></header>
+<main id="main"><section class="studio" aria-labelledby="room-title">
+<div class="wrap">
+ <div class="room-intro">
+ <div><a href="/demos/" class="room-back">← &nbsp; All demos</a>
+ <h1 id="room-title">Ask <em>Quinn or Riley.</em></h1>
+ <p>Play the buyer at Summit Office Supply. Change the order or question the bill.</p></div>
+ <div class="room-mode" role="group" aria-label="Conversation options">
+  <span class="selected" aria-current="true">Guided</span>
+  <button type="button" data-session="text" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4v13h4v4l5-4h7zM8 9h8m-8 4h5"/></svg>Live chat</button>
+  <button type="button" data-session="voice" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>Live voice</button>
+ </div>
+ </div>
+ <div class="studio-card">
+ <div class="desk">
+ <div class="people" role="group" aria-label="Choose your specialist">
+ <button type="button" data-agent="quinn" aria-pressed="true"><span class="portrait" aria-hidden="true">Q</span><span>Quinn<small>Sales &amp; pricing</small></span></button>
+ <button type="button" data-agent="riley" aria-pressed="false"><span class="portrait" aria-hidden="true">R</span><span>Riley<small>Billing &amp; credits</small></span></button>
+ </div>
+ <div class="session-tools">
+   <span id="subject"></span>
+   <button type="button" id="again" title="Reset this conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Restart</button>
+ </div>
+ <div id="history" role="log" aria-label="Conversation" aria-relevant="additions" tabindex="0"></div>
+ <div class="respond">
+ <div id="suggestions" aria-label="Suggested questions"></div>
+ <form id="ask" autocomplete="off">
+ <label class="room-sr" for="question">Your question about the sample</label>
+ <input spellcheck="false" autocorrect="off" id="question" maxlength="240" placeholder="Ask about the order…" required>
+ <button id="mic" type="button" title="Read reply aloud" aria-label="Read reply aloud" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></button>
+ <button id="ask-send" type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v15"/></svg></button>
+ </form>
+ <div class="room-note" id="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Guided chat runs on this device. Live sessions start separately and last up to 90 seconds.</span></div>
+ </div>
+ </div>
+ <aside class="paper" aria-label="Sample record">
+ <div class="paper-top"><span>Summit Office Supply</span><svg width="34" height="28" viewBox="0 0 36 28" fill="none" aria-hidden="true"><path d="M1 24 13 4l5 9M12 24 23 5l12 19z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+ <div id="evidence" aria-live="polite" aria-atomic="true"></div>
+ <div class="paper-foot"><span id="record-kind"></span><a id="inspect" href="/demos/#pricing">Explore pricing ↗</a></div>
+ </aside>
+ </div>
+ <div class="room-more"><a href="/ai-lab/voice-agents/">Meet the voice agents ↗</a><a href="/ai-lab/architecture/">Explore the architecture ↗</a></div>
+ <noscript><p>Enable JavaScript for the guided conversation.</p></noscript>
+</div>
+<dialog id="voice-options" aria-labelledby="vo-title">
+ <form method="dialog"><button aria-label="Close voice options" class="vo-close">×</button></form>
+ <div class="vo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <h2 id="vo-title">Read aloud</h2><p id="vo-help">You can hear the latest reply with an on-device voice. Your microphone stays off.</p>
+ <div class="vo-actions"><button type="button" id="speak">Read reply aloud</button><button type="button" id="type">Back to chat</button></div>
+ <div role="status" id="vo-status"></div>
+</dialog>
+<dialog id="live-room" aria-labelledby="live-title">
+ <div class="session-head">
+  <span id="live-kind">Live chat</span><span id="clock" role="timer"></span>
+  <button type="button" aria-label="Close and end session" id="close-live">×</button>
+ </div>
+ <h2 id="live-title">Meet Quinn</h2>
+ <div id="brief">
+  <p id="opening"></p>
+  <p id="allowance"></p>
+  <p class="fineprint">Use fictional details only. Cloudflare and ElevenLabs process your live input. A browser identifier and a protected network identifier limit repeat visits. No purchases, credit adjustments or account changes are possible.</p>
+ </div>
+ <div id="live-lines" role="log" aria-label="Live conversation" tabindex="0" hidden></div>
+ <details id="calculation" hidden><summary>Latest sample calculation</summary><dl id="figures"></dl></details>
+ <div id="proof"></div>
+ <div id="progress" role="status"></div>
+ <form id="send-live" autocomplete="off" hidden>
+  <input id="live-question" placeholder="Ask about this sample…" aria-label="Your live question" maxlength="240" required>
+  <button type="submit" id="send-text">Send</button>
+ </form>
+ <div class="live-actions">
+  <button type="button" id="start-live" disabled>Start live chat</button>
+  <button type="button" id="stop-live">Back to guided chat</button>
+ </div>
+</dialog>
+</section>
+</main>
+<footer><div class="wrap"><div class="footgrid">
+ <div><a class="brand" href="/"><svg class="mark" viewBox="0 0 46 38" fill="none" aria-hidden="true"><path fill="#102647" d="M1 2h7v27h10l-5 7H1z"/><path fill="#0c56d9" d="M16 2h7v17L36 2h8L18 36h-2zm15 17 13 17h-9L26.6 25z"/></svg> Levi Kurtright</a><p>Enterprise technology &amp; applied AI<br>Republic, Missouri</p></div>
+ <div><h3>Portfolio</h3><a href="/work/">Client work</a><a href="/ai-lab/">AI Lab</a><a href="/demos/">Interactive demos</a></div>
+ <div><h3>Connect</h3><a href="/about/">About me</a><a href="/contact/">Get in touch</a><a href="https://www.linkedin.com/in/levikurtright/">LinkedIn ↗</a><a href="https://github.com/levi-kurtright">GitHub ↗</a></div>
+ <div><h3>Build guide</h3><a href="/ai-lab/commerce-and-billing.pdf">Agents for commerce<br>and billing · PDF ↗</a></div>
+ </div><div class="end"><span>© 2026 Levi Kurtright</span><a href="#top">Back to top ↑</a></div></div></footer></body></html>

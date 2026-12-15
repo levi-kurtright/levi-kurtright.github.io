@@ -44,6 +44,14 @@ const states=new Map();
 function paint(p){
  const form=p.querySelector('form'), field=name=>form.elements.namedItem(name),value=name=>field(name).value,num=name=>Number(value(name));
  const state=states.get(p),stage=state.stage;
+ const chat=p.querySelector('.dc-follow');
+ if(chat){
+  const url=new URL(chat.href);
+  const fields={pricing:['desks','extra'],handoff:['pages','plan'],metering:['input-tokens','output-tokens'],'invoice-credit':['credit-case']}[p.id];
+  for(const name of fields)url.searchParams.set(name,value(name));
+  chat.href=url.href;
+  chat.textContent=p.id==='metering'?'Ask Riley about this mix at list rates →':p.id==='invoice-credit'?'Ask Riley about the original claim →':p.id==='pricing'?'Ask Quinn about this estimate →':'Ask Riley about this usage →';
+ }
  const dollarsLeft=x=>dollars(Math.max(0,x));
  let talk=[],rows=[],trace=[],actions='',label='',amount='',blurb='',warn=false,chart='',badge='';
  const metric=(l,a,b)=>{label=l;amount=a;blurb=b};
