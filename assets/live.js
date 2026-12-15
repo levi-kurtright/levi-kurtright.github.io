@@ -87,7 +87,10 @@
         const response=await fetch(api+path,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:task.signal});
         if(!response.ok)throw Error(response.status===429?'busy':'unavailable');
         const data=await response.json();
-        if(pending===task&&path===scenario(section.id))report(section.id,data,box);
+        if(pending===task&&path===scenario(section.id)){
+          report(section.id,data,box);
+          window.portfolioEvent?.('validation',section.id)
+        }
       }catch(error){
         if(pending===task){
           box.classList.add('caution');

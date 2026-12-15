@@ -184,11 +184,12 @@ panels.forEach((p,i)=>{
  const f=p.querySelector('form');
  p.setAttribute('role','tabpanel');
  f.addEventListener('submit',e=>e.preventDefault());
- f.addEventListener('input',()=>init(p));
+ f.addEventListener('input',()=>{init(p);window.portfolioEvent?.('demo',p.id)});
  p.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b)return;
   if(b.classList.contains('dc-reset')){f.reset();const details=f.querySelector('details');if(details)details.open=false;init(p);return}
+  if(b.dataset.example||b.dataset.do)window.portfolioEvent?.('demo',p.id);
   if(b.dataset.example){example(p,b.dataset.example);return}
   if(!b.dataset.do)return;
   const st=states.get(p);

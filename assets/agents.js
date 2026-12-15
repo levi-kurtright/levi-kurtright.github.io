@@ -56,6 +56,7 @@ function choose(key,fresh=false){
 function send(raw){
  const text=raw.trim();if(!text)return;
  const next=model.answer(thread.current.state,text);
+ window.portfolioEvent?.('agent',name,'guided');
  const entry=[['You',/@|\d{8}/.test(text)?'Personal details omitted':text],[who(),next.text]];
  thread.entries.push(...entry);thread.current=next;
  if(thread.entries.length>41){thread.entries.splice(0,2);log.firstElementChild.remove();log.firstElementChild.remove()}

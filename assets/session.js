@@ -88,7 +88,7 @@ function result(data){
 function handle(s,data){
  if(!current(s))return;
  if(data.type==='ready'&&!s.ready){
-  s.ready=true;clearTimeout(s.timeout);$('brief').hidden=true;lines.hidden=false;
+  s.ready=true;window.portfolioEvent?.('agent',s.key,s.mode);clearTimeout(s.timeout);$('brief').hidden=true;lines.hidden=false;
   const until=Date.now()+Math.min(90,data.seconds)*1000;
   const clock=()=>{
    const secs=Math.max(0,Math.ceil((until-Date.now())/1000));

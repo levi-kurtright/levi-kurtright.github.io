@@ -859,3 +859,18 @@ header,.subrail{flex-shrink:0}
 .dc-follow:hover{text-decoration:underline}
 .agents-jump{padding-bottom:40px}
 @media(max-width:490px){.dc-ask a{padding:8px 12px}.dc-ask small{flex-basis:100%}}
+
+#privacy-choice[hidden],#privacy-options[hidden]{display:none!important}
+#privacy-options{color:var(--text);text-decoration:underline;text-decoration-color:#97aeca;text-underline-offset:3px}
+#privacy-options:hover{color:var(--blue)}
+#privacy-choice{box-sizing:border-box;position:fixed;z-index:20;bottom:max(env(safe-area-inset-bottom),18px);left:50%;transform:translateX(-50%);background:white;box-shadow:0 7px 30px #112e561a,0 1px 8px #1025440c;border:1px solid var(--border);border-radius:16px;width:min(calc(100% - 32px),920px);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 22px;font:14px/1.45 var(--sans);max-height:60svh;overflow:auto;color:var(--ink)}
+#privacy-choice strong{font-size:16px;font-weight:600}
+#privacy-choice p{font:14px/1.45 var(--sans);color:var(--text);margin:4px 0;max-width:71ch}
+#privacy-choice details{padding:0;border:0;background:none;margin:6px 0 0}
+#privacy-choice summary{color:var(--blue);font:500 14px/1.4 var(--sans);display:list-item;cursor:pointer;padding:0}
+#privacy-choice summary::after{content:none}
+.privacy-buttons{display:flex;gap:9px;flex-shrink:0}
+.privacy-buttons button{font:600 14px/1.25 var(--sans);border-radius:9px;border:1px solid #9eb7dc;padding:12px 16px;color:var(--blue);background:#fff;min-height:44px}
+.privacy-buttons button:hover,.privacy-buttons button:focus-visible{background:var(--light);border-color:var(--blue)}
+@media(max-width:770px){#privacy-choice{display:block;bottom:max(env(safe-area-inset-bottom),9px);padding:15px 17px;width:min(calc(100% - 20px),470px)}.privacy-buttons{margin-top:12px}.privacy-buttons button{flex:auto;padding:10px 8px}}
+@media print{#privacy-options,#privacy-choice{display:none!important}}
