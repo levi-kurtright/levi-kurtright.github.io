@@ -1,5 +1,6 @@
 // The public endpoint takes a fixed scenario and numeric inputs only. No customer identifiers.
 (() => {
+  const dollars=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(c/100);
   const api='https://levi-pricing-lab.pages.dev/v1/';
   const selected=name=>document.querySelector('input[name="'+name+'"]:checked').value;
   function scenario(id){
@@ -22,8 +23,8 @@
       step('Salesforce Revenue Cloud',dollars(r.rca.net),r.rca.ms);
       step('Stripe invoice preview',dollars(r.stripe.net),r.stripe.ms);
       title=r.match?'All three totals match':'Pricing difference detected';
-      const rule=r.estimate.review?'A manager would need to review this order.':'This order falls within Summit’s approval limits.';
-      summary=(r.stripe.coupon?'Stripe applied the existing discount coupon to its catalog price.':'Stripe used its list price and the adjustment from Revenue Cloud.')+' '+rule;
+      const rule=r.estimate.review?'Under Summit policy a manager would need to review this order.':'This order falls within Summit’s approval limits.';
+      summary=(r.stripe.coupon?'Stripe applied the existing discount coupon to its catalog price.':'Stripe applied Revenue Cloud’s adjustment to its list price. This checks the invoice math.')+' '+rule;
       if(r.estimate.builtin)summary+=' Summit used its backup catalog.';
       if(!r.match)box.classList.add('caution');
     }else if(id==='handoff'){
@@ -40,34 +41,43 @@
       summary='Summit applied the $250 sample commitment to usage at Metronome’s current rates. Stripe previewed the monthly total. No usage was posted.';
     }else{
       const preview=r.decision==='preview',repeat=r.decision==='repeat';
-      step(preview?'Riley · Stripe credit preview':'Riley · Stripe credit history',preview?dollars(r.after)+' left due':repeat?'Already credited':'Over balance',r.ms);
+      step(preview?'Stripe credit preview':'Stripe credit history',preview?dollars(r.after)+' left due':repeat?'Already credited':'Over balance',r.ms);
       title=preview?'Eligible for a $30 credit':repeat?'Duplicate request stopped':'Specialist review required';
-      summary=preview?'Stripe returned the proposed balance. The test invoice still has $74.69 due.':repeat?'Riley found the existing $25 credit for the same reason on the test invoice. No second credit was issued.':'The request exceeds the test invoice balance. No credit or case was created.';
+      summary=preview?'Stripe returned the proposed balance. The test invoice still has $74.69 due.':repeat?'The service found the existing $25 credit for the same reason on the test invoice. No second credit was issued.':'The request exceeds the test invoice balance. No credit or case was created.';
+    }
+    const local=box.closest('.dc-case');
+    if(id==='pricing'||id==='handoff'||id==='metering'){
+      const expected=local.dataset.expected;
+      const actual=String(id==='pricing'?r.estimate.net:id==='handoff'?[r.small.net,r.large.net]:r.net);
+      if(expected!==actual){
+        box.classList.add('caution');
+        summary='The instant estimate differs from the sandbox. '+summary;
+      }
     }
     const heading=el('div','');heading.className='check-head';
-    heading.append(el('b',title),el('small','Live result · '+new Date(at).toLocaleTimeString()+' · '+duration(elapsed)));
+    heading.append(el('b',title),el('small','Live results · '+new Date(at).toLocaleTimeString()+' · '+duration(elapsed)));
     box.replaceChildren(heading,rows,el('p',summary));
   }
-  for(const section of document.querySelectorAll('.demo-set .price-example')){
-    const bar=section.querySelector('.live-box'),button=bar.querySelector('button'),box=bar.querySelector('.live-result');
-    const description=bar.querySelector('.source-note'),standard=description.textContent;
+  for(const section of document.querySelectorAll('.dc-case')){
+    const bar=section.querySelector('.dc-verification');
+    if(!bar)continue;
+    const button=bar.querySelector('button'),box=bar.querySelector('.dc-response');
+    const description=bar.querySelector('.dc-source'),standard=description.textContent;
     let pending=null;
     function clear(){
       pending?.abort();pending=null;
-      const sample=scenario(section.id)==='credit/limit';
-      button.hidden=sample;
-      description.textContent=sample?'Sample only. The $80 prior credit is hypothetical. Select another case to check the Stripe test invoice.':standard;
-      button.disabled=false;button.textContent='Run live preview';
+      const sample=scenario(section.id)==='credit/limit', applied=section.dataset.applied==='true';
+      button.hidden=sample||applied;
+      description.textContent=applied?'The sample credit exists only in this browser. Reset to preview the original invoice in Stripe.':sample?'Sample only. The $80 prior credit is hypothetical. Select another case to check the Stripe test invoice.':standard;
+      button.disabled=false;button.textContent='Validate against live systems';
       box.replaceChildren();box.hidden=true;box.classList.remove('caution');
       box.removeAttribute('aria-busy');
     }
-    section.addEventListener('input',clear);
-    section.addEventListener('change',clear);
-    section.querySelectorAll('.presets button,.credit-actions button').forEach(b=>b.addEventListener('click',clear));
+    section.addEventListener('casechange',clear);
     clear();bar.hidden=false;
     button.addEventListener('click',async()=>{
       const path=scenario(section.id);
-      if(pending||path==='credit/limit')return;
+      if(pending||button.hidden||path==='credit/limit')return;
       const task=new AbortController();pending=task;
       const timer=setTimeout(()=>task.abort(),20000);
       button.disabled=true;button.textContent='Checking…';
@@ -81,12 +91,12 @@
       }catch(error){
         if(pending===task){
           box.classList.add('caution');
-          box.textContent=error.message==='busy'?'Preview limit reached. Try again in one minute. The figures below are examples.':'Live preview unavailable. The sample still works below. Try again in a moment.';
+          box.textContent=error.message==='busy'?'Preview limit reached. Try again in one minute. The instant estimate is still available.':'Live preview unavailable. The sample still works. Try again in a moment.';
         }
       }finally{
         clearTimeout(timer);
         if(pending===task){
-          pending=null;button.disabled=false;button.textContent='Run again';
+          pending=null;button.disabled=false;button.textContent='Validate again';
           box.setAttribute('aria-busy','false');
         }
       }
