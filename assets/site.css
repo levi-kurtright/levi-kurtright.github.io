@@ -693,3 +693,29 @@ header,.subrail{flex-shrink:0}
 @media(max-width:370px){.labrail a{font-size:11.5px}.lab-page .story .actions{gap:7px;flex-wrap:wrap}.lab-page .story .guide{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.topics a:hover{transform:none}}
 @media print{.subrail,.footgrid,.continu,.quick,.credit-actions{display:none!important}body{display:block}.leadgrid,.casestory,.stages,.topics{grid-template-columns:1fr}.leadgrid,.casestory,.area,.block{padding-block:16px}.path,.stages>div,.card,.agent-card,.blueprint,.topics a{break-inside:avoid}}
+
+.live-box{margin:21px 0 0;padding:17px 21px;border-radius:12px;border:1px solid #c3d6f3;background:linear-gradient(105deg,#f2f7ff,#f9fbff)}
+.live-control,.check-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.live-control b{font-size:16px;letter-spacing:-.24px}
+.live-control .source-note,.live-result p{color:#425876;font-size:14px;line-height:1.5;margin:2px 0 0}
+.live-control .btn{min-height:44px;padding:12px 19px;flex:none}
+.live-control .btn:disabled{background:#395e98;cursor:progress}
+.live-result{margin-top:16px;border-top:1px solid #c5d6ec;padding-top:16px;font-size:15px}
+.live-result small{color:#4d6381;font-size:13px;font-variant-numeric:tabular-nums}
+.check-head b{color:#00674f;font-size:17px}
+.live-result.caution,.caution .check-head b{color:#83420c}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:12px 0;gap:12px}
+.checks>div{display:grid;gap:2px 8px;border-left:2px solid #98b8ed;padding-left:12px;grid-template-columns:1fr auto;align-items:baseline}
+.checks span{grid-column:1/-1;font-size:14px;color:#3c526f}
+.checks strong{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.demo-set .live-box+.exercise{margin-top:16px}
+.example-caption{display:block;font-weight:600;color:#4f6684;font-size:11px;letter-spacing:1.35px;text-transform:uppercase;margin-bottom:15px}
+.live-box[hidden],.live-box [hidden]{display:none!important}
+@media(max-width:720px){
+ .live-box{padding:16px}
+ .live-control,.check-head{align-items:stretch;flex-direction:column;gap:10px}
+ .check-head{gap:3px}
+ .checks{grid-template-columns:1fr}
+ .checks>div{gap:0 7px}
+ .checks strong{font-size:16px}
+}

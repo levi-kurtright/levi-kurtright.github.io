@@ -1,0 +1,95 @@
+// The public endpoint takes a fixed scenario and numeric inputs only. No customer identifiers.
+(() => {
+  const api='https://levi-pricing-lab.pages.dev/v1/';
+  const selected=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+  function scenario(id){
+    if(id==='pricing')return 'order/'+selected('desks')+'/'+selected('extra');
+    if(id==='handoff')return 'print/'+get('pages').value;
+    if(id==='metering')return 'usage/'+get('input-tokens').value+'/'+get('output-tokens').value;
+    return 'credit/'+selected('credit-case');
+  }
+  const el=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;return e};
+  const duration=n=>n<1000?n+' ms':(n/1000).toFixed(2)+' s';
+  function report(id,payload,box){
+    const {result:r,at,elapsed}=payload;
+    const rows=el('div','');rows.className='checks';
+    const step=(name,value,time)=>{
+      const row=el('div','');row.append(el('span',name),el('strong',value),el('small',duration(time)));rows.append(row)
+    };
+    let title,summary;
+    if(id==='pricing'){
+      step('Summit estimate',dollars(r.estimate.net),r.estimate.ms);
+      step('Salesforce Revenue Cloud',dollars(r.rca.net),r.rca.ms);
+      step('Stripe invoice preview',dollars(r.stripe.net),r.stripe.ms);
+      title=r.match?'All three totals match':'Pricing difference detected';
+      const rule=r.estimate.review?'A manager would need to review this order.':'This order falls within Summit’s approval limits.';
+      summary=(r.stripe.coupon?'Stripe applied the existing discount coupon to its catalog price.':'Stripe used its list price and the adjustment from Revenue Cloud.')+' '+rule;
+      if(r.estimate.builtin)summary+=' Summit used its backup catalog.';
+      if(!r.match)box.classList.add('caution');
+    }else if(id==='handoff'){
+      step('Stripe price catalog','2 plans',r.ratesMs);
+      step('5K invoice preview',dollars(r.small.net),r.small.ms);
+      step('25K invoice preview',dollars(r.large.net),r.large.ms);
+      const saving=Math.abs(r.small.net-r.large.net);
+      title=saving?(r.small.net<r.large.net?'5K':'25K')+' saves '+dollars(saving)+' a month':'Both plans cost the same';
+      summary='The preview uses the two Stripe plans and your sample page count. The agent conversation is simulated. No subscription changed.';
+    }else if(id==='metering'){
+      step('Metronome · per million',dollars(r.input)+' in / '+dollars(r.output)+' out',r.meterMs);
+      step('Stripe invoice preview',dollars(r.net),r.ms);
+      title=r.over?dollars(r.over)+' above the commitment':'Covered by the commitment';
+      summary='Summit applied the $250 sample commitment to usage at Metronome’s current rates. Stripe previewed the monthly total. No usage was posted.';
+    }else{
+      const preview=r.decision==='preview',repeat=r.decision==='repeat';
+      step(preview?'Riley · Stripe credit preview':'Riley · Stripe credit history',preview?dollars(r.after)+' left due':repeat?'Already credited':'Over balance',r.ms);
+      title=preview?'Eligible for a $30 credit':repeat?'Duplicate request stopped':'Specialist review required';
+      summary=preview?'Stripe returned the proposed balance. The test invoice still has $74.69 due.':repeat?'Riley found the existing $25 credit for the same reason on the test invoice. No second credit was issued.':'The request exceeds the test invoice balance. No credit or case was created.';
+    }
+    const heading=el('div','');heading.className='check-head';
+    heading.append(el('b',title),el('small','Live result · '+new Date(at).toLocaleTimeString()+' · '+duration(elapsed)));
+    box.replaceChildren(heading,rows,el('p',summary));
+  }
+  for(const section of document.querySelectorAll('.demo-set .price-example')){
+    const bar=section.querySelector('.live-box'),button=bar.querySelector('button'),box=bar.querySelector('.live-result');
+    const description=bar.querySelector('.source-note'),standard=description.textContent;
+    let pending=null;
+    function clear(){
+      pending?.abort();pending=null;
+      const sample=scenario(section.id)==='credit/limit';
+      button.hidden=sample;
+      description.textContent=sample?'Sample only. The $80 prior credit is hypothetical. Select another case to check the Stripe test invoice.':standard;
+      button.disabled=false;button.textContent='Run live preview';
+      box.replaceChildren();box.hidden=true;box.classList.remove('caution');
+      box.removeAttribute('aria-busy');
+    }
+    section.addEventListener('input',clear);
+    section.addEventListener('change',clear);
+    section.querySelectorAll('.presets button,.credit-actions button').forEach(b=>b.addEventListener('click',clear));
+    clear();bar.hidden=false;
+    button.addEventListener('click',async()=>{
+      const path=scenario(section.id);
+      if(pending||path==='credit/limit')return;
+      const task=new AbortController();pending=task;
+      const timer=setTimeout(()=>task.abort(),20000);
+      button.disabled=true;button.textContent='Checking…';
+      box.hidden=false;box.classList.remove('caution');box.setAttribute('aria-busy','true');
+      box.textContent='Requesting the current sandbox result…';
+      try{
+        const response=await fetch(api+path,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:task.signal});
+        if(!response.ok)throw Error(response.status===429?'busy':'unavailable');
+        const data=await response.json();
+        if(pending===task&&path===scenario(section.id))report(section.id,data,box);
+      }catch(error){
+        if(pending===task){
+          box.classList.add('caution');
+          box.textContent=error.message==='busy'?'Preview limit reached. Try again in one minute. The figures below are examples.':'Live preview unavailable. The sample still works below. Try again in a moment.';
+        }
+      }finally{
+        clearTimeout(timer);
+        if(pending===task){
+          pending=null;button.disabled=false;button.textContent='Run again';
+          box.setAttribute('aria-busy','false');
+        }
+      }
+    });
+  }
+})();

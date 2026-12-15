@@ -69,9 +69,9 @@ for (const id of ['input-tokens','output-tokens'])get(id).addEventListener('inpu
 printEstimate();usageBill();
 // Illustrative data only. All amounts are in cents.
 const credits = {
-  eligible:{amount:3000,prior:0},
+  eligible:{amount:3000,prior:2500},repeat:{amount:2500,prior:2500},
   limit:{amount:3000,prior:8000},
-  balance:{amount:9000,prior:0}
+  balance:{amount:9000,prior:2500}
 };
 let selectedCredit='eligible', creditStage='preview';
 const creditAction=get('credit-act');
@@ -86,16 +86,19 @@ function showCredit(){
   put('ask-credit',dollars(amount));
   put('now-due',dollars(due));
   get('credit-decision').parentElement.classList.toggle('review',blocked);
-  creditAction.hidden=blocked;
+  creditAction.hidden=blocked||selectedCredit==='repeat';
   creditAction.parentElement.hidden=false;
   creditAction.textContent=applied?'Repeat request':'Approve sample credit';
-  let heading='Waiting for approval';
+  let heading='Waiting for sample approval';
   let detail='A '+dollars(amount)+' credit would leave '+dollars(opening-amount)+' due. The invoice stays at '+dollars(opening)+' until the dealer agrees.';
-  if(blocked){
+  if(selectedCredit==='repeat'){
+    heading='Repeat recognized';
+    detail='The original $25 credit already reduced the balance. The same request cannot lower it again.';
+  }else if(blocked){
     heading='Refer to a billing specialist';
     detail=overBalance?'The request exceeds the outstanding balance by '+dollars(amount-opening)+'. Riley leaves the invoice unchanged.':'The earlier credit leaves '+dollars(10000-prior)+' of the $100 phone limit. Riley refers the full request for review.';
   } else if(creditStage==='approved'){
-    heading='One credit applied';
+    heading='Sample credit applied';
     detail='The dealer approved '+dollars(amount)+'. The new balance is '+dollars(due)+'. Try repeating the same request.';
   } else if(creditStage==='repeat'){
     heading='Repeat recognized';
