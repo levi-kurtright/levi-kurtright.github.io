@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <title>AI Lab | Levi Kurtright</title>
-<meta name="description" content="Explore my voice agents, MCP server and AI billing system through three architecture diagrams and interactive sandbox examples.">
+<meta name="description" content="Explore four architecture diagrams and interactive demos covering voice agents, MCP purchasing, AI usage billing and invoice credits.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Lab | Levi Kurtright">
-<meta property="og:description" content="Explore my voice agents, MCP server and AI billing system through three architecture diagrams and interactive sandbox examples.">
+<meta property="og:description" content="Explore four architecture diagrams and interactive demos covering voice agents, MCP purchasing, AI usage billing and invoice credits.">
 <meta property="og:url" content="https://levi-kurtright.github.io/ai-lab/">
 <link rel="canonical" href="https://levi-kurtright.github.io/ai-lab/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 38'%3E%3Crect fill='%23fff' width='46' height='38' rx='3'/%3E%3Cpath fill='%23102647' d='M1 2h7v27h10l-5 7H1z'/%3E%3Cpath fill='%230c56d9' d='M16 2h7v17L36 2h8L18 36h-2zm15 17 13 17h-9L26.6 25z'/%3E%3C/svg%3E">
@@ -568,6 +568,22 @@ button.menu svg{width:22px;height:22px}
 .panel-set .price-example:focus-visible{outline-offset:2px}
 @media(max-width:410px){.presets{gap:5px}.presets button{font-size:13px;padding:8px}.presets button:first-child{padding-inline:7px}.slider{font-size:14px}}
 
+.switches{grid-template-columns:repeat(4,minmax(0,1fr))}
+.credit-cases{display:grid;gap:8px}
+.credit-cases label{display:flex;align-items:center;gap:11px;cursor:pointer;padding:12px 13px;border:1px solid #bdcde3;border-radius:8px;font-size:15px;font-weight:500;line-height:1.35}
+.credit-cases label:hover,.credit-cases label:has(input:checked){border-color:var(--blue);background:#f2f7ff;color:#134fbd}
+.credit-cases input{accent-color:var(--blue);width:17px;height:17px;flex:none;margin:0}
+.credit-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+.credit-actions button{font-size:14px;min-height:42px}
+#routing{background:white;border:1px solid #c9d9ed;border-radius:14px;display:grid;grid-template-columns:1fr 1fr;gap:4%;padding:clamp(21px,2.5vw,36px);margin:30px 0 6px;scroll-margin-top:100px}
+#routing h3{font:normal clamp(25px,2.1vw,32px)/1.18 var(--serif);letter-spacing:-.03em;margin:9px 0 12px}
+#routing p{font-size:16px;line-height:1.55}
+#routing .textlink{margin-top:14px;font-size:15px}
+#routing .test-result{padding-left:7%;border-left:1px solid var(--border);align-self:center}
+#routing .test-result strong{display:block;margin-bottom:8px;font-size:17px;color:var(--sea);line-height:1.35}
+#routing .test-result small{display:block;font-size:13px;color:var(--text);line-height:1.48;margin-top:10px}
+@media(max-width:805px){#routing{grid-template-columns:1fr;gap:20px}#routing .test-result{padding:18px 0 0;border-left:0;border-top:1px solid var(--border)}}
+@media(max-width:620px){.switches{grid-template-columns:repeat(2,minmax(0,1fr))}.switches a{font-size:14px;padding:12px 4px}.credit-cases label{font-size:14px;padding:11px 9px}.credit-actions{gap:6px 14px}.credit-actions .btn{padding-inline:12px}}
 </style>
 </head>
 <body class="lab-page" id="top">
@@ -588,12 +604,12 @@ button.menu svg{width:22px;height:22px}
       <div class="story">
         <div class="label">Independent AI Lab</div>
         <h1 id="lab-title">AI agents for<br><em>commerce and billing</em></h1>
-        <p>I built a sales agent and a billing agent for Summit Office Supply, a fictional distributor. I wanted to see how far they could take an order and where a customer should have the final say.</p>
+        <p>I built a system where a sales agent can recommend a cheaper plan, an AI buyer can request a quote and a billing agent can issue a credit. The design question was who gets to say yes when money changes hands.</p>
         <div class="actions">
           <a class="btn primary" href="#architecture"><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> View diagrams</a>
           <a class="btn secondary" href="#demos">Try the demos <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
         </div>
-        <a class="textlink guide" href="commerce-and-billing.pdf" download="Levi_Kurtright_AI_Agents_for_Commerce_and_Billing.pdf"><svg class="icon download" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download the build guide <span>PDF · 4 pages</span></a>
+        <a class="textlink guide" href="commerce-and-billing.pdf" download="Levi_Kurtright_AI_Agents_for_Commerce_and_Billing.pdf"><svg class="icon download" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download the build guide <span>PDF · 5 pages</span></a>
       </div>
       <aside class="callbox" id="voice" aria-label="Illustrative call between a dealer and the agents">
         <div class="callbar"><span><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg> Sample call</span><span>Managed print</span></div>
@@ -610,7 +626,7 @@ button.menu svg{width:22px;height:22px}
   </section>
   <div class="wrap project-note">
     <div class="label">About the build</div>
-    <p>In two weeks I used Claude Code to connect ElevenLabs voice agents, a Shopify store and an MCP server to one pricing service. I also built <b>Summit Assist</b>, a Claude ordering assistant sold by the token. The project runs in a sandbox with synthetic dealer records.</p>
+    <p>I built <b>Summit Office Supply</b>, a fictional distributor, in two weeks using Claude Code. I connected ElevenLabs voice agents, Shopify and a Model Context Protocol (MCP) server to a shared pricing service. I also built <b>Summit Assist</b>, a Claude ordering assistant billed by the token. The sandbox uses synthetic dealer records.</p>
   </div>
   <div class="wrap">
         <section class="agent-examples lab-section" id="agents" aria-labelledby="agents-heading">
@@ -647,7 +663,7 @@ button.menu svg{width:22px;height:22px}
           <details open>
             <summary>Can we get a credit for a damaged chair? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
             <p>Riley checks prior credits against the $100 limit per invoice and previews the new balance. In a simulated credit test, Riley previewed a change from $74.69 to $44.69 and waited for approval before requesting the $30 credit.</p>
-            <a class="textlink" href="#quality">See how I tested the agents <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+            <a class="textlink" href="#invoice-credit">Try a credit and a repeat request <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
           </details>
           <details>
             <summary>Our payment failed. Can you try again? <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
@@ -671,9 +687,9 @@ button.menu svg{width:22px;height:22px}
     <div class="wrap">
       <div class="label">System architecture</div>
       <h2 id="arch-title">Follow a transaction</h2>
-      <p class="section-lead">The agents handle conversation. A shared service checks prices, Salesforce routes approvals and Stripe handles billing. Select a diagram to trace the connections.</p>
+      <p class="section-lead">Follow a quote, trace an AI usage charge or see how the system handles a failed payment. Each diagram shows which system makes the decision and which record changes.</p>
       <div class="panel-set map-set" id="blueprints">
-        <div class="switches" aria-label="Architecture diagrams"><a href="#system">System map</a><a href="#mcp">Quote flow</a><a href="#usage">AI billing</a></div>
+        <div class="switches" aria-label="Architecture diagrams"><a href="#system">System map</a><a href="#mcp">Quote flow</a><a href="#usage">AI billing</a><a href="#controls">Agent controls</a></div>
         <figure class="blueprint" id="system">
   <div class="diagram-tools"><h3>System map</h3><a class="textlink expand" href="system.svg" target="_blank" rel="noopener"><svg class="icon expand" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg> Enlarge diagram</a></div>
   <a class="image-open" href="system.svg" aria-label="Enlarge system map" tabindex="-1" target="_blank" rel="noopener"><img src="system.svg" alt="System map from ElevenLabs, MCP and Shopify through Cloudflare Workers and D1 to Salesforce, Stripe, Metronome and Claude."></a>
@@ -689,8 +705,22 @@ button.menu svg{width:22px;height:22px}
   <a class="image-open" href="billing.svg" aria-label="Enlarge ai billing" tabindex="-1" target="_blank" rel="noopener"><img src="billing.svg" alt="Contract creation and token usage events converge at Metronome, which applies rates and passes charges to Stripe."></a>
   <figcaption><p>My Apex integration sends contract terms to Metronome. The Worker sends Claude input and output token counts separately. The dealer ID connects the two, so usage follows the negotiated rates.</p><a class="textlink" href="#metering">Try token billing <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a></figcaption>
  </figure>
+<figure class="blueprint" id="controls">
+  <div class="diagram-tools"><h3>Agent controls</h3><a class="textlink expand" href="controls.svg" target="_blank" rel="noopener"><svg class="icon expand" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg> Enlarge diagram</a></div>
+  <a class="image-open" href="controls.svg" aria-label="Enlarge agent controls" tabindex="-1" target="_blank" rel="noopener"><img src="controls.svg" alt="Riley hands plan comparisons to Quinn once. The service checks credits before approval and checks other failed payments before closing a Salesforce case."></a>
+  <figcaption><p>Plan advice ends with a dealer decision. A credit needs consent and a policy check. A payment failure opens or reuses a Salesforce case until the account’s other failed invoices clear.</p><a class="textlink" href="#invoice-credit">Try an invoice credit <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a></figcaption>
+ </figure>
       </div>
-      <div class="more engineering-links"><details id="revenue-cloud">
+      <div class="more engineering-links"><details id="permissions">
+  <summary><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> <span>What each channel can do</span> <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+  <div class="inside two">
+    <div><h4>Shopify · Customer entry</h4><p>I added Quinn to product pages and Riley to billing help. A dealer can use a Stripe payment link for a standard item, ask Quinn about volume pricing or start a Summit Assist plan through Checkout.</p></div>
+    <div><h4>MCP · Purchasing on behalf of a dealer</h4><p>My remote server exposes four tools over Streamable HTTP. An existing dealer’s AI buyer can browse, price, request a quote and check status. I set a limit of ten new AI quotes per dealer in 24 hours. The buyer has no acceptance tool.</p></div>
+    <div><h4>Summit Assist · Product advice</h4><p>This Claude assistant has two read-only tools for the catalog and pricing. It can tell a buyer how the price changes at 50 desks. It cannot submit the order. Each model call contributes to the dealer’s metered usage.</p></div>
+    <div><h4>ElevenLabs · Conversations and consent</h4><p>Quinn and Riley have separate tools for sales and billing. I use agent instructions for read-backs and consent, service code for dollar limits and Salesforce for manager review. A transfer restriction on Quinn’s comparison branch keeps plan advice with one agent.</p></div>
+  </div>
+</details>
+<details id="revenue-cloud">
   <summary><svg class="icon layers" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> <span>Inside the Revenue Cloud integration</span> <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
   <div class="inside two">
     <div><h4>One catalog across channels</h4><p>I made Revenue Cloud the source for the catalog, list prices and volume tiers. Salesforce flows send updates to Stripe. The voice and MCP tools use a shared pricing service that reads those prices and recalculates each line from the products and quantities.</p></div>
@@ -700,7 +730,7 @@ button.menu svg{width:22px;height:22px}
     <div><h4>From an AI service line to a contract</h4><p>For Summit Assist, my Apex integration creates a Metronome contract from the order. One test checks a 12-month agreement with a $1,000 monthly commitment, 45-day payment terms and a negotiated rate of $3.50 per million input tokens.</p></div>
     <div><h4>Connecting the services</h4><p>I used OAuth with a signed JWT for calls from the Worker to Salesforce, and HMAC for signed requests back to the Worker. My Apex integration calls Metronome through a Salesforce Named Credential.</p></div>
     <div><h4>Keeping rate cards in sync</h4><p>I built a Salesforce Flow that sends a new token rate to Metronome. After Metronome accepts it, Revenue Cloud adds a rate for the same hour and keeps the old entry for reference.</p></div>
-    <div><h4>Closing the loop in Salesforce</h4><p>Stripe events update the quote after acceptance or cancellation. Billing Sync brings invoice status back to the account and, where applicable, the quote or order. If a payment fails, a webhook creates a follow-up case for the rep. Payment closes it.</p></div>
+    <div><h4>Closing the loop in Salesforce</h4><p>Stripe events update the quote after acceptance or cancellation. Billing Sync brings invoice status back to the account and, where applicable, the quote or order. If a payment fails, the service finds or opens a case for the rep. A payment triggers a check for other failed invoices before the service closes the case.</p></div>
   </div>
 </details>
 <details id="delivery">
@@ -708,7 +738,7 @@ button.menu svg{width:22px;height:22px}
   <div class="inside two">
     <div><h4>Five self-service plans</h4><p>I modeled a free trial with expiring credits, pay-as-you-go with automatic top-ups, a subscription with monthly credits, a tiered plan and a team plan with pooled credits. Customers could also buy an extra usage bundle.</p></div>
     <div><h4>Enrollment and activation</h4><p>I built two self-service paths. A customer can start at Stripe Checkout or request a prepaid commitment through Quinn. On the voice path, the contract activates only when the first invoice is paid. Higher-risk requests go to a specialist for review.</p></div>
-    <div><h4>What a question costs</h4><p>One question can require several Claude calls. I track input and output tokens separately and tag each event by message and token type. If an event is sent again, Metronome can recognize the duplicate.</p></div>
+    <div><h4>What a question costs</h4><p>I limit a question to four Claude calls and set a daily limit for each dealer. The service checks the contract and any trial balance first. It tags input and output usage by message ID and token type so Metronome can recognize a repeated event.</p></div>
     <div><h4>What the dealer owes</h4><p>Metronome applies the plan or negotiated rates and draws down prepaid credit. Stripe handles billing. Riley can report usage, charges and remaining balance. I also built a dashboard for recurring revenue, receivables, credits and payment recovery.</p></div>
   </div>
 </details>
@@ -719,9 +749,9 @@ button.menu svg{width:22px;height:22px}
   <section id="demos" class="wrap area" aria-labelledby="demos-title">
     <div class="label">Interactive demos</div>
     <h2 id="demos-title">Try the business rules</h2>
-    <p class="section-lead">Change an order, compare two print plans or price a month of AI usage. These examples use my demo rates and run in your browser. They can’t place an order or change an account.</p>
+    <p class="section-lead">Change an order, compare print plans, price AI usage or retry an invoice credit. These examples use my demo rates and run in your browser. They can’t place an order or change an account.</p>
     <div class="panel-set demo-set">
-      <div class="switches" aria-label="Interactive examples"><a href="#pricing">Order pricing</a><a href="#handoff">Agent handoff</a><a href="#metering">Token billing</a></div>
+      <div class="switches" aria-label="Interactive examples"><a href="#pricing">Order pricing</a><a href="#handoff">Agent handoff</a><a href="#metering">Token billing</a><a href="#invoice-credit">Invoice credit</a></div>
           <section aria-labelledby="price-title" id="pricing" class="price-example">
 
   <h3 id="price-title">Why 50 desks cost less than 49</h3>
@@ -770,19 +800,26 @@ button.menu svg{width:22px;height:22px}
         <div class="exercise">
           <div class="selectors">
             <div class="product">Monthly print volume</div>
+            <fieldset>
+              <legend>Current plan</legend>
+              <div class="choices">
+                <label><input type="radio" name="plan" value="5K" checked><span>5K · $49</span></label>
+                <label><input type="radio" name="plan" value="25K"><span>25K · $199</span></label>
+              </div>
+            </fieldset>
             <label class="slider" for="pages">Pages printed <output id="page-count" for="pages">9,466</output></label>
             <input type="range" min="0" max="40000" step="1" value="9466" id="pages">
-            <div class="presets"><button data-value="9466">Sample call</button><button data-value="17500">17,500</button><button data-value="25000">25,000</button></div>
+            <div class="presets"><button type="button" data-plan="5K" data-value="9466">Sample call</button><button type="button" data-plan="25K" data-value="0">Zero usage</button><button data-value="17500">17,500</button><button data-value="25000">25,000</button></div>
             <p class="hint">The 5K plan includes 5,000 pages for $49, then 1.2¢ per page. The 25K plan includes 25,000 pages for $199, then 0.9¢ per page.</p>
           </div>
           <div class="receipt" aria-live="polite" aria-atomic="true">
             <dl>
-              <div><dt>Riley · Overage on 5K</dt><dd id="overage">$53.59</dd></div>
+              <div><dt id="overage-label">Riley · Overage on 5K</dt><dd id="overage">$53.59</dd></div>
               <div><dt>5K plan estimate</dt><dd id="small">$102.59</dd></div>
               <div><dt>25K plan estimate</dt><dd id="large">$199.00</dd></div>
               <div class="total"><dt>Monthly difference</dt><dd id="saving">$96.41</dd></div>
             </dl>
-            <div class="outcome"><b id="advice">Quinn recommends keeping 5K</b><p>The dealer decides. Any approved change starts next billing period.</p></div>
+            <div class="outcome"><b id="advice">Quinn recommends keeping 5K</b><p id="plan-detail">The current plan already costs less. The dealer can stay on 5K.</p></div>
           </div>
         </div>
       </section>
@@ -809,6 +846,38 @@ button.menu svg{width:22px;height:22px}
           </div>
         </div>
       </section>
+      <section class="price-example" id="invoice-credit" aria-labelledby="invoice-title">
+        <h3 id="invoice-title">What if Riley hears the same request twice?</h3>
+        <p class="explain">A dealer asks for a credit on a damaged chair. Preview the balance, approve the example and repeat the request. Then try an invoice that requires a specialist.</p>
+        <div class="exercise">
+          <div class="selectors">
+            <div class="product">Invoice credit <span>Simulation</span></div>
+            <fieldset>
+              <legend>Choose an example</legend>
+              <div class="credit-cases">
+                <label><input type="radio" name="credit-case" value="eligible" checked><span>$30 for a damaged chair</span></label>
+                <label><input type="radio" name="credit-case" value="limit"><span>$30 after an earlier $80 credit</span></label>
+                <label><input type="radio" name="credit-case" value="balance"><span>$90 on a $74.69 balance</span></label>
+              </div>
+            </fieldset>
+            <p class="hint">Riley can issue up to $100 in total phone credits per invoice. On an open invoice, the credit also has to fit within the amount due.</p>
+          </div>
+          <div class="receipt">
+            <dl>
+              <div><dt>Starting balance</dt><dd>$74.69</dd></div>
+              <div><dt>Prior phone credits</dt><dd id="prior-credit">$0.00</dd></div>
+              <div><dt>Requested credit</dt><dd id="ask-credit">$30.00</dd></div>
+              <div class="total"><dt>Current balance</dt><dd id="now-due">$74.69</dd></div>
+            </dl>
+            <div class="outcome" role="status" aria-atomic="true"><b id="credit-decision">Waiting for approval</b><p id="credit-reason">A $30.00 credit would leave $44.69 due. The invoice stays at $74.69 until the dealer agrees.</p></div>
+            <div class="credit-actions" hidden>
+              <button type="button" id="credit-act" class="btn primary">Approve sample credit</button>
+              <button type="button" id="credit-reset" class="textlink">Reset</button>
+            </div>
+          </div>
+        </div>
+        <p class="legend">Each example starts with $74.69 still due after any previous credits. These examples run locally. No credit note or customer case is created.</p>
+      </section>
       <noscript>Enable JavaScript to change the examples. The figures show the starting scenarios.</noscript>
     </div>
   </section>
@@ -816,7 +885,20 @@ button.menu svg{width:22px;height:22px}
     <div class="wrap">
       <div class="label">Engineering and governance</div>
       <h2 id="testing-title">How I checked the agents’ work</h2>
-      <p class="section-lead">I scored calls for consent, accurate amounts and correct routing. For changes to a bill, I checked the underlying Stripe records as well as the conversation.</p>
+      <p class="section-lead">I configured post-call checks for consent, amounts and routing. I also captured the dealer, intent, outcome and amount committed. I compared the conversation with Stripe test records to verify what actually changed.</p>
+      <article id="routing" aria-labelledby="routing-title">
+        <div>
+          <div class="label">Field notes · December 15, 2026</div>
+          <h3 id="routing-title">One question, one handoff</h3>
+          <p>“Would a smaller plan save us money?” touched both billing and sales. In one test, the agents passed the question back and forth 39 times. Both already had instructions to stop. I gave Quinn a dedicated comparison branch and disabled its ability to transfer the request back.</p>
+        </div>
+        <div class="test-result">
+          <strong>Two hosted text chats, one transfer each</strong>
+          <p>I tested an explicit request for Quinn and a question that never named an agent. Both returned the same answer. At zero pages, the smaller plan would save $150 a month. Neither conversation changed the subscription.</p>
+          <small>Read-only tests in ElevenLabs with the connected tools. The new route still needs a voice test.</small>
+          <a class="textlink" href="#handoff" id="load-comparison">Try these numbers in the demo →</a>
+        </div>
+      </article>
       <div class="evidence">
         <div><strong>18 of 18</strong><h3>Voice tests passed</h3><p>Nine per agent with simulated billing writes. The November 14 run preceded Revenue Cloud integration.</p></div>
         <div><strong>30</strong><h3>Apex test methods</h3><p>Seven test classes cover contracts, tax, orders and billing. External calls use simulated responses.</p></div>
@@ -837,9 +919,9 @@ button.menu svg{width:22px;height:22px}
   <summary><svg class="icon sound" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4"/></svg> <span>Agent testing, system traces and rollout</span> <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
   <div class="inside two">
     <div><h4>Two agents on a browser call</h4><p>I built Dana, a test caller, and connected two ElevenLabs sessions so Dana and Quinn can speak in a browser. I can stage a new order, a discount negotiation or a price check. A live panel follows the quote through the MCP status tool and shows what Stripe actually recorded.</p></div>
-    <div><h4>One service for the agents</h4><p>I moved the TypeScript service to Cloudflare Workers with D1 storage. I built a timeline that shows individual requests to Salesforce, Stripe, Metronome and Claude. I can replay the sequence and inspect timings without logging raw requests or payment details.</p></div>
+    <div><h4>A replayable transaction history</h4><p>I built a timeline in Cloudflare D1 to replay service calls by request. I record references, amounts, status and elapsed time and keep raw request bodies and card details out of the trace. A revenue dashboard shows receivables, credits and recovered payments.</p></div>
     <div><h4>Checking the billing records</h4><p>A subscription change from five to eight seats produced a $99.69 proration preview in Stripe test mode. The charge matched the preview, and retrying the request caused no second charge. I also wrote 30 Apex test methods across seven classes using simulated external responses.</p></div>
-    <div><h4>How I would run a client pilot</h4><p>I would start with read-only pricing and compare responses across channels. Before enabling purchases, I would verify caller identity, run a complete manager review on an agent-generated quote and reconcile the invoice with the approved terms.</p></div>
+    <div><h4>How I would run a client pilot</h4><p>I would start with read-only pricing across channels. Before enabling purchases, I would verify caller identity, retest voice on the storefront, follow a manager approval through to invoicing and reconcile the bill with the agreed terms.</p></div>
   </div>
 </details></div>
     </div>
@@ -985,15 +1067,24 @@ const get=id=>document.getElementById(id);
 const put=(id,v)=>{get(id).textContent=v};
 function printEstimate(){
   const n=Number(get('pages').value);
-  const over=Math.round(Math.max(0,n-5000)*12/10),small=4900+over,large=19900+Math.round(Math.max(0,n-25000)*9/10);
+  const current=document.querySelector('input[name="plan"]:checked').value;
+  const over5=Math.round(Math.max(0,n-5000)*12/10);
+  const over25=Math.round(Math.max(0,n-25000)*9/10);
+  const small=4900+over5,large=19900+over25,preferred=small<large?'5K':'25K';
   put('page-count',n.toLocaleString('en-US'));
   get('pages').setAttribute('aria-valuetext',n.toLocaleString('en-US')+' pages');
-  put('overage',dollars(over));put('small',dollars(small));put('large',dollars(large));put('saving',dollars(Math.abs(small-large)));
-  put('advice',small===large?'Both plans cost the same':small<large?'Quinn recommends keeping 5K':'Quinn recommends switching to 25K');
-  document.querySelectorAll('.presets button').forEach(b=>b.setAttribute('aria-pressed',String(n===Number(b.dataset.value))));
+  put('overage-label','Riley · Overage on '+current);
+  put('overage',dollars(current==='5K'?over5:over25));put('small',dollars(small));put('large',dollars(large));put('saving',dollars(Math.abs(small-large)));
+  put('advice',small===large?'Both plans cost the same':'Quinn recommends '+(current===preferred?'keeping ':'switching to ')+preferred);
+  put('plan-detail',small===large?'At 17,500 pages, both plans cost $199.00. The dealer can keep the current plan.':current===preferred?'The current plan already costs less. The dealer can stay on '+current+'.':'The dealer decides. Any approved change starts next billing period.');
+  document.querySelectorAll('.presets button').forEach(b=>b.setAttribute('aria-pressed',String(n===Number(b.dataset.value)&&(!b.dataset.plan||current===b.dataset.plan))));
 }
 get('pages').addEventListener('input',printEstimate);
-document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{get('pages').value=b.dataset.value;printEstimate()}));
+document.querySelectorAll('input[name="plan"]').forEach(input=>input.addEventListener('change',printEstimate));
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.plan)document.querySelector('input[name="plan"][value="'+b.dataset.plan+'"]').checked=true;
+  get('pages').value=b.dataset.value;printEstimate();
+}));
 function usageBill(){
   const n=Number(get('input-tokens').value),m=Number(get('output-tokens').value);
   const total=400*n+1600*m,credit=25000;
@@ -1008,6 +1099,64 @@ function usageBill(){
 }
 for (const id of ['input-tokens','output-tokens'])get(id).addEventListener('input',usageBill);
 printEstimate();usageBill();
+get('load-comparison').addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  document.querySelector('.presets button[data-value="0"]').click();
+});
+// Illustrative data only. All amounts are in cents.
+const credits = {
+  eligible:{amount:3000,prior:0},
+  limit:{amount:3000,prior:8000},
+  balance:{amount:9000,prior:0}
+};
+let selectedCredit='eligible', creditStage='preview';
+const creditAction=get('credit-act');
+function showCredit(){
+  const {amount,prior}=credits[selectedCredit];
+  const opening=7469;
+  const overBalance=amount>opening,overLimit=amount+prior>10000;
+  const blocked=overBalance||overLimit;
+  const applied=!blocked && creditStage!=='preview';
+  const due=applied?opening-amount:opening;
+  put('prior-credit',dollars(prior));
+  put('ask-credit',dollars(amount));
+  put('now-due',dollars(due));
+  get('credit-decision').parentElement.classList.toggle('review',blocked);
+  creditAction.hidden=blocked;
+  creditAction.parentElement.hidden=false;
+  creditAction.textContent=applied?'Repeat request':'Approve sample credit';
+  let heading='Waiting for approval';
+  let detail='A '+dollars(amount)+' credit would leave '+dollars(opening-amount)+' due. The invoice stays at '+dollars(opening)+' until the dealer agrees.';
+  if(blocked){
+    heading='Refer to a billing specialist';
+    detail=overBalance?'The request exceeds the outstanding balance by '+dollars(amount-opening)+'. Riley leaves the invoice unchanged.':'The earlier credit leaves '+dollars(10000-prior)+' of the $100 phone limit. Riley refers the full request for review.';
+  } else if(creditStage==='approved'){
+    heading='One credit applied';
+    detail='The dealer approved '+dollars(amount)+'. The new balance is '+dollars(due)+'. Try repeating the same request.';
+  } else if(creditStage==='repeat'){
+    heading='Repeat recognized';
+    detail='The invoice, amount and reason match the existing credit note. The balance stays at '+dollars(due)+'.';
+  }
+  put('credit-decision',heading);put('credit-reason',detail);
+}
+document.querySelectorAll('[name="credit-case"]').forEach(input=>{
+  if(input.checked)selectedCredit=input.value;
+  input.addEventListener('change',()=>{
+    selectedCredit=input.value;creditStage='preview';showCredit();
+  });
+});
+creditAction.addEventListener('click',()=>{
+  if(creditAction.hidden)return;
+  creditStage=creditStage==='preview'?'approved':'repeat';
+  showCredit();
+});
+get('credit-reset').addEventListener('click',()=>{
+  selectedCredit='eligible';creditStage='preview';
+  document.querySelector('[name="credit-case"][value="eligible"]').checked=true;
+  showCredit();
+});
+showCredit();
+
 
 const viewer=get('viewer'), picture=get('full-diagram'), pane=viewer.querySelector('.canvas');
 let zoom=1,previous;
@@ -1023,7 +1172,7 @@ function resizeImage(factor,reset=false){
   pane.scrollTop=reset?0:cy*picture.offsetHeight-pane.clientHeight/2;
 }
 if(viewer.showModal){
-  document.querySelectorAll('.expand,.image-open').forEach(el=>el.addEventListener('click',e=>{
+  document.querySelectorAll('a.expand,a.image-open').forEach(el=>el.addEventListener('click',e=>{
     if(e.metaKey||e.shiftKey||e.ctrlKey||e.altKey)return;
     e.preventDefault();
     const parent=el.closest('figure'), img=parent.querySelector('img');

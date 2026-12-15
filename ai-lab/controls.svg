@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="29 131 734 341" role="img"><title>Agent controls for plan advice, invoice credits and payment recovery</title>
+<rect width="792" height="612" fill="white"/>
+<text x="36.00" y="149" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="9.1" font-weight="700" letter-spacing="1.14" textLength="110.135" lengthAdjust="spacingAndGlyphs">REQUEST OR EVENT</text>
+<text x="285.00" y="149" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="9.1" font-weight="700" letter-spacing="1.14" textLength="51.829" lengthAdjust="spacingAndGlyphs">CONTROL</text>
+<text x="534.00" y="149" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="9.1" font-weight="700" letter-spacing="1.14" textLength="53.349" lengthAdjust="spacingAndGlyphs">OUTCOME</text>
+<rect x="36" y="161" width="222" height="91" rx="6" fill="#EDF4FD" stroke="#B5CAE9" stroke-width="0.75"/>
+<text x="48.00" y="182" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="11.65" font-weight="700" letter-spacing="0" textLength="108.138" lengthAdjust="spacingAndGlyphs">Riley  /  Plan advice</text>
+<text x="48.00" y="201" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="141.397" lengthAdjust="spacingAndGlyphs">A dealer asks if a smaller plan</text>
+<text x="48.00" y="215" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="150.237" lengthAdjust="spacingAndGlyphs">would cost less. Riley sends the</text>
+<text x="48.00" y="229" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="161.469" lengthAdjust="spacingAndGlyphs">dealer reference and the question.</text>
+<path d="M259 206L283 206" stroke="#425D72" stroke-width="1.2"/>
+<path d="M283 206L277.41 208.91 277.41 203.09Z" fill="#425D72"/>
+<rect x="285" y="161" width="222" height="91" rx="6" fill="#EAF7F4" stroke="#A8D5CE" stroke-width="0.75"/>
+<text x="297.00" y="182" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="11.65" font-weight="700" letter-spacing="0" textLength="144.328" lengthAdjust="spacingAndGlyphs">Quinn  /  One-way handoff</text>
+<text x="297.00" y="201" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="169.113" lengthAdjust="spacingAndGlyphs">A dedicated branch compares plans</text>
+<text x="297.00" y="215" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="173.239" lengthAdjust="spacingAndGlyphs">at the same volume. I disabled agent</text>
+<text x="297.00" y="229" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="113.712" lengthAdjust="spacingAndGlyphs">transfers on this branch.</text>
+<path d="M508 206L532 206" stroke="#425D72" stroke-width="1.2"/>
+<path d="M532 206L526.41 208.91 526.41 203.09Z" fill="#425D72"/>
+<rect x="534" y="161" width="222" height="91" rx="6" fill="#F4F1FD" stroke="#CDC4E7" stroke-width="0.75"/>
+<text x="546.00" y="182" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="11.65" font-weight="700" letter-spacing="0" textLength="134.669" lengthAdjust="spacingAndGlyphs">Dealer  /  Keep or switch</text>
+<text x="546.00" y="201" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="166.743" lengthAdjust="spacingAndGlyphs">At zero pages, 5K costs $49 versus</text>
+<text x="546.00" y="215" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="154.394" lengthAdjust="spacingAndGlyphs">$199 for 25K. Quinn explains the</text>
+<text x="546.00" y="229" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="145.543" lengthAdjust="spacingAndGlyphs">difference. The dealer decides.</text>
+<rect x="36" y="266" width="222" height="91" rx="6" fill="#EDF4FD" stroke="#B5CAE9" stroke-width="0.75"/>
+<text x="48.00" y="287" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="11.65" font-weight="700" letter-spacing="0" textLength="119.134" lengthAdjust="spacingAndGlyphs">Riley  /  Invoice credit</text>
+<text x="48.00" y="306" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="165.573" lengthAdjust="spacingAndGlyphs">A dealer requests a $30 credit for a</text>
+<text x="48.00" y="320" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="159.072" lengthAdjust="spacingAndGlyphs">damaged item. Riley previews the</text>
+<text x="48.00" y="334" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="127.888" lengthAdjust="spacingAndGlyphs">effect on a $74.69 balance.</text>
+<path d="M259 311L283 311" stroke="#425D72" stroke-width="1.2"/>
+<path d="M283 311L277.41 313.91 277.41 308.09Z" fill="#425D72"/>
+<rect x="285" y="266" width="222" height="91" rx="6" fill="#EAF7F4" stroke="#A8D5CE" stroke-width="0.75"/>
+<text x="297.00" y="287" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="11.65" font-weight="700" letter-spacing="0" textLength="126.910" lengthAdjust="spacingAndGlyphs">Worker  /  Policy check</text>
+<text x="297.00" y="306" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="170.278" lengthAdjust="spacingAndGlyphs">The service checks the amount due,</text>
+<text x="297.00" y="320" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="174.413" lengthAdjust="spacingAndGlyphs">prior credits and the $100 phone limit</text>
+<text x="297.00" y="334" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="163.782" lengthAdjust="spacingAndGlyphs">per invoice. Riley asks for consent.</text>
+<path d="M508 311L532 311" stroke="#425D72" stroke-width="1.2"/>
+<path d="M532 311L526.41 313.91 526.41 308.09Z" fill="#425D72"/>
+<rect x="534" y="266" width="222" height="91" rx="6" fill="#F4F1FD" stroke="#CDC4E7" stroke-width="0.75"/>
+<text x="546.00" y="287" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="11.65" font-weight="700" letter-spacing="0" textLength="134.646" lengthAdjust="spacingAndGlyphs">Stripe  /  One credit note</text>
+<text x="546.00" y="306" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="170.304" lengthAdjust="spacingAndGlyphs">A $30 credit leaves $44.69 due. The</text>
+<text x="546.00" y="320" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="156.723" lengthAdjust="spacingAndGlyphs">same request returns the existing</text>
+<text x="546.00" y="334" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="163.218" lengthAdjust="spacingAndGlyphs">note. Exceptions go to a specialist.</text>
+<rect x="36" y="371" width="222" height="91" rx="6" fill="#EDF4FD" stroke="#B5CAE9" stroke-width="0.75"/>
+<text x="48.00" y="392" fill="#2057A3" font-family="Arial,Helvetica,sans-serif" font-size="11.65" font-weight="700" letter-spacing="0" textLength="135.960" lengthAdjust="spacingAndGlyphs">Stripe  /  Payment failure</text>
+<text x="48.00" y="411" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="147.298" lengthAdjust="spacingAndGlyphs">Stripe reports a failed payment.</text>
+<text x="48.00" y="425" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="165.542" lengthAdjust="spacingAndGlyphs">The Worker checks the event ID so</text>
+<text x="48.00" y="439" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="155.584" lengthAdjust="spacingAndGlyphs">a repeated event can be ignored.</text>
+<path d="M259 416L283 416" stroke="#425D72" stroke-width="1.2"/>
+<path d="M283 416L277.41 418.91 277.41 413.09Z" fill="#425D72"/>
+<rect x="285" y="371" width="222" height="91" rx="6" fill="#EAF7F4" stroke="#A8D5CE" stroke-width="0.75"/>
+<text x="297.00" y="392" fill="#00685F" font-family="Arial,Helvetica,sans-serif" font-size="11.65" font-weight="700" letter-spacing="0" textLength="164.460" lengthAdjust="spacingAndGlyphs">Salesforce  /  Case ownership</text>
+<text x="297.00" y="411" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="164.968" lengthAdjust="spacingAndGlyphs">The Worker looks for an open case</text>
+<text x="297.00" y="425" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="175.583" lengthAdjust="spacingAndGlyphs">for this dealer. If none exists, it opens</text>
+<text x="297.00" y="439" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="125.513" lengthAdjust="spacingAndGlyphs">one for the account owner.</text>
+<path d="M508 416L532 416" stroke="#425D72" stroke-width="1.2"/>
+<path d="M532 416L526.41 418.91 526.41 413.09Z" fill="#425D72"/>
+<rect x="534" y="371" width="222" height="91" rx="6" fill="#F4F1FD" stroke="#CDC4E7" stroke-width="0.75"/>
+<text x="546.00" y="392" fill="#573E93" font-family="Arial,Helvetica,sans-serif" font-size="11.65" font-weight="700" letter-spacing="0" textLength="156.700" lengthAdjust="spacingAndGlyphs">Worker  /  Payment recovery</text>
+<text x="546.00" y="411" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="159.067" lengthAdjust="spacingAndGlyphs">After payment, the service checks</text>
+<text x="546.00" y="425" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="154.363" lengthAdjust="spacingAndGlyphs">for other failed invoices. If it finds</text>
+<text x="546.00" y="439" fill="#233E56" font-family="Arial,Helvetica,sans-serif" font-size="10.6" font-weight="400" letter-spacing="0" textLength="120.803" lengthAdjust="spacingAndGlyphs">one, the case stays open.</text>
+</svg>
