@@ -172,3 +172,52 @@
  #live-room .live-actions{margin-top:10px}
  #live-room #live-lines{max-height:24svh}
 }
+
+#draft-box{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;margin-top:10px;font-weight:650;font-size:14px}
+#draft-box small{font-size:12px;font-weight:500;color:var(--muted)}
+#first-question{font-family:inherit;font-size:16px;line-height:1.4;grid-column:1/-1;resize:vertical;padding:10px 12px;color:var(--ink);width:100%;border:1px solid #92a5c1;border-radius:10px;background:white}
+#first-question:focus{outline:2px solid var(--a);outline-offset:2px}
+#live-room #brief p{margin:5px 0}
+#live-room #brief .fineprint{line-height:1.35;padding-top:7px}
+#live-room #live-prompts{margin-block:10px}
+@media(max-height:820px){
+ #live-room{padding:16px 20px}
+ #live-room h2{font-size:29px;margin:6px 0 9px}
+ #live-room #progress{margin-block:8px}
+ #live-room .live-actions{margin-top:9px}
+}
+@media(max-width:490px){
+ #live-room{padding:14px}
+ #live-room #live-prompts button{padding:7px 10px}
+ #live-room #brief p{font-size:13px}
+ #live-room #brief .fineprint{font-size:12px}
+ #live-room .live-actions button{font-size:13px;padding:12px 9px}
+ #live-room #progress{font-size:13px}
+}
+
+#live-cases{display:grid;gap:9px;margin-block:15px}
+#live-cases button{position:relative;display:grid;gap:5px;text-align:left;color:var(--ink);padding:14px 34px 14px 15px;border:1px solid var(--hair);border-radius:12px;background:#fff}
+#live-cases button:after{content:"›";position:absolute;right:15px;top:calc(50% - 15px);font:24px/30px system-ui;color:var(--a)}
+#live-room #live-cases button:is(:hover,:focus-visible){background:var(--pale);border-color:var(--a);filter:none;text-decoration:none}
+#live-cases strong,#opening strong{display:block;color:var(--a);font-weight:650;font-size:15px}
+#live-cases span,#opening span{font-size:14px;line-height:1.45;color:var(--muted)}
+#live-room #brief #opening{margin-top:6px}
+#live-room #brief #opening strong{margin-bottom:3px}
+#live-room #switch-case{display:block;padding:3px 0 5px;font-weight:600;font-size:13px;color:var(--a);text-decoration:underline;text-underline-offset:3px}
+#live-room #brief #allowance{color:var(--muted);font-size:13px}
+#live-room #brief:has(#live-cases:not([hidden])) .fineprint{display:none}
+#live-room #brief:has(#switch-case:not([hidden])) #allowance{margin-block:3px}
+#live-room #listen-for{color:var(--muted);font-size:13px;line-height:1.4;margin:7px 0}
+#live-room #live-prompts>div{counter-reset:step}
+#live-room #live-prompts :is(button,p){position:relative;padding-left:39px;counter-increment:step}
+#live-room #live-prompts :is(button,p):before{content:counter(step);position:absolute;left:9px;top:9px;font-size:12px;font-weight:700;width:20px;line-height:20px;border-radius:50%;text-align:center;color:var(--a);background:#fff}
+#live-room #live-prompts p{border-left:0;border-radius:9px}
+#live-room #live-prompts button[aria-pressed=true]:before{background:white;color:var(--a)}
+@media(max-width:520px),(max-height:820px){
+ #live-room #live-cases{gap:7px;margin-block:9px}
+ #live-cases button{padding:10px 29px 10px 11px;gap:3px}
+ #live-cases span,#opening span,#live-room #listen-for{font-size:13px;line-height:1.35}
+ #live-room #live-prompts :is(button,p):before{top:6px}
+ #live-room #brief #allowance,#live-room #brief .fineprint{font-size:12px}
+ #live-room #first-question{padding:7px 9px}
+}

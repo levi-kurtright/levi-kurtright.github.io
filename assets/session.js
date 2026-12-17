@@ -34,43 +34,168 @@ function checkScript(){
  pending.catch(()=>{if(checks===pending)checks=null});
  return pending
 }
-const ideas={
- quinn:[
-  'I have $25,000 for sit-stand desks. Would 49 or 50 cost less?',
-  'How much would installation add for 50 sit-stand desks?',
-  'Would an extra 6% off 50 desks need approval?'
- ],
- riley:[
-  'My invoice is higher than my quote. What changed?',
-  'Was the difference caused by tax, shipping or a missing discount?',
-  'What would a $30 damage credit do to my balance?'
- ]
+const cases={
+ "quinn": {
+  "office": {
+   "title": "Furnish a new office",
+   "brief": "Your team needs 12 sit-stand desks and 12 ergonomic chairs. Price the order, add installation and negotiate.",
+   "steps": [
+    "I need 12 sit-stand desks and 12 ergonomic chairs. What volume discount do I get?",
+    "Add delivery and installation for all 12 desks. What’s the new total?",
+    "Can you take an extra 10% off? Who would need to approve that?"
+   ],
+   "expect": "Listen for the volume tier, installation cost and the difference between an estimate and approval."
+  },
+  "budget": {
+   "title": "Meet a $25,000 budget",
+   "brief": "You need at least 49 sit-stand desks. Find out whether buying one more can lower the total.",
+   "steps": [
+    "I have $25,000 for 49 sit-stand desks. Am I over budget?",
+    "Compare 49 with 50 desks. Why does the total change?",
+    "If I choose 50, how much budget is left?"
+   ],
+   "expect": "Listen for the price break at 50 and the exact amount left in your budget."
+  },
+  "tradeoff": {
+   "title": "Compare two desk options",
+   "brief": "You have $12,000 for 20 desks. Compare sit-stand and standard desks, then check whether chairs fit.",
+   "steps": [
+    "Can I get 20 sit-stand desks for $12,000?",
+    "Compare that with 20 standard desks. How much would I save?",
+    "Add an ergonomic chair to each standard desk. Are we still under budget?"
+   ],
+   "expect": "Check that Quinn keeps the quantity fixed and reprices the whole order."
+  }
+ },
+ "riley": {
+  "invoice": {
+   "title": "Investigate a higher invoice",
+   "brief": "The bill for 50 desks came in above the accepted quote. Trace the difference before you pay.",
+   "steps": [
+    "Why is my sample invoice higher than my quote?",
+    "Was the difference in the discount, tax or delivery?",
+    "How much should I dispute, and what should I ask billing to review?"
+   ],
+   "expect": "Listen for a comparison of both totals and the exact cause of the discrepancy."
+  },
+  "credit": {
+   "title": "Check a damage credit",
+   "brief": "An item arrived damaged. Check a prior credit and preview what a new request would do to your balance.",
+   "steps": [
+    "Has a $25 credit already been applied on this damage claim?",
+    "What would my balance be with a new $30 credit?",
+    "Could I request $90 instead? Why or why not?"
+   ],
+   "expect": "Listen for the duplicate check, a hypothetical balance and the reason a larger request stops."
+  },
+  "print": {
+   "title": "Choose a print plan",
+   "brief": "Your office prints 9,466 pages a month. Compare both plans, then see what happens in a busy month.",
+   "steps": [
+    "Which plan costs less at 9,466 pages a month?",
+    "What if we print 20,000 pages next month?",
+    "At 20,000 pages, how much would the cheaper plan save?"
+   ],
+   "expect": "Listen for how overage charges change the recommendation as usage grows."
+  },
+  "usage": {
+   "title": "Explain an AI usage bill",
+   "brief": "Your team used 20 million input tokens and 5 million output tokens. Check how the monthly minimum affects the bill.",
+   "steps": [
+    "Estimate my bill for 20 million input and 5 million output tokens.",
+    "How does the monthly minimum affect the total?",
+    "What if usage rises to 30 million input and 10 million output tokens?"
+   ],
+   "expect": "Listen for a clear distinction between usage charges and the minimum commitment."
+  }
+ }
 };
 const prompts=node('section',''),hint=node('h3',''),choices=node('div','');
 prompts.id='live-prompts';hint.id='prompt-title';
 prompts.setAttribute('aria-labelledby',hint.id);
 prompts.append(hint,choices);$('proof').before(prompts);
+const composer=node('label',''),draft=node('textarea',''),count=node('small','');
+composer.id='draft-box';draft.id='first-question';draft.maxLength=240;draft.rows=2;
+draft.placeholder='Type your own question or choose an example above…';
+draft.setAttribute('aria-label','Your first question');
+composer.append(node('span','Your question'),count,draft);composer.hidden=true;
+prompts.after(composer);
+const selector=node('section',''),back=node('button','Change scenario'),guide=node('p','');
+selector.id='live-cases';back.id='switch-case';back.type='button';guide.id='listen-for';
+$('opening').after(selector,back);
+prompts.after(guide);
+function pickCase(s){
+ if(!current(s)||s.started)return;
+ const previous=s.scenario;
+ s.scenario=null;s.draft='';draft.value='';choices.replaceChildren();
+ $('opening').textContent='Choose a scenario. You’ll get three sample questions, or you can ask your own.'+(s.key==='quinn'?' Estimates only. This demo cannot issue or email a formal quote.':'');
+ composer.hidden=prompts.hidden=begin.hidden=back.hidden=guide.hidden=true;
+ selector.hidden=false;selector.replaceChildren();
+ for(const [key,example] of Object.entries(cases[s.key])){
+  const option=node('button','');
+  option.type='button';option.dataset.scenario=key;
+  option.append(node('strong',example.title),node('span',example.brief));
+  option.onclick=()=>{
+   if(!current(s)||s.started)return;
+   s.scenario=key;s.draft=s.drafts[key]||'';
+   selector.hidden=true;back.hidden=false;
+   $('opening').replaceChildren(node('strong',example.title),node('span',example.brief));
+   guide.textContent=example.expect+(s.key==='quinn'?' This is a sample estimate. No formal quote is sent.':'');guide.hidden=false;
+   suggest(s);begin.hidden=false;begin.disabled=!s.site;
+   notice.textContent=s.site?readyCopy(s):'Checking availability…';
+   room.scrollTop=0;back.focus({preventScroll:true})
+  };
+  selector.append(option)
+ }
+ if(s.site)notice.textContent=readyCopy(s);
+ room.scrollTop=0;
+ if(previous)selector.querySelector('[data-scenario="'+previous+'"]')?.focus({preventScroll:true})
+}
+function readyCopy(s){
+ if(!s.scenario)return 'Explore the scenarios before starting the timer.';
+ return s.voice?'Speak one step at a time after connecting.':'Draft without a timer. Connect, then press Send.'
+}
+back.onclick=()=>{
+ const s=session;
+ if(!s||s.started||s.done)return;
+ if(!s.voice)s.drafts[s.scenario]=draft.value;
+ pickCase(s)
+};
+
+function markSelection(value){
+ for(const b of choices.querySelectorAll('button'))b.setAttribute('aria-pressed',String(value===b.textContent))
+}
+draft.oninput=()=>{
+ if(!session||session.started||session.done)return;
+ session.draft=draft.value;count.textContent=draft.value.length+' / 240';
+ markSelection(draft.value)
+};
+q.oninput=()=>markSelection(q.value);
 function suggest(s){
- const voice=s.voice;
+ const voice=s.voice,example=cases[s.key][s.scenario];
  prompts.hidden=false;
- hint.textContent=voice?'Try saying':'Try asking';
+ hint.textContent=s.ready?example.title:(voice?'Say one at a time':'Choose a question or write your own');
  choices.replaceChildren();
- for(const prompt of ideas[s.key]){
+ for(const prompt of example.steps){
   const choice=node(voice?'p':'button',prompt);
   if(!voice){
    choice.type='button';choice.setAttribute('aria-pressed',String(s.draft===prompt));
    choice.onclick=()=>{
     if(!current(s)||s.started&&!s.ready||!s.left)return;
-    if(s.ready&&q.value.trim()&&q.value!==s.draft){q.focus();notice.textContent='Clear your draft to choose another question.';return}
-    s.draft=s.draft===prompt?'':prompt;
-    for(const b of choices.children)b.setAttribute('aria-pressed',String(b.textContent===s.draft));
-    if(s.ready){q.value=s.draft;q.focus()}
-    else if(s.site)notice.textContent=s.draft?'Question selected. Edit it before sending once connected.':'Ready to connect. Choose a question or write your own.'
+    const field=s.ready?q:draft;
+    if(field.value.trim()&&!example.steps.includes(field.value)){
+     field.focus();notice.textContent='Clear your draft to choose an example.';return
+    }
+    s.draft=field.value===prompt?'':prompt;field.value=s.draft;markSelection(s.draft);
+    count.textContent=field.value.length+' / 240';
+    if(s.ready){q.focus();notice.textContent=s.left+' messages left · '+s.idle+' seconds between replies'}
+    else if(s.site)notice.textContent='Your draft stays here until you press Send.'
    }
   }
   choices.append(choice)
  }
- if(!voice)choices.append(node('small','Choose a question to fill the chat box, then edit or send it.'))
+ composer.hidden=voice||!!s.ready;
+ if(!composer.hidden){draft.value=s.draft||'';count.textContent=draft.value.length+' / 240'}
 }
 function retryCheck(s,message){
  if(!current(s)||s.connecting)return;
@@ -104,13 +229,13 @@ function finish(s,message){
  s.stream?.getTracks().forEach(t=>t.stop());s.mic?.disconnect();s.worklet?.disconnect();
  clearAudio(s);s.ctx?.close().catch(()=>{});
  try{s.socket?.close(1000,'Ended')}catch{}
- dropWidget(s);prompts.hidden=true;form.hidden=begin.hidden=true;stop.textContent='Back to guided chat';
+ dropWidget(s);prompts.hidden=composer.hidden=selector.hidden=back.hidden=guide.hidden=true;form.hidden=begin.hidden=true;stop.textContent='Back to guided chat';
  $('clock').textContent=s.ready?'Ended':'';
  notice.textContent=message;stop.focus({preventScroll:true})
 }
 function leave(){
  if(session)finish(session,'');
- room.close();lines.replaceChildren();$('figures').replaceChildren();q.value='';
+ room.close();draft.value='';lines.replaceChildren();$('figures').replaceChildren();q.value='';
  session=null
 }
 function audioOut(s,chunk){
@@ -152,7 +277,7 @@ function result(data){
 function handle(s,data){
  if(!current(s))return;
  if(data.type==='ready'&&!s.ready){
-  s.ready=true;window.portfolioEvent?.('agent',s.key,s.mode);clearTimeout(s.timeout);$('brief').hidden=true;lines.hidden=false;suggest(s);room.scrollTop=0;
+  s.ready=true;s.idle=data.idle===45?45:15;window.portfolioEvent?.('agent',s.key,s.mode);clearTimeout(s.timeout);$('brief').hidden=true;lines.hidden=false;suggest(s);room.scrollTop=0;
   const until=Date.now()+Math.min(90,data.seconds)*1000;
   const clock=()=>{
    const secs=Math.max(0,Math.ceil((until-Date.now())/1000));
@@ -165,19 +290,19 @@ function handle(s,data){
   if(s.voice){
    s.mic.connect(s.worklet);s.worklet.connect(s.ctx.destination);
    notice.textContent='Microphone on · Speak when ready.'
-  }else{form.hidden=false;q.value=s.draft||'';q.focus({preventScroll:true});notice.textContent='8 messages left · Ends after 15 seconds of inactivity.'}
+  }else{form.hidden=false;q.value=s.draft||'';if(!matchMedia('(pointer: coarse)').matches)q.focus({preventScroll:true});notice.textContent='8 messages left · '+s.idle+' seconds between replies'}
  }else if(data.type==='line'){
   const p=node('p',''),you=data.who==='you';p.className=you?'mine':'theirs';
   p.append(node('strong',you?'You':s.who),node('span',data.text));
   lines.append(p);lines.scrollTop=lines.scrollHeight;
   if(!s.voice){
    if(you){s.left=data.left;prompts.hidden=true;notice.textContent=s.who+' is responding…'}
-   else if(s.left>0){prompts.hidden=false;q.disabled=$('send-text').disabled=false;notice.textContent=s.left+' message'+(s.left===1?'':'s')+' left · 15-second idle limit';q.focus()}
+   else if(s.left>0){prompts.hidden=false;q.disabled=$('send-text').disabled=false;notice.textContent=s.left+' message'+(s.left===1?'':'s')+' left · '+s.idle+' seconds between replies';if(!matchMedia('(pointer: coarse)').matches)q.focus()}
   }
  }else if(data.type==='audio'&&s.voice)audioOut(s,data.audio);
  else if(data.type==='clear'&&s.voice)clearAudio(s);
  else if(data.type==='figures')result(data.data);
- else if(data.type==='end')finish(s,({limit:'Session limit reached. Continue in guided chat.',idle:'Session ended after 15 seconds of inactivity.',complete:'Session complete.',paused:'Live access is paused.'})[data.why]||failure)
+ else if(data.type==='end')finish(s,({limit:'Session limit reached. Continue in guided chat.',idle:'Session ended after '+s.idle+' seconds of inactivity.',complete:'Session complete.',paused:'Live access is paused.'})[data.why]||failure)
 }
 async function request(s,token){
  if(!current(s)||s.connecting)return;
@@ -186,7 +311,7 @@ async function request(s,token){
  clearTimeout(s.timeout);s.timeout=setTimeout(()=>finish(s,failure),24000);
  try{
   const r=await fetch(api+'/ticket',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',signal:s.abort.signal,
-   body:JSON.stringify({key:s.key,mode:s.mode,device:device(),token})});
+   body:JSON.stringify({key:s.key,mode:s.mode,device:device(),token,scenario:s.scenario})});
   const {ticket,error}=await r.json();
   if(!current(s))return;
   dropWidget(s);
@@ -199,11 +324,12 @@ async function request(s,token){
 begin.onclick=async()=>{
  let s=session;
  if(s?.done&&!begin.hidden){
-  s=session={mode:s.mode,key:s.key,who:s.who,voice:s.voice,site:s.site,draft:s.draft,left:8,abort:new AbortController(),outputs:new Set(),next:0}
+  s=session={mode:s.mode,key:s.key,who:s.who,voice:s.voice,site:s.site,draft:s.draft,scenario:s.scenario,drafts:s.drafts,left:8,abort:new AbortController(),outputs:new Set(),next:0}
  }
- if(!s||!current(s)||s.started||!s.site)return;
- prompts.hidden=true;
- s.started=true;begin.hidden=true;stop.textContent='Cancel';
+ if(!s||!current(s)||s.started||!s.site||!s.scenario)return;
+ prompts.hidden=composer.hidden=true;
+ if(!s.voice)s.draft=draft.value;
+ s.started=true;room.scrollTop=0;begin.hidden=back.hidden=guide.hidden=true;stop.textContent='Cancel';
  notice.textContent=s.voice?'Allow microphone access to speak.':'Checking your browser…';
  s.timeout=setTimeout(()=>retryCheck(s,'Microphone access timed out. Check your browser permissions or try chat.'),45000);
  try{
@@ -226,24 +352,22 @@ begin.onclick=async()=>{
 form.onsubmit=e=>{
  e.preventDefault();const s=session,text=q.value.trim();
  if(!s||!current(s)||!s.ready||s.voice||q.disabled||!s.left||!text||s.socket.readyState!==1)return;
- s.draft='';prompts.hidden=true;for(const b of choices.querySelectorAll('button'))b.setAttribute('aria-pressed','false');
+ s.draft='';draft.value='';prompts.hidden=true;for(const b of choices.querySelectorAll('button'))b.setAttribute('aria-pressed','false');
  q.disabled=$('send-text').disabled=true;q.value='';notice.textContent='Sending…';
  s.socket.send(JSON.stringify({type:'ask',text}))
 };
 async function show(mode){
  if(room.open)return;
  const key=activeAgent(),who=key==='quinn'?'Quinn':'Riley',voice=mode==='voice';
- const s=session={key,mode,who,voice,left:8,abort:new AbortController(),outputs:new Set(),next:0};
+ const s=session={key,mode,who,voice,drafts:{},left:8,abort:new AbortController(),outputs:new Set(),next:0};
  $('live-title').textContent=(voice?'Talk to ':'Chat with ')+who;
  $('live-kind').textContent=voice?'Live voice · AI':'Live chat · AI';
  $('clock').textContent='1:30 max';
- $('opening').textContent=key==='quinn'?'Plan an office purchase with Quinn. Start with a $25,000 budget.':'Investigate a sample invoice with Riley. The total is higher than the quote.';
- suggest(s);
- $('allowance').textContent=(voice?'One voice session per day. Starting requests your microphone.':'Up to 8 messages per chat and two chats per day.')+' Ends after 15 seconds of inactivity.';
+ $('allowance').textContent=voice?'One call per day. Starting requests your microphone. Ends after 15 seconds of inactivity.':'Two chats per day, up to 8 questions each. Once connected, you have up to 45 seconds between replies.';
  $('brief').hidden=false;lines.hidden=form.hidden=$('calculation').hidden=true;$('calculation').open=false;
  q.disabled=$('send-text').disabled=begin.hidden=false;begin.disabled=true;
  begin.textContent=voice?'Start live voice':'Start live chat';stop.textContent='Back to guided chat';
- notice.textContent='Checking availability…';room.showModal();
+ pickCase(s);notice.textContent='Checking availability…';room.showModal();room.scrollTop=0;
  if(location.origin!==origin){
   finish(s,'');const a=node('a','Open the live demo at www.levikurtright.com ↗');
   a.href=origin+'/demos/agents/?with='+key;notice.append(a);return
@@ -256,7 +380,7 @@ async function show(mode){
   clearTimeout(s.timeout);
   if(!r.ok||!state.active||!state.site)return finish(s,failure);
   if(state.busy||!state[mode])return finish(s,state.busy?'An agent is in use. The guided sample is available now.':'This live demo has reached its limit. Please use guided chat.');
-  s.site=state.site;begin.disabled=false;notice.textContent=s.draft?'Question selected. Edit it before sending once connected.':'Ready. The timer starts when you connect.'
+  s.site=state.site;begin.disabled=!s.scenario;notice.textContent=readyCopy(s)
  }catch{finish(s,failure)}
 }
 for(const b of document.querySelectorAll('[data-session]'))b.onclick=()=>show(b.dataset.session);
