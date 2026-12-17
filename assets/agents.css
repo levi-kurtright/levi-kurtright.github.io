@@ -221,3 +221,12 @@
  #live-room #brief #allowance,#live-room #brief .fineprint{font-size:12px}
  #live-room #first-question{padding:7px 9px}
 }
+
+#demo-receipt{border:1px solid var(--hair);background:#f6faff;border-radius:12px;margin:14px 0;padding:15px;color:var(--ink)}
+#demo-receipt h3{font:650 16px/1.3 system-ui;margin:0 0 7px}
+#demo-receipt p,#demo-receipt small{font-size:13px;line-height:1.45;color:var(--muted);margin:6px 0}
+#demo-receipt form{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 0}
+#demo-receipt form small{flex-basis:100%;margin:0}
+#demo-receipt input,#demo-receipt button{line-height:1.4;font-size:15px;border:1px solid #95aaca;padding:10px;border-radius:8px;max-width:100%}
+#demo-receipt input{flex:1 1 175px;min-width:0;font-size:16px;color:var(--ink);background:white}
+#demo-receipt button{background:var(--a);color:#fff;border-color:var(--a);font-weight:600;flex:1 0 auto}

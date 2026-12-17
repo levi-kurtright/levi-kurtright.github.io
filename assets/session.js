@@ -128,7 +128,7 @@ function pickCase(s){
  if(!current(s)||s.started)return;
  const previous=s.scenario;
  s.scenario=null;s.draft='';draft.value='';choices.replaceChildren();
- $('opening').textContent='Choose a scenario. You’ll get three sample questions, or you can ask your own.'+(s.key==='quinn'?' Estimates only. This demo cannot issue or email a formal quote.':'');
+ $('opening').textContent='Choose a scenario. You’ll get three sample questions, or you can ask your own.'+(s.key==='quinn'?' Ask for an estimate. After the session, you can request a copy by email.':'');
  composer.hidden=prompts.hidden=begin.hidden=back.hidden=guide.hidden=true;
  selector.hidden=false;selector.replaceChildren();
  for(const [key,example] of Object.entries(cases[s.key])){
@@ -140,7 +140,7 @@ function pickCase(s){
    s.scenario=key;s.draft=s.drafts[key]||'';
    selector.hidden=true;back.hidden=false;
    $('opening').replaceChildren(node('strong',example.title),node('span',example.brief));
-   guide.textContent=example.expect+(s.key==='quinn'?' This is a sample estimate. No formal quote is sent.':'');guide.hidden=false;
+   guide.textContent=example.expect+(s.key==='quinn'?' For a copy, choose End session after pricing. Enter your email only in the form that follows.':'');guide.hidden=false;
    suggest(s);begin.hidden=false;begin.disabled=!s.site;
    notice.textContent=s.site?readyCopy(s):'Checking availability…';
    room.scrollTop=0;back.focus({preventScroll:true})
@@ -223,6 +223,63 @@ function dropWidget(s){
  if(s.widget!=null){try{window.turnstile.remove(s.widget)}catch{}s.widget=null}
  $('proof').replaceChildren()
 }
+// A visitor can request the last price returned by the trusted sample tool.
+// Contact information stays outside the agent conversation, URLs and analytics.
+const takeaway=node('section','');
+takeaway.id='demo-receipt';takeaway.hidden=true;
+form.after(takeaway);
+function resetReceipt(){
+ takeaway.hidden=true;takeaway.replaceChildren()
+}
+function offerReceipt(s){
+ resetReceipt();
+ if(!s.ready||!s.receipt||s.key!=='quinn'||!s.snapshot)return;
+ const d=s.snapshot;
+ const title=node('h3','Keep this sample estimate');
+ const text=node('p',d.units+' '+d.desk+(d.units===1?' desk':' desks')+(d.chairs?(d.units===1?' with chair':' with chairs'):'')+(d.installation?' and installation':'')+' · '+price.format(d.total_usd)+' before tax');
+ const note=node('p','Request a code, then enter it here to receive this sample. Cloudflare and Resend process your email address separately from the chat. No mailing list, order or formal quote.');
+ const box=node('form','');box.autocomplete='off';
+ const field=node('input',''),button=node('button','Email me a code'),status=node('small','Use your own address. Leave this window open.');
+ field.type='email';field.required=true;field.maxLength=254;field.placeholder='Your email address';field.setAttribute('aria-label','Email for the sample estimate');
+ field.spellcheck=false;field.autocomplete='off';button.type='submit';
+ status.setAttribute('role','status');
+ box.append(field,button,status);takeaway.append(title,text,note,box);takeaway.hidden=false;
+ requestAnimationFrame(()=>{if(!takeaway.hidden)takeaway.scrollIntoView({block:'nearest'})});
+ let address='',locked=false;
+ box.onsubmit=async event=>{
+  event.preventDefault();
+  if(locked||session!==s||!s.done||!s.receipt||!box.reportValidity())return;
+  const verify=!!address;
+  const value=field.value.trim();if(!value)return;
+  locked=button.disabled=field.disabled=true;
+  status.textContent=verify?'Verifying…':'Requesting a code…';
+  const ctrl=s.mailController=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
+  try{
+   const body={token:s.receipt,address:address||value,action:verify?'send_verified_sample':'request_sample_code',consent:true};
+   if(verify)body.code=value;
+   const r=await fetch(api+'/ticket',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+   const reply=await r.json();
+   if(session!==s||ctrl!==s.mailController)return;
+   if(verify&&reply.reason==='code'){
+    field.value='';locked=button.disabled=field.disabled=false;
+    status.textContent='That code didn’t match. Check your email and try again.';field.focus();return
+   }
+   if(!r.ok||!reply.ok||reply.stage!==(verify?'accepted':'pending'))throw Error();
+   field.value='';
+   if(verify){
+    s.receipt=null;address='';note.setAttribute('role','status');note.textContent='The mail provider accepted your sample. Check your inbox or spam folder.';box.remove();return
+   }
+   address=value;field.type='text';field.inputMode='numeric';field.autocomplete='one-time-code';field.pattern='[0-9]{8}';field.maxLength=8;
+   field.placeholder='8-digit code';field.setAttribute('aria-label','Email verification code');
+   button.textContent='Verify and send sample';status.textContent='Enter the code from your email within 10 minutes.';
+   locked=button.disabled=field.disabled=false;field.focus()
+  }catch{
+   if(session!==s)return;
+   address='';s.receipt=null;box.remove();note.setAttribute('role','status');note.textContent='We couldn’t confirm the email request. You can still view the sample calculation here.'
+  }finally{clearTimeout(timer)}
+ }
+}
+
 function finish(s,message){
  if(!current(s))return;
  s.done=true;clearTimeout(s.timeout);clearInterval(s.interval);s.abort.abort();
@@ -231,11 +288,11 @@ function finish(s,message){
  try{s.socket?.close(1000,'Ended')}catch{}
  dropWidget(s);prompts.hidden=composer.hidden=selector.hidden=back.hidden=guide.hidden=true;form.hidden=begin.hidden=true;stop.textContent='Back to guided chat';
  $('clock').textContent=s.ready?'Ended':'';
- notice.textContent=message;stop.focus({preventScroll:true})
+ notice.textContent=message;offerReceipt(s);stop.focus({preventScroll:true})
 }
 function leave(){
  if(session)finish(session,'');
- room.close();draft.value='';lines.replaceChildren();$('figures').replaceChildren();q.value='';
+ session?.mailController?.abort();resetReceipt();room.close();draft.value='';lines.replaceChildren();$('figures').replaceChildren();q.value='';
  session=null
 }
 function audioOut(s,chunk){
@@ -301,7 +358,13 @@ function handle(s,data){
   }
  }else if(data.type==='audio'&&s.voice)audioOut(s,data.audio);
  else if(data.type==='clear'&&s.voice)clearAudio(s);
- else if(data.type==='figures')result(data.data);
+ else if(data.type==='figures'){
+  result(data.data);
+  s.receipt=null;s.snapshot=null;
+  if(s.key==='quinn'&&data.receipt&&data.data?.estimate_only===true){
+   s.receipt=data.receipt;s.snapshot=data.data
+  }
+ }
  else if(data.type==='end')finish(s,({limit:'Session limit reached. Continue in guided chat.',idle:'Session ended after '+s.idle+' seconds of inactivity.',complete:'Session complete.',paused:'Live access is paused.'})[data.why]||failure)
 }
 async function request(s,token){
