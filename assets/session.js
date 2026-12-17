@@ -6,16 +6,80 @@ const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;r
 const activeAgent=()=>document.querySelector('[data-agent][aria-pressed=true]').dataset.agent;
 const price=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const failure='Live access is unavailable right now. Continue in guided chat.';
-let session,checks;
+let session,checks,checkNumber=0;
 const current=s=>session===s&&!s.done;
-const checkScript=()=>checks??=new Promise((resolve,reject)=>{
- if(window.turnstile){resolve();return}
+// Turnstile loads asynchronously. Its explicit onload hook signals render readiness.
+function checkScript(){
+ if(typeof window.turnstile?.render==='function')return Promise.resolve();
+ if(checks)return checks;
  const script=document.createElement('script');
- script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
- script.onload=()=>window.turnstile?.ready(resolve);
- script.onerror=()=>{checks=null;reject(Error())};
- document.head.append(script)
-});
+ const callback='lkTurnstileLoaded'+(++checkNumber);
+ const pending=new Promise((resolve,reject)=>{
+  let done=false;
+  function settle(ok){
+   if(done)return;
+   done=true;clearTimeout(timer);
+   delete window[callback];script.onerror=null;
+   if(ok)resolve();
+   else{script.remove();reject(Error('Verification script unavailable'))}
+  }
+  const timer=setTimeout(()=>settle(false),12000);
+  window[callback]=()=>settle(typeof window.turnstile?.render==='function');
+  script.async=true;
+  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload='+callback;
+  script.onerror=()=>settle(false);
+  document.head.append(script)
+ });
+ checks=pending;
+ pending.catch(()=>{if(checks===pending)checks=null});
+ return pending
+}
+const ideas={
+ quinn:[
+  'I have $25,000 for sit-stand desks. Would 49 or 50 cost less?',
+  'How much would installation add for 50 sit-stand desks?',
+  'Would an extra 6% off 50 desks need approval?'
+ ],
+ riley:[
+  'My invoice is higher than my quote. What changed?',
+  'Was the difference caused by tax, shipping or a missing discount?',
+  'What would a $30 damage credit do to my balance?'
+ ]
+};
+const prompts=node('section',''),hint=node('h3',''),choices=node('div','');
+prompts.id='live-prompts';hint.id='prompt-title';
+prompts.setAttribute('aria-labelledby',hint.id);
+prompts.append(hint,choices);$('proof').before(prompts);
+function suggest(s){
+ const voice=s.voice;
+ prompts.hidden=false;
+ hint.textContent=voice?'Try saying':'Try asking';
+ choices.replaceChildren();
+ for(const prompt of ideas[s.key]){
+  const choice=node(voice?'p':'button',prompt);
+  if(!voice){
+   choice.type='button';choice.setAttribute('aria-pressed',String(s.draft===prompt));
+   choice.onclick=()=>{
+    if(!current(s)||s.started&&!s.ready||!s.left)return;
+    if(s.ready&&q.value.trim()&&q.value!==s.draft){q.focus();notice.textContent='Clear your draft to choose another question.';return}
+    s.draft=s.draft===prompt?'':prompt;
+    for(const b of choices.children)b.setAttribute('aria-pressed',String(b.textContent===s.draft));
+    if(s.ready){q.value=s.draft;q.focus()}
+    else if(s.site)notice.textContent=s.draft?'Question selected. Edit it before sending once connected.':'Ready to connect. Choose a question or write your own.'
+   }
+  }
+  choices.append(choice)
+ }
+ if(!voice)choices.append(node('small','Choose a question to fill the chat box, then edit or send it.'))
+}
+function retryCheck(s,message){
+ if(!current(s)||s.connecting)return;
+ finish(s,message);
+ begin.hidden=false;begin.disabled=false;
+ begin.textContent='Retry verification';
+ begin.focus({preventScroll:true})
+}
+
 function device(){
  const key='summit-demo-device';
  let id=crypto.randomUUID();
@@ -40,7 +104,7 @@ function finish(s,message){
  s.stream?.getTracks().forEach(t=>t.stop());s.mic?.disconnect();s.worklet?.disconnect();
  clearAudio(s);s.ctx?.close().catch(()=>{});
  try{s.socket?.close(1000,'Ended')}catch{}
- dropWidget(s);form.hidden=begin.hidden=true;stop.textContent='Back to guided chat';
+ dropWidget(s);prompts.hidden=true;form.hidden=begin.hidden=true;stop.textContent='Back to guided chat';
  $('clock').textContent=s.ready?'Ended':'';
  notice.textContent=message;stop.focus({preventScroll:true})
 }
@@ -88,7 +152,7 @@ function result(data){
 function handle(s,data){
  if(!current(s))return;
  if(data.type==='ready'&&!s.ready){
-  s.ready=true;window.portfolioEvent?.('agent',s.key,s.mode);clearTimeout(s.timeout);$('brief').hidden=true;lines.hidden=false;
+  s.ready=true;window.portfolioEvent?.('agent',s.key,s.mode);clearTimeout(s.timeout);$('brief').hidden=true;lines.hidden=false;suggest(s);room.scrollTop=0;
   const until=Date.now()+Math.min(90,data.seconds)*1000;
   const clock=()=>{
    const secs=Math.max(0,Math.ceil((until-Date.now())/1000));
@@ -97,17 +161,18 @@ function handle(s,data){
   };
   s.interval=setInterval(clock,250);clock();
   if(!current(s))return;
+  stop.textContent='End session';
   if(s.voice){
    s.mic.connect(s.worklet);s.worklet.connect(s.ctx.destination);
    notice.textContent='Microphone on · Speak when ready.'
-  }else{form.hidden=false;q.focus();notice.textContent='8 messages left · Ends after 15 seconds of inactivity.'}
+  }else{form.hidden=false;q.value=s.draft||'';q.focus({preventScroll:true});notice.textContent='8 messages left · Ends after 15 seconds of inactivity.'}
  }else if(data.type==='line'){
   const p=node('p',''),you=data.who==='you';p.className=you?'mine':'theirs';
   p.append(node('strong',you?'You':s.who),node('span',data.text));
   lines.append(p);lines.scrollTop=lines.scrollHeight;
   if(!s.voice){
-   if(you){s.left=data.left;notice.textContent=s.who+' is responding…'}
-   else if(s.left>0){q.disabled=$('send-text').disabled=false;notice.textContent=s.left+' message'+(s.left===1?'':'s')+' left · 15-second idle limit';q.focus()}
+   if(you){s.left=data.left;prompts.hidden=true;notice.textContent=s.who+' is responding…'}
+   else if(s.left>0){prompts.hidden=false;q.disabled=$('send-text').disabled=false;notice.textContent=s.left+' message'+(s.left===1?'':'s')+' left · 15-second idle limit';q.focus()}
   }
  }else if(data.type==='audio'&&s.voice)audioOut(s,data.audio);
  else if(data.type==='clear'&&s.voice)clearAudio(s);
@@ -116,6 +181,7 @@ function handle(s,data){
 }
 async function request(s,token){
  if(!current(s)||s.connecting)return;
+ if(!token)return retryCheck(s,'No verification result. Please retry.');
  s.connecting=true;notice.textContent='Connecting to '+s.who+'…';
  clearTimeout(s.timeout);s.timeout=setTimeout(()=>finish(s,failure),24000);
  try{
@@ -131,24 +197,36 @@ async function request(s,token){
  }catch{finish(s,failure)}
 }
 begin.onclick=async()=>{
- const s=session;if(!s||!current(s)||s.started||!s.site)return;
+ let s=session;
+ if(s?.done&&!begin.hidden){
+  s=session={mode:s.mode,key:s.key,who:s.who,voice:s.voice,site:s.site,draft:s.draft,left:8,abort:new AbortController(),outputs:new Set(),next:0}
+ }
+ if(!s||!current(s)||s.started||!s.site)return;
+ prompts.hidden=true;
  s.started=true;begin.hidden=true;stop.textContent='Cancel';
  notice.textContent=s.voice?'Allow microphone access to speak.':'Checking your browser…';
- s.timeout=setTimeout(()=>finish(s,'Setup timed out. Please use guided chat.'),60000);
+ s.timeout=setTimeout(()=>retryCheck(s,'Microphone access timed out. Check your browser permissions or try chat.'),45000);
  try{
   if(s.voice)await microphone(s);
   if(!current(s))return;
-  notice.textContent='Checking your browser…';await checkScript();
+  clearTimeout(s.timeout);
+  notice.textContent='Checking your browser…';
+  try{await checkScript()}catch{return retryCheck(s,'The Cloudflare check could not load. Check your connection or allow challenges.cloudflare.com, then retry.')}
   if(!current(s))return;
-  s.widget=window.turnstile.render($('proof'),{sitekey:s.site,action:'start_'+s.mode,theme:'light',size:'flexible',retry:'never',callback:t=>request(s,t),
-   'error-callback':()=>{finish(s,'Browser verification failed. Please use guided chat.');return true},
-   'expired-callback':()=>finish(s,'Verification expired. Please start again.')});
-  if(current(s))stop.textContent='End session'
- }catch{finish(s,s.voice&&!s.stream?'Microphone unavailable. Try live chat instead.':failure)}
+  s.timeout=setTimeout(()=>retryCheck(s,'Browser verification timed out. Retry here or return to guided chat.'),60000);
+  const widget=window.turnstile.render($('proof'),{sitekey:s.site,action:'start_'+s.mode,theme:'light',size:'flexible',retry:'never',callback:t=>request(s,t),
+   'before-interactive-callback':()=>{if(current(s)&&!s.connecting)notice.textContent='Complete the Cloudflare check to continue.'},
+   'timeout-callback':()=>retryCheck(s,'The browser check expired. Please retry.'),
+   'error-callback':()=>{retryCheck(s,'Browser verification failed. Please retry or use guided chat.');return true},
+   'expired-callback':()=>retryCheck(s,'Verification expired. Please retry.')});
+  if(current(s)){s.widget=widget;stop.textContent='Cancel'}
+  else if(widget!=null)window.turnstile.remove(widget)
+ }catch{if(s.voice&&!s.stream)finish(s,'Microphone unavailable. Try live chat instead.');else retryCheck(s,'Unable to display the browser check. Please retry.')}
 };
 form.onsubmit=e=>{
  e.preventDefault();const s=session,text=q.value.trim();
  if(!s||!current(s)||!s.ready||s.voice||q.disabled||!s.left||!text||s.socket.readyState!==1)return;
+ s.draft='';prompts.hidden=true;for(const b of choices.querySelectorAll('button'))b.setAttribute('aria-pressed','false');
  q.disabled=$('send-text').disabled=true;q.value='';notice.textContent='Sending…';
  s.socket.send(JSON.stringify({type:'ask',text}))
 };
@@ -159,7 +237,8 @@ async function show(mode){
  $('live-title').textContent=(voice?'Talk to ':'Chat with ')+who;
  $('live-kind').textContent=voice?'Live voice · AI':'Live chat · AI';
  $('clock').textContent='1:30 max';
- $('opening').textContent=key==='quinn'?'Start fresh with 49 sit-stand desks and $25,000. Ask whether ordering one more could bring the total down.':'Start with an invoice that came in above the quote. Ask Riley to find the missing discount and explain the difference.';
+ $('opening').textContent=key==='quinn'?'Plan an office purchase with Quinn. Start with a $25,000 budget.':'Investigate a sample invoice with Riley. The total is higher than the quote.';
+ suggest(s);
  $('allowance').textContent=(voice?'One voice session per day. Starting requests your microphone.':'Up to 8 messages per chat and two chats per day.')+' Ends after 15 seconds of inactivity.';
  $('brief').hidden=false;lines.hidden=form.hidden=$('calculation').hidden=true;$('calculation').open=false;
  q.disabled=$('send-text').disabled=begin.hidden=false;begin.disabled=true;
@@ -177,7 +256,7 @@ async function show(mode){
   clearTimeout(s.timeout);
   if(!r.ok||!state.active||!state.site)return finish(s,failure);
   if(state.busy||!state[mode])return finish(s,state.busy?'An agent is in use. The guided sample is available now.':'This live demo has reached its limit. Please use guided chat.');
-  s.site=state.site;begin.disabled=false;notice.textContent='Ready to connect. The timer starts when you connect.'
+  s.site=state.site;begin.disabled=false;notice.textContent=s.draft?'Question selected. Edit it before sending once connected.':'Ready. The timer starts when you connect.'
  }catch{finish(s,failure)}
 }
 for(const b of document.querySelectorAll('[data-session]'))b.onclick=()=>show(b.dataset.session);

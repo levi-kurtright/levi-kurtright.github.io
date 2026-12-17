@@ -147,3 +147,28 @@
 #figures dt:first-letter{text-transform:uppercase}#figures dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:970px){.room-intro{display:block}.studio .room-mode{margin-top:16px}}
 @media(max-width:490px){.studio .room-mode{width:100%}.room-mode button,.room-mode .selected{flex:1;padding:11px 4px;font-size:14px;gap:4px}.room-mode svg{display:none}.live-actions button{flex:1 1 auto}}
+
+/* Sample questions for the restricted chat and voice demos. */
+#live-prompts{margin:14px 0}
+#live-prompts h3{font:650 14px/1.4 var(--sans,system-ui);color:var(--ink);margin:0 0 8px}
+#live-prompts>div{display:grid;gap:6px}
+#live-prompts p,#live-prompts button{margin:0;padding:9px 12px;border-radius:10px;background:var(--pale);border:1px solid transparent;color:var(--a);text-align:left;font-size:14px;line-height:1.4;font-weight:510}
+#live-prompts p{border-left:3px solid var(--a);border-radius:0 9px 9px 0}
+#live-prompts button[aria-pressed=true]{background:var(--a);color:white}
+#live-prompts small{color:var(--muted);font-size:12px;line-height:1.45;margin-top:1px}
+#live-room #brief p{font-size:14px;line-height:1.45;margin:7px 0}
+#live-room #brief .fineprint{font-size:12px}
+#live-room #progress{line-height:1.45}
+#live-room #proof:not(:empty){overflow-x:auto}
+#live-room #live-lines:not([hidden])~#live-prompts{margin-block:12px}
+#live-room #live-lines:not([hidden])~#live-prompts small{display:none}
+#live-room #live-lines:not([hidden])~#live-prompts button{padding-block:7px}
+@media(max-height:760px),(max-width:520px){
+ #live-room{padding:16px;max-height:96svh}
+ #live-room h2{margin:7px 0 9px;font-size:28px}
+ #live-prompts{margin:10px 0}
+ #live-prompts button,#live-prompts p{padding:7px 9px;font-size:13px}
+ #live-room #progress{margin:9px 0;font-size:13px}
+ #live-room .live-actions{margin-top:10px}
+ #live-room #live-lines{max-height:24svh}
+}
